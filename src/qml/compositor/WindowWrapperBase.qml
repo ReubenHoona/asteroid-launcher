@@ -112,12 +112,13 @@ Item {
         id: exitAnim
         NumberAnimation {
             target: wrapper; property: "exitScale"; from: 1; to: WM.EXIT.toScale
-            duration: Motion.duration(WM.EXIT.durationMs)
+            // a task transition: Transition animation scale (R7 C-19)
+            duration: WM.transitionMs(WM.EXIT.durationMs, Motion)
             easing.type: Easing.BezierSpline; easing.bezierCurve: WM.EXIT.bezier
         }
         NumberAnimation {
             target: wrapper; property: "exitOpacity"; from: 1; to: 0
-            duration: Motion.duration(WM.EXIT.durationMs)
+            duration: WM.transitionMs(WM.EXIT.durationMs, Motion)
             easing.type: Easing.BezierSpline; easing.bezierCurve: WM.EXIT.bezier
         }
         onFinished: wrapper.finishExit()

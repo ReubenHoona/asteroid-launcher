@@ -97,7 +97,7 @@ Item {
 
     WearSpring {
         id: topSpring
-        stiffness: WM.HOME.top.stiffness
+        stiffness: WM.scaledStiffness(WM.HOME.top.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.HOME.top.dampingRatio
         stopAtFraction: WM.HOME.top.stopAtFraction
         visibilityThreshold: 0.001
@@ -106,7 +106,7 @@ Item {
 
     WearSpring {
         id: faceSpring
-        stiffness: WM.HOME.face.stiffness
+        stiffness: WM.scaledStiffness(WM.HOME.face.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.HOME.face.dampingRatio
         stopAtFraction: WM.HOME.face.stopAtFraction
         visibilityThreshold: 0.001

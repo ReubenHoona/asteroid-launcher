@@ -2886,5 +2886,9 @@ for %1 seconds to</translation>
         <source>Search Maps</source>
         <translation>Search Maps</translation>
     </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Bug report</translation>
+    </message>
 </context>
 </TS>

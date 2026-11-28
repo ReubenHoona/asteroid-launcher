@@ -278,3 +278,22 @@ function land(w) {
 function introShift(h, e) {
     return h * (INTRO.fromFraction - INTRO.toFraction) * (1 - e)
 }
+
+/* R7 C-19: Developer options > Transition animation scale (stock transition_animation_scale scales the shell's task
+ * transitions: the app open, the crown's close to the face, the back swipe's fly-off, the task close exit).
+ * qml-asteroid's Motion.transitionScale (0 with Reduce animations); with controls that have no such reader, 1 for a
+ * spring (WearSpring lands at once under Reduce animations itself) and Motion.duration() for a tween, as before. */
+function transitionScale(motion) {
+    var s = motion ? motion.transitionScale : undefined
+    return typeof s === "number" && isFinite(s) && s >= 0 ? s : 1
+}
+/* A spring s times slower (its time goes as 1 / sqrt(stiffness)); at 0 one that lands within a frame */
+function scaledStiffness(k, s) {
+    return s > 0 ? k / (s * s) : 1e9
+}
+/* A tween of a task transition in ms */
+function transitionMs(ms, motion) {
+    if (motion && typeof motion.transitionScale === "number")
+        return ms * transitionScale(motion)
+    return motion && motion.duration ? motion.duration(ms) : ms
+}

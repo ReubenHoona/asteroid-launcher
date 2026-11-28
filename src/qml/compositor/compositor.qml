@@ -434,6 +434,12 @@ Item {
         id: magnifier
         z: 7
     }
+    /* R7 C-19: Developer options > Pointer location, Show taps and Show rotary input, over everything as stock's
+     * system overlays (nothing is made or run while the three are off) */
+    InputDebug {
+        id: inputDebug
+        z: 8
+    }
     VibrationWatch {
         id: vibrationWatch
         displayOn: comp ? !comp.displayIsOff : true

@@ -279,7 +279,8 @@ Item {
 
     WearSpring {
         id: commitSpring
-        stiffness: WM.BACK.commit.stiffness
+        // the fly-off after the release is the transition (the smoothing of the finger above is not)
+        stiffness: WM.scaledStiffness(WM.BACK.commit.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.BACK.commit.dampingRatio
         stopAtFraction: WM.BACK.commit.stopAtFraction
         visibilityThreshold: WM.BACK.commit.visibleChange
