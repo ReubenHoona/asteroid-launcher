@@ -666,6 +666,43 @@ var RADIAL = {
     dashes: { r: [100.5, 108.5], width: 2, minute: [105.5, 108.5], minuteWidth: 1 }
 }
 
+/* Pilot Bold (A-10; watch_face_pilotbold.xml, PilotBoldWatchFaceService; RWF goa 8-10, goo, gol, gop, gon, glq u;
+ * preview_pilotbold.png): bold numerals at the quarters, a date window at 3, a ring of dashes; Analog's hands (the same
+ * gma hands). Color: the 35, default Sage (index 24); Styles Dashes (default), None; Layout Date (default), Numerals,
+ * Info I (a bulb at the bottom), Info II (bulbs left and right); Seconds on. */
+var PILOT_BOLD_LAYOUTS = ["date", "numerals", "info1", "info2"]
+var PILOT_BOLD_LAYOUT_NAMES = ["Date", "Numerals", "Info I", "Info II"]
+var PILOT_BOLD_STYLES = ["dashes", "none"]
+var PILOT_BOLD_STYLE_NAMES = ["Dashes", "None"]
+function pilotBold(layout) {
+    var l = PILOT_BOLD_LAYOUTS.indexOf(layout) >= 0 ? layout : "date"
+    // the numerals PilotBoldTextElement leaves out for the layout (gok a, Date: 3; c, Info I: 6; d, Info II: 3, 9)
+    var skip = l === "date" ? [3] : l === "info1" ? [6] : l === "info2" ? [3, 9] : []
+    var bulbs = null
+    if (l === "info1")
+        bulbs = { center: bulbAt(152, 246) }
+    else if (l === "info2")
+        bulbs = { left: bulbAt(48, 154), right: bulbAt(252, 154) }
+    return {
+        numerals: [12, 3, 6, 9].filter(function (n) { return skip.indexOf(n) < 0 }),
+        window: l === "date" ? box(291.66, 175, 52, 35) : null,
+        bulbs: bulbs
+    }
+}
+var PILOT_BOLD = {
+    // PilotBoldTextElement (gol: 49 units of text centred on an ellipse of 60 by 56 units round the middle): 12 at
+    // (192, 80), 3 at (312, 192), 6 at (192, 304), 9 at (72, 192); the preview's digits are 70.4 px tall with a 12 px
+    // stem: Roboto Bold 96 px
+    numerals: { size: 96, rx: 120, ry: 112 },
+    // the date (gop.b 145.83,87.5-171.83,105 units): a 2.5 px outline in the colour with 6 px corners, the day in white
+    // (16.8 px digits: Roboto Bold 23 px)
+    window: { stroke: 2.5, radius: 6, size: 23 },
+    // Dashes (tickstyle_cardinal_iv, tinted with the colour): a 1 px tick each minute (r 173-189.5, 89 %), a 5.6 px bar
+    // at the eight hours between the quarters (r 150.5-190), a shorter one at the quarters (r 170-190)
+    dashes: { minute: [173, 189.5], minuteWidth: 1, minuteAlpha: 0.89, hour: [150.5, 190], quarter: [170, 190],
+              hourWidth: 5.6 }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 

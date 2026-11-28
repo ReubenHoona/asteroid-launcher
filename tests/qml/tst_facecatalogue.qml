@@ -16,7 +16,8 @@
  *  - A-08 (R6): the Adventure face (the 42 colours and their roles, the five layouts' parts and slots, the
  *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots;
  *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), and the Radial
- *    face (the dial, its hands, the styles, the three bulbs, the outline always-on), screenshots.
+ *    face (the dial, its hands, the styles, the three bulbs, the outline always-on), and the Pilot Bold face (the
+ *    numerals per layout, the date window, the dashes, the slots, always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -760,6 +761,81 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/032-radial.qml"), "Radial")
+        }
+
+        // ---- A-10 (R6): Pilot Bold ----
+        function numeralTexts(f) {
+            return findAll(f, "eosPilotNumeral").map(function (n) { return n.text })
+        }
+        function test_a10_pilot_bold() {
+            at(10, 9, false)
+            var f = load("033-pilot-bold")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout", "styles", "seconds"])
+            // the 35, Sage (four_colorway index 24); Layout Date (default), Numerals, Info I, Info II; Styles Dashes
+            // (default), None; Seconds on
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.opt("color"), "sage")
+            compare(f.eosOptions[1].labels, ["Date", "Numerals", "Info I", "Info II"])
+            compare(f.eosOptions[2].labels, ["Dashes", "None"])
+            compare([f.opt("layout"), f.opt("styles"), f.opt("seconds")], ["date", "dashes", true])
+            // Date: 12, 6, 9 and the window at 3 (gop.b 145.83,87.5-171.83,105 units), no slot
+            compare(numeralTexts(f), ["12", "6", "9"])
+            compare(activeSlots(f), [])
+            var w = findAll(f, "eosPilotWindow")[0]
+            verify(w.visible)
+            compare([w.x, w.y, w.width, w.height], [291.66, 175, 52, 35])
+            compare(String(w.border.color), "#cce4df")
+            compare(findAll(f, "eosPilotDate")[0].text, "24")
+            // the numerals on gol's ellipse (60 by 56 units): Roboto Bold 96 px (the preview's 70.4 px digits), the 6 at
+            // (192, 304), in the colour
+            var six = findAll(f, "eosPilotNumeral")[1]
+            compare(six.font.pixelSize, 96)
+            compare(six.font.weight, Font.Bold)
+            compare(String(six.color), "#cce4df")
+            var m6 = middleOf(six)
+            verify(Math.abs(m6.x - 192) <= 0.5 && Math.abs(m6.y - 304) <= 0.5, m6.x + "," + m6.y)
+            bigProbe.font = six.font
+            verify(Math.abs(bigProbe.tightBoundingRect("6").height - 70.4) <= 2, "six " + bigProbe.tightBoundingRect("6").height)
+            // Dashes: a tick each minute, bars at the hours, shorter ones at the quarters
+            compare(findAll(f, "eosPilotTick").length, 48)
+            compare(findAll(f, "eosPilotHourBar").length, 8)
+            compare(findAll(f, "eosPilotQuarterBar").length, 4)
+            // Analog's hands
+            var h = findAll(f, "eosPilotHourHand")[0]
+            compare([h.rotation, h.length, h.w], [304.5, 100, 30])
+            compare(String(h.color), "#cce4df")
+            compare(String(f.dark), "#9ecec4")
+            shoot("pilotbold-1009.png")
+            // the other layouts
+            f.eosStyle = { layout: "numerals", styles: "none" }
+            compare(numeralTexts(f), ["12", "3", "6", "9"])
+            verify(!findAll(f, "eosPilotWindow")[0].visible)
+            compare(findAll(f, "eosPilotTick").length, 0)
+            f.eosStyle = { layout: "info1" }
+            compare(numeralTexts(f), ["12", "3", "9"])
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            compare([c.x, c.y, c.width], [152, 246, 86])
+            compare(c.defaultSource, "weather")
+            f.eosStyle = { layout: "info2" }
+            compare(numeralTexts(f), ["12", "6"])
+            compare(activeSlots(f), ["left", "right"])
+            compare([slotOf(f, "left").x, slotOf(f, "left").y, slotOf(f, "right").x], [48, 154, 252])
+            compare([slotOf(f, "left").defaultSource, slotOf(f, "right").defaultSource], ["weather", "datemonth"])
+            shoot("pilotbold-info2-1009.png")
+            // always-on: the AP draws it; the numerals thin and dim, no window, the bars outlined, no second hand
+            at(10, 9, true)
+            f = load("033-pilot-bold")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            compare(findAll(f, "eosPilotNumeral")[0].font.weight, Font.Light)
+            verify(!findAll(f, "eosPilotWindow")[0].visible)
+            verify(!findAll(f, "eosPilotSecondHand")[0].visible)
+            shoot("pilotbold-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/033-pilot-bold.qml"), "Pilot Bold")
         }
     }
 }
