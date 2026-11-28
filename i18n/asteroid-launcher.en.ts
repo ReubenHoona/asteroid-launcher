@@ -2882,5 +2882,9 @@ for %1 seconds to</translation>
             <numerusform>See target load in %n days</numerusform>
         </translation>
     </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Search Maps</translation>
+    </message>
 </context>
 </TS>

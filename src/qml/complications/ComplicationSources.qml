@@ -67,7 +67,7 @@ Item {
     readonly property var all: ["empty", "date", "daymonth", "datemonth", "weekday", "timedate", "steps", "heartrate", "distance",
                                 "calories", "floors", "azm", "exercisedays", "cardioload",
                                 "battery", "phonebattery", "notifications", "health", "exercise", "weather", "uv", "precipitation",
-                                "aqi", "sun", "moon", "nextevent", "alarm", "timer", "stopwatch", "media", "assistant", "map"]
+                                "aqi", "sun", "moon", "nextevent", "alarm", "timer", "stopwatch", "media", "assistant", "map", "mapsearch"]
     // the sources that need a choice first (the face editor's second page)
     readonly property var parameterised: ["worldclock", "countdown", "app", "contact"]
     function kindOf(id) { return C.split(id).kind }
@@ -148,6 +148,8 @@ Item {
         case "app": return qsTrId("id-comp-app-shortcut")
         //% "Show map"
         case "map": return qsTrId("id-comp-show-map")
+        //% "Search Maps"
+        case "mapsearch": return qsTrId("id-comp-search-maps")
         //% "Favorite contact"
         case "contact": return qsTrId("id-comp-favorite-contact")
         }
@@ -522,6 +524,11 @@ Item {
             return base({ type: "icon", icon: mp && mp.iconId ? mp.iconId : "ios-map", title: name("map"), text: name("map"),
                           long: name("map") })
         }
+        case "mapsearch":
+            // stock Maps' "Search Maps" (MapsSearchComplicationDataSourceService, ICON): the search glyph
+            // (search_icon), "Search Maps" (search_complication_title)
+            return base({ type: "icon", icon: "ios-search", title: name("mapsearch"), text: name("mapsearch"),
+                          long: name("mapsearch") })
         case "contact":
             return contactInfo(p.param)
         }
@@ -739,6 +746,13 @@ Item {
             // stock: the map at the watch's place (Maps' dispatch, user-action 12): the Map app's start page
             desktop.launchByName("asteroid-map", fromItem)
             break
+        case "mapsearch":
+            // stock: Maps' dispatch (user-action 11, tap_action 2) opens its home scrolled to the search
+            // (SCROLL_POSITION_CATEGORY_SEARCH, que.java:158, uon.java:61-66); the Map app's open request
+            // "search" (its contract CR-36: /map/open "<what>@<ms>") opens its search over its home
+            mapRequest.value = "search@" + Date.now()
+            desktop.launchByName("asteroid-map", fromItem)
+            break
         case "contact": {
             // stock: the contact (ContactComplicationTapActivity): the Contacts app on it, as the Contact tile does
             var ct = contactOf(p.param)
@@ -750,6 +764,7 @@ Item {
         }
     }
     ConfigurationValue { id: contactsRequest; key: "/org/asteroidos/contacts/ui/open"; defaultValue: "" }
+    ConfigurationValue { id: mapRequest; key: "/map/open"; defaultValue: "" }
     // the Favorite contact's photo cache and the editor's list (only while a slot shows a contact or the editor lists them)
     property bool contactsListed: false
     Loader {
