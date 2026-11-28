@@ -86,6 +86,12 @@ Item {
     readonly property string shape: slotItem && slotItem.shape ? slotItem.shape : "circle"
     readonly property color tint: slotItem && slotItem.tint !== undefined ? slotItem.tint : "white"
     readonly property string family: slotItem && slotItem.fontFamily ? slotItem.fontFamily : "Noto Sans"
+    // a face may colour the value text and the icons (EosSlot valueColor, iconColor; Adventure: its accent over a
+    // light ring); unset: white and the tint
+    readonly property color valueColor: slotItem && slotItem.valueColor !== undefined && slotItem.valueColor !== null
+                                        ? slotItem.valueColor : "white"
+    readonly property color iconColor: slotItem && slotItem.iconColor !== undefined && slotItem.iconColor !== null
+                                       ? slotItem.iconColor : tint
     // a line of text (the ring shape is the line above the time plus a ring round the rim)
     readonly property bool lineShape: shape === "text" || shape === "ring"
     readonly property bool isDate: source === "date"
@@ -250,7 +256,7 @@ Item {
             width: C.DISC_ICON * bulb.u
             height: width
             name: view.info.icon
-            color: view.tint
+            color: view.iconColor
         }
 
         // a small image, clipped to the circle (the software renderer draws no shader: square there)
@@ -300,7 +306,7 @@ Item {
             x: (bulb.width - width) / 2
             y: C.RING_ICON_Y * bulb.u - height / 2
             name: view.info.icon
-            color: view.tint
+            color: view.iconColor
         }
         // the date's calendar icon, the month and the day under it; else the value alone
         Column {
@@ -315,7 +321,7 @@ Item {
                 width: C.DATE_ICON * bulb.u
                 height: visible ? width : 0
                 name: view.info.icon
-                color: view.tint
+                color: view.iconColor
             }
             Text {
                 objectName: "eosCaption"
@@ -328,7 +334,7 @@ Item {
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: 8 * bulb.u
                 text: view.info.caption
-                color: "white"
+                color: view.valueColor
                 renderType: Text.NativeRendering
                 font.family: view.family
                 font.pixelSize: Math.round(C.TITLE_SIZE * bulb.u)
@@ -344,7 +350,7 @@ Item {
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: 8 * bulb.u
                 text: view.info.short
-                color: "white"
+                color: view.valueColor
                 renderType: Text.NativeRendering
                 font.family: view.family
                 font.weight: Font.Medium
@@ -607,14 +613,37 @@ Item {
         readonly property real strokeW: (view.slotItem && view.slotItem.arcStroke !== undefined ? view.slotItem.arcStroke : C.ARC.stroke) * k
         readonly property real ringRadius: (view.slotItem && view.slotItem.arcRadius !== undefined ? view.slotItem.arcRadius : C.ARC.radius) * k
         readonly property color accent: view.info.color !== "" ? view.info.color : view.tint
+        // inline (EosSlot arcInline): the text and the icon on the ring's own radius
+        readonly property bool inline: view.slotItem !== null && view.slotItem.arcInline === true
         // the text sits outside the ring's inside edge when there is a ring, else 3 px from the screen edge
-        readonly property real textSize: C.ARC.text * k
-        readonly property real textRadius: ranged ? ringRadius - strokeW / 2 - 4 * k - textSize / 2
+        readonly property real textSize: (view.slotItem && view.slotItem.arcTextSize !== undefined
+                                          && view.slotItem.arcTextSize !== null ? view.slotItem.arcTextSize : C.ARC.text) * k
+        readonly property real textRadius: inline ? ringRadius
+                                                  : ranged ? ringRadius - strokeW / 2 - 4 * k - textSize / 2
                                                   : width / 2 - C.ARC.edge * k - textSize / 2
         readonly property real mid: arcStart + arcSweep / 2
         // the bottom half reads from the left (anticlockwise), the top half clockwise
         readonly property bool lowerHalf: Math.sin(mid * Math.PI / 180) > 0
         readonly property string label: view.info.short !== "" ? view.info.short : view.info.text
+        // inline: the block (icon, text; or with a range: the ring, the text, the icon, as giy draws them) centred in
+        // the arc, in the reading direction (dir); angles in degrees
+        readonly property real dir: lowerHalf ? -1 : 1
+        function deg(px) { return textRadius > 0 ? px / textRadius * 180 / Math.PI : 0 }
+        readonly property bool sideIcon: inline && view.info.type !== "icon" && view.info.icon !== ""
+        readonly property real iconDeg: sideIcon ? deg(textSize) : 0
+        readonly property real gapDeg: deg(C.ARC_INLINE.gap * k)
+        readonly property real ringDeg: inline && ranged ? C.ARC_INLINE.ring : 0
+        readonly property real blockDeg: ringDeg + (ranged && inline ? gapDeg : 0) + textSweep + (sideIcon ? gapDeg + iconDeg : 0)
+        readonly property real blockStart: mid - dir * blockDeg / 2
+        readonly property real textMid: !inline ? mid
+                                        : ranged ? blockStart + dir * (ringDeg + gapDeg + textSweep / 2)
+                                        : blockStart + dir * (iconDeg + (sideIcon ? gapDeg : 0) + textSweep / 2)
+        readonly property real iconMid: !inline || !sideIcon ? mid
+                                        : ranged ? blockStart + dir * (ringDeg + gapDeg + textSweep + gapDeg + iconDeg / 2)
+                                        : blockStart + dir * iconDeg / 2
+        // the ring: the whole arc, or inline the block's first part
+        readonly property real trackStart: inline ? blockStart : arcStart
+        readonly property real trackSweep: inline ? dir * ringDeg : arcSweep
 
         FontMetrics {
             id: metrics
@@ -657,7 +686,7 @@ Item {
                 PathAngleArc {
                     centerX: rim.width / 2; centerY: rim.height / 2
                     radiusX: rim.ringRadius; radiusY: rim.ringRadius
-                    startAngle: rim.arcStart; sweepAngle: rim.arcSweep
+                    startAngle: rim.trackStart; sweepAngle: rim.trackSweep
                 }
             }
         }
@@ -674,22 +703,24 @@ Item {
                 PathAngleArc {
                     centerX: rim.width / 2; centerY: rim.height / 2
                     radiusX: rim.ringRadius; radiusY: rim.ringRadius
-                    startAngle: rim.arcStart; sweepAngle: Math.max(0.5, rim.arcSweep * Math.min(1, rim.progress))
+                    startAngle: rim.trackStart
+                    sweepAngle: (rim.trackSweep < 0 ? -1 : 1) * Math.max(0.5, Math.abs(rim.trackSweep) * Math.min(1, rim.progress))
                 }
             }
         }
-        // the range dot: a 6 px white disc in a 10 px black one
+        // the range dot: a 6 px white disc in a 10 px black one (inline: a small one in the value's colour)
         Rectangle {
             objectName: "eosArcDot"
             visible: rim.ranged && rim.progress > 0 && !view.ambient
-            width: 2 * C.ARC.dotRing * rim.k
+            width: 2 * (rim.inline ? C.ARC_INLINE.dot : C.ARC.dotRing) * rim.k
             height: width
             radius: width / 2
-            color: "black"
-            readonly property real angle: (rim.arcStart + rim.arcSweep * Math.min(1, rim.progress)) * Math.PI / 180
+            color: rim.inline ? view.valueColor : "black"
+            readonly property real angle: (rim.trackStart + rim.trackSweep * Math.min(1, rim.progress)) * Math.PI / 180
             x: rim.width / 2 + rim.ringRadius * Math.cos(angle) - width / 2
             y: rim.height / 2 + rim.ringRadius * Math.sin(angle) - height / 2
             Rectangle {
+                visible: !rim.inline
                 anchors.centerIn: parent
                 width: 2 * C.ARC.dotRadius * rim.k
                 height: width
@@ -697,26 +728,26 @@ Item {
                 color: "white"
             }
         }
-        // an icon alone, 24 px, in the middle of the arc
+        // an icon alone, 24 px, in the middle of the arc (inline: beside the text, the text's size)
         Icon {
             objectName: "eosArcIcon"
-            visible: view.info.type === "icon" && view.info.icon !== ""
-            width: C.ARC.icon * rim.k
+            visible: (view.info.type === "icon" || rim.sideIcon) && view.info.icon !== ""
+            width: (rim.inline ? rim.textSize / rim.k : C.ARC.icon) * rim.k
             height: width
             name: view.info.icon
-            color: view.tint
-            x: rim.width / 2 + rim.textRadius * Math.cos(rim.mid * Math.PI / 180) - width / 2
-            y: rim.height / 2 + rim.textRadius * Math.sin(rim.mid * Math.PI / 180) - height / 2
-            rotation: rim.mid + (rim.lowerHalf ? -90 : 90)
+            color: view.iconColor
+            x: rim.width / 2 + rim.textRadius * Math.cos(rim.iconMid * Math.PI / 180) - width / 2
+            y: rim.height / 2 + rim.textRadius * Math.sin(rim.iconMid * Math.PI / 180) - height / 2
+            rotation: rim.iconMid + (rim.lowerHalf ? -90 : 90)
         }
         // the text, letter by letter along the arc
         Repeater {
             model: view.info.type === "icon" ? 0 : rim.chars.length
             delegate: Text {
                 objectName: "eosArcLetter"
-                readonly property real theta: (rim.mid + (rim.lowerHalf ? -1 : 1) * rim.along(index) / rim.textRadius * 180 / Math.PI) * Math.PI / 180
+                readonly property real theta: (rim.textMid + (rim.lowerHalf ? -1 : 1) * rim.along(index) / rim.textRadius * 180 / Math.PI) * Math.PI / 180
                 text: rim.chars[index]
-                color: "white"
+                color: view.valueColor
                 renderType: Text.NativeRendering
                 font.family: view.family
                 font.weight: Font.Medium

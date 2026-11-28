@@ -315,9 +315,10 @@ function idleAction(view, centred) {
 // stock does" (stock's favourites include the analog Analog Bold and Classic).
 // The order of stock Wear OS 6's fresh carousel (S15: Concentric, Utility, Classic, ..., Big Time last):
 // Concentric, the default face, leads, Modular stands in for Utility; Analog Arcs (A-08), a CP3A favourite, takes
-// the place 010-analog-aviator held for it; Big Time (A-07) is last.
+// the place 010-analog-aviator held for it; Adventure (A-08, R6), the other one, the place 000-default-digital
+// held; Big Time (A-07) is last.
 var DEFAULT_FACES = ["concentric", "modular", "classic", "bold-numerals", "list", "stacked",
-                     "default-digital", "analog-arcs", "big-time"]
+                     "adventure", "analog-arcs", "big-time"]
 
 function stemOf(file) {
     return String(file).split("/").pop().replace(/\.qml$/, "")

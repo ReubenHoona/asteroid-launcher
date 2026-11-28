@@ -173,6 +173,9 @@ function accentEntry(id) {
     for (var j = 0; j < POP_ACCENTS.length; j++)
         if (POP_ACCENTS[j][0] === id)
             return POP_ACCENTS[j]
+    for (var k = 0; k < ADVENTURE_OWN.length; k++)
+        if (ADVENTURE_OWN[k][0] === id)
+            return ADVENTURE_OWN[k]
     return null
 }
 function accentName(id) {
@@ -502,6 +505,120 @@ var ARCS_SIMPLE = { hour: [129, 149], hourWidth: 3.5, alpha: 1 }
 var ARCS_NUMERALS = { size: 101, at: [{ text: "12", cx: 189, cy: 107.5 }, { text: "3", cx: 285.5, cy: 195 },
                                       { text: "6", cx: 188.5, cy: 273.5 }, { text: "9", cx: 97.5, cy: 195 }] }
 
+/* Adventure (A-08; watch_face_adventure.xml, AdventureWatchFaceService; RWF gjb, gjf, gik, gis, gji, gjm, giu, la, fua;
+ * preview_adventure.png): a tool watch. A graduated bezel, an inner circle with a box for the day and one for the
+ * date, digital ("DIGITAL MODE" in a box between them, the time above, an AM/PM box) or analog (a cross through the
+ * middle, hollow needle hands), round bulbs and thin arcs on the rim. Layout: Analog Minimal, Analog Max, Analog Arcs,
+ * Digital, Digital Arcs (default); Color: its own seven colourways, then the 35 (adventure_colorway.xml, 42, default
+ * Submarine); no Seconds option (the analog layouts always have the second hand).
+ * Every number is measured at 384 px from the stock bitmaps the elements draw (drawable-xhdpi cardinal_ticks,
+ * small_ticks, cardinal_markers_digital and _analog, second_markers_digital and _analog, arc_style_markers,
+ * inner_outlines_digital, _analog and _aod, meridian, adventure_*_hand), or is a bound of gjm, gis or fua (units x 2). */
+var ADVENTURE_LAYOUTS = ["analog-minimal", "analog-max", "analog-arcs", "digital", "digital-arcs"]
+var ADVENTURE_LAYOUT_NAMES = ["Analog Minimal", "Analog Max", "Analog Arcs", "Digital", "Digital Arcs"]
+// its own colourways (gjb.java: e(id, b, c, d, e)), in stock order before the 35
+var ADVENTURE_OWN = [
+    ["radar", "Radar", "#8f9953", "#76ff46", "#e4e4e4", "#edffaa"],
+    ["submarine", "Submarine", "#b0b0b0", "#ff7572", "#c7ff81", "#e4e4e4"],
+    ["cyborg", "Cyborg", "#ffcaed", "#99f3ff", "#e4e4e4", "#d593fe"],
+    ["sealab", "Sealab", "#5397c2", "#dcf085", "#e4e4e4", "#aedfff"],
+    ["thermal", "Thermal", "#eb6552", "#fffa86", "#ffbaaf", "#f99586"],
+    ["voltage", "Voltage", "#209857", "#c7ff81", "#e4e4e4", "#73e1a5"],
+    ["ocean-research", "Ocean Research", "#dbfaee", "#ff8a00", "#e4e4e4", "#b0f1d9"]
+]
+ADVENTURE_OWN.forEach(function (a) { COLOR_ROLES[a[0]] = [a[3], a[4], a[5]] })
+var ADVENTURE_COLORS = ADVENTURE_OWN.map(function (a) { return a[0] }).concat(accentIds())
+function adventureOwn(id) {
+    for (var i = 0; i < ADVENTURE_OWN.length; i++)
+        if (ADVENTURE_OWN[i][0] === id)
+            return true
+    return false
+}
+/* The colour of an Adventure element. gjm.m: an own colourway takes other roles than one of the 35 (gdo: f() b,
+ * g() c, d() e (else c), k() d (else c)):
+ *  time (gjg 5) c : b;  label (gjm.h: day, date, mode; gjh 8: the cardinal ticks) e : d;
+ *  minor (gjm.i, gjm.f: small ticks, second markers, the always-on numerals) b : e;  marker (gjm.k) e : c;
+ *  outline (gjm.g: inner outlines, arc markers) 0.3 x (e : d);  meridian (gjg 1) 0.8 x e : e;
+ *  hour (gip 16) e : b;  minute (gip 6) b : e;  second (gip 14, 19: k()) d;  ring (gip 17: g()) c;
+ *  slot (gja: the ring and its track) e : d;  slotText (gja Z, the value and the icon; giy: the arc's text) c : e. */
+function adventureColor(id, element) {
+    var own = adventureOwn(id)
+    var b = colorRole(id, "b", "submarine"), c = colorRole(id, "c", "submarine")
+    var d = colorRole(id, "d", "submarine"), e = colorRole(id, "e", "submarine")
+    switch (element) {
+    case "time": return own ? c : b
+    case "label": return own ? e : d
+    case "minor": return own ? b : e
+    case "marker": return own ? e : c
+    case "outline": return dim(own ? e : d, 0.3)
+    case "meridian": return own ? dim(e, 0.8) : e
+    case "hour": return own ? e : b
+    case "minute": return own ? b : e
+    case "second": return d
+    case "ring": return c
+    case "slot": return own ? e : d
+    case "slotText": return own ? c : e
+    }
+    return e
+}
+// what a layout shows (gji 0, 1; la 19, 20; gjm.j: the elements each enables) and its slots (the layouts' bounds x 2)
+function adventure(layout) {
+    var l = ADVENTURE_LAYOUTS.indexOf(layout) >= 0 ? layout : "digital-arcs"
+    var digital = l === "digital" || l === "digital-arcs"
+    var arcs = l === "analog-arcs" || l === "digital-arcs"
+    var bulbs = null
+    if (digital)
+        bulbs = { southwest: box(84, 216, 88, 88), southeast: box(212, 216, 88, 88) }
+    else if (l !== "analog-minimal")
+        bulbs = { northwest: box(88, 82, 88, 88), northeast: box(208, 82, 88, 88),
+                  southwest: box(88, 216, 88, 88), southeast: box(208, 216, 88, 88) }
+    // the arc markers with the arcs; else the second markers and, always-on, the minute numerals at the cardinals
+    return { digital: digital, arcs: arcs, seconds: !arcs, bulbs: bulbs }
+}
+var ADVENTURE = {
+    // the bezel: 12 ticks at the hours (r 177-189) and small ones between, every 3 degrees (r 181.5-189), 2 px
+    cardinal: [177, 189], small: [181.5, 189], tickWidth: 2,
+    // the markers' dots, 12 px: the cardinal and the arc markers on r 164, the second markers on r 165
+    dot: 12, dotRadius: 164, secondRadius: 165,
+    // the triangle at 12 (both kinds of cardinal markers), 18 x 11 px pointing in
+    triangle: box(183, 24, 18, 11),
+    // arc_style_markers: the ends of the arcs
+    arcDots: [[164, 30], [220, 30], [356, 166], [356, 216], [220, 354], [164, 354], [28, 216], [28, 166]],
+    // the inner circle
+    circle: { r: 149, stroke: 2 },
+    // inner_outlines_digital: the day, mode and date boxes, the joins between them, the stem down to the circle
+    digital: { day: box(50, 180, 50, 24), mode: box(114, 178, 138, 28), date: box(264, 180, 70, 24),
+               joins: [box(100, 191, 14, 2), box(252, 191, 12, 2)], stem: box(191, 209, 2, 124),
+               radius: 4, modeRadius: 6 },
+    // inner_outlines_aod (every layout, always-on): the day and date boxes as 2 px outlines, a line across, the stem
+    ambient: { line: box(100, 191, 164, 2), stem: box(191, 197, 2, 136) },
+    // inner_outlines_analog: wider boxes, a cross through the middle
+    analog: { day: box(46, 176, 58, 32), date: box(260, 176, 78, 32), across: box(104, 191, 156, 2),
+              down: box(191, 49, 2, 284), radius: 7 },
+    // the texts (gjm.g, f, h: 8 units of Google Sans Mono, caps 12 px): Roboto 17 px has the same caps; their middles
+    text: 17, textY: 193, dayX: 75, modeX: 183, dateX: 299,
+    // the digital time (gjm.a 49,45-143,87 units: 36 units of Google Sans Mono, centred; the preview's digits are
+    // 53.6 px tall with a 6.4 px stem): Roboto Regular 73 px, the same height
+    time: { box: box(98, 90, 188, 84), size: 73 },
+    // the AM/PM box (meridian.png) and its black text (gjm.i 91,30-101,42 units)
+    meridian: box(176, 60, 32, 24), meridianRadius: 4,
+    // always-on, at the cardinal markers (gik 7, 14-16; gjm.b-e): 60, 15, 30, 45, 16 px
+    ambientNumerals: [{ text: "60", cx: 192, cy: 24 }, { text: "15", cx: 356, cy: 187 },
+                      { text: "30", cx: 192, cy: 350 }, { text: "45", cx: 26, cy: 186 }],
+    // cardinal_markers_analog: 3, 6, 9 (16 px tall digits: Roboto 22 px); second_markers_analog: the minute numerals
+    // 5 ... 55 between the dots (11 px tall: Roboto 15 px) along the circle, upright in the lower half
+    numerals: [{ text: "3", cx: 356, cy: 191 }, { text: "6", cx: 192, cy: 355 }, { text: "9", cx: 28, cy: 190.5 }],
+    numeralSize: 22, minuteNumeralSize: 15, minuteNumeralRadius: 162,
+    // the hands (adventure_*_hand.png in gis 12 and fua's bounds: hollow needles, base 16 px at the middle, a 2 px
+    // outline): the hour to r 120, the minute to r 148; the seconds (gis 11, 3, 4): a 2 px line to r 158 with a
+    // 10 px tail and a 20 px ring (2 px) at r 138.5, a 4 px dot; the middle (gis 5, 6): a 20 px ring (2 px), a black
+    // 16 px cover
+    hands: { hour: 120, minute: 148, base: 16, outline: 2, second: 158, tail: 10, secondWidth: 2,
+             secondRingAt: 138.5, secondRing: 10, secondDot: 4, ring: 10, ringStroke: 2, cover: 8 },
+    // bulbs 88 px; the arcs thin (giu(0)): radius 162, 2 px, text and icon 18 px on the ring itself
+    arc: { radius: 162, stroke: 2, text: 18 }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 
@@ -519,5 +636,9 @@ var SLOT_DEFAULTS = {
     photo: { line: "weather" },
     // Analog Arcs (stock-faces-extract.md, analog_arc): Day and date is "date", Sunrise and sunset "sun"
     arcs: { left: "heartrate", top: "health", right: "date", bottom: "steps", line: "date",
-            northwest: "sun", northeast: "uv", southwest: "calories", southeast: "weather", upper: "weather", lower: "uv" }
+            northwest: "sun", northeast: "uv", southwest: "calories", southeast: "weather", upper: "weather", lower: "uv" },
+    // Adventure (stock-faces-extract.md, adventure): the bulbs Health, Weather, Heart rate, Steps; the arcs Sunrise and
+    // sunset, UV, Calories, Moon phase
+    adventure: { northwest: "health", northeast: "weather", southwest: "heartrate", southeast: "steps",
+                 arcNorthwest: "sun", arcNortheast: "uv", arcSouthwest: "calories", arcSoutheast: "moon" }
 }
