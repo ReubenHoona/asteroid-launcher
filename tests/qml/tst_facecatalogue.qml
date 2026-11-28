@@ -21,6 +21,8 @@
  *  - A-10 (R7): the Pilot face (the numerals of each layout at stock's places, digit by digit with stock's widths,
  *    turned; the date window and its two digits; Dots and Dashes; the hollow hour hand; the slots; always-on),
  *    screenshots.
+ *  - A-10 (R7): the Pacific face (the ring of ticks, the triangle, capsules and round markers of each layout, the
+ *    numerals in stock's boxes, the window, the slots, the outlines always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -967,6 +969,116 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/034-pilot.qml"), "Pilot")
+        }
+
+        // ---- A-10 (R7): Pacific ----
+        function test_a10_pacific() {
+            at(10, 9, false)
+            var f = load("035-pacific")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout", "seconds"])
+            // the 35, Ocean (four_colorway index 28); Layout Markers (default), Date, Numerals I, Numerals II, Info;
+            // Seconds on; no Styles
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.opt("color"), "ocean")
+            compare(f.eosOptions[1].labels, ["Markers", "Date", "Numerals I", "Numerals II", "Info"])
+            compare([f.opt("layout"), f.opt("seconds")], ["markers", true])
+            // the ring: a 3.3 px tick at the hours (r 173-191) and at half at the minutes (r 182-191), in the colour
+            var hourTicks = findAll(f, "eosPacificHourTick"), ticks = findAll(f, "eosPacificTick")
+            compare([hourTicks.length, ticks.length], [12, 48])
+            var t = ticks[0].children[0]
+            compare([t.width, t.height, t.y, t.opacity], [3.3, 9, -191, 0.5])
+            compare(String(t.color), "#a2c2f7")
+            // Markers: the triangle at 12, capsules at 3, 6, 9 (25.5 px, r 97.7-147.4), the small round markers at the
+            // other hours (r 14.1 on r 133.3) at 30 %
+            verify(findAll(f, "eosPacificTriangle")[0].visible)
+            var bars = findAll(f, "eosPacificBar")
+            compare(bars.map(function (b) { return b.rotation }), [90, 270, 180])
+            var cap = bars[0].children[0]
+            compare([cap.width, cap.radius, cap.y, cap.border.width], [25.5, 12.75, -147.4, 0])
+            verify(Math.abs(cap.height - 49.7) < 1e-9, cap.height)
+            var marks = findAll(f, "eosPacificMarker")
+            compare(marks.length, 8)
+            verify(Math.abs(marks[0].width - 28.26) < 1e-9 && Math.abs(marks[0].x + 14.13 - (192 + 133.27 / 2)) < 1e-9, marks[0].x)
+            fuzzyCompare(marks[0].color.a, 0.3, 0.002)
+            compare(findAll(f, "eosPacificNumeral").length, 0)
+            verify(!findAll(f, "eosPacificWindow")[0].visible)
+            compare(activeSlots(f), [])
+            // the triangle: its corners rounded by 6.8 px; the top edge at y 47.95, the point at y 93.97
+            var tri = Kit.pacificTriangle(0)
+            compare(tri.r, 6.82)
+            verify(Math.abs(tri.pts[0][1] + 144.05) < 1e-9 && Math.abs(tri.pts[1][0] - 17.49) < 0.01, JSON.stringify(tri.pts))
+            verify(Math.abs(tri.pts[3][0] - 5.708) < 0.01 && Math.abs(tri.pts[3][1] + 106.756) < 0.01, JSON.stringify(tri.pts))
+            // Analog's hands: the hour a 30 px bar in the colour, the minute white, the seconds in the dark tone
+            var h = findAll(f, "eosPacificHourHand")[0]
+            compare([h.rotation, h.children[0].width, h.children[0].height, h.children[0].border.width], [304.5, 30, 130, 0])
+            compare(String(h.children[0].color), "#a2c2f7")
+            compare(findAll(f, "eosPacificMinuteHand")[0].rotation, 54)
+            compare(String(f.dark), "#2e5fb0")
+            verify(findAll(f, "eosPacificSecondHand")[0].visible)
+            shoot("pacific-1009.png")
+            // Date: the window at 3 (gob.k), the capsule at 9 alone, the triangle and the 6
+            f.eosStyle = { layout: "date" }
+            var w = findAll(f, "eosPacificWindow")[0]
+            verify(w.visible)
+            compare([w.x, w.y, w.width, w.height, w.border.width], [290.16, 173.5, 55, 38, 3])
+            compare(findAll(f, "eosPacificDate")[0].text, "24")
+            compare(findAll(f, "eosPacificBar").map(function (b) { return b.rotation }), [270, 180])
+            compare(findAll(f, "eosPacificMarker").length, 8)
+            // Numerals I: 12 and 6 as numerals centred in gob.a, gob.b (Roboto Medium 63 px), no triangle or 6 capsule
+            f.eosStyle = { layout: "numerals1" }
+            verify(!findAll(f, "eosPacificTriangle")[0].visible)
+            compare(findAll(f, "eosPacificBar").map(function (b) { return b.rotation }), [90, 270])
+            var nums = findAll(f, "eosPacificNumeral")
+            compare(nums.map(function (n) { return n.text }), ["12", "6"])
+            near(pointOf(nums[0]), 191.84, 48, 0.01, "12")
+            near(pointOf(nums[1]), 192.38, 313, 0.01, "6")
+            compare([nums[0].size, nums[0].weight], [63, Font.Medium])
+            compare(String(nums[0].color), "#a2c2f7")
+            // Numerals II: the small numerals (Roboto Bold 51 px) centred in gob.c to gob.j, no round markers
+            f.eosStyle = { layout: "numerals2" }
+            nums = findAll(f, "eosPacificNumeral")
+            compare(nums.map(function (n) { return n.text }), ["1", "2", "4", "5", "7", "8", "10", "11"])
+            near(pointOf(nums[6]), 70.84, 119.82, 0.01, "10")
+            compare([nums[6].size, nums[6].weight], [51, Font.Bold])
+            compare(findAll(f, "eosPacificMarker").length, 0)
+            verify(findAll(f, "eosPacificTriangle")[0].visible)
+            compare(findAll(f, "eosPacificBar").length, 3)
+            // Info: bulbs left and right (24,77 and 126,77 units: Weather, Date and month), the large round markers
+            // (r 16.4 on r 153.6), 12 and 6
+            f.eosStyle = { layout: "info", color: "pomelo" }
+            compare(activeSlots(f), ["left", "right"])
+            compare([slotOf(f, "left").x, slotOf(f, "left").y, slotOf(f, "right").x, slotOf(f, "right").y], [48, 154, 252, 154])
+            compare([slotOf(f, "left").defaultSource, slotOf(f, "right").defaultSource], ["weather", "datemonth"])
+            marks = findAll(f, "eosPacificMarker")
+            verify(Math.abs(marks[0].width - 32.82) < 1e-9, marks[0].width)
+            compare(findAll(f, "eosPacificBar").length, 0)
+            verify(!findAll(f, "eosPacificTriangle")[0].visible)
+            compare(findAll(f, "eosPacificNumeral").map(function (n) { return n.text }), ["12", "6"])
+            var slots = findAll(f, "eosComplication")
+            for (var i = 0; i < slots.length; i++)
+                verify(FE.slotTypes(slots[i].shape, slots[i].supportedTypes) !== null, slots[i].slotId)
+            shoot("pacific-info-1009.png")
+            // always-on: the AP draws it; as stock the triangle and the capsules become outlines (3 px, the inside at
+            // 30 %) and the hour hand its outline; the ticks, markers, numerals stay (dimmed); no second hand
+            at(10, 9, true)
+            f = load("035-pacific")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            cap = findAll(f, "eosPacificBar")[0].children[0]
+            compare(cap.border.width, 2.98)
+            fuzzyCompare(cap.color.a, 0.3, 0.002)
+            compare(String(cap.border.color), String(Kit.ambientColor("#a2c2f7")))
+            fuzzyCompare(findAll(f, "eosPacificTriangle")[0].t.r, 5.33, 1e-9)
+            h = findAll(f, "eosPacificHourHand")[0].children[0]
+            compare([h.border.width, String(h.color)], [3, "#00000000"])
+            compare(findAll(f, "eosPacificMinuteHand")[0].w, 7 * Kit.HAND_AMBIENT_WIDTH)
+            verify(!findAll(f, "eosPacificSecondHand")[0].visible)
+            compare(findAll(f, "eosPacificMarker").length, 8)
+            shoot("pacific-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/035-pacific.qml"), "Pacific")
         }
     }
 }

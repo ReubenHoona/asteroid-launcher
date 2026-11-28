@@ -731,7 +731,19 @@ var GS_DIGITS = {
         "0": [0.8075, 0.0470, 0.7605], "1": [0.2955, 0.0790, 0.2165], "2": [0.7147, 0.0505, 0.6603],
         "3": [0.7075, 0.0310, 0.6562], "4": [0.7405, 0.0270, 0.7177], "5": [0.7010, 0.0457, 0.6552],
         "6": [0.7280, 0.0470, 0.6900], "7": [0.6232, 0.0240, 0.5990], "8": [0.7445, 0.0490, 0.6957],
-        "9": [0.7280, 0.0380, 0.6810] } }
+        "9": [0.7280, 0.0380, 0.6810] } },
+    // Pacific's medium numerals 12 and 6 (..._spac_0.015625_wght_450_wdth_120_ROUN_100)
+    pacificMedium: { ls: 0, d: {
+        "0": [0.7670, 0.0452, 0.7218], "1": [0.2632, 0.0775, 0.1857], "2": [0.6793, 0.0475, 0.6290],
+        "3": [0.6730, 0.0416, 0.6262], "4": [0.7063, 0.0238, 0.6865], "5": [0.6717, 0.0551, 0.6288],
+        "6": [0.6970, 0.0452, 0.6617], "7": [0.5917, 0.0203, 0.5713], "8": [0.7090, 0.0457, 0.6635],
+        "9": [0.6970, 0.0352, 0.6518] } },
+    // Pacific's small numerals (..._spac_0.015625_wght_600_wdth_125_ROUN_100)
+    pacificSmall: { ls: 0, d: {
+        "0": [0.7980, 0.0423, 0.7558], "1": [0.2860, 0.0742, 0.2117], "2": [0.7045, 0.0470, 0.6552],
+        "3": [0.6980, 0.0483, 0.6515], "4": [0.7310, 0.0222, 0.7130], "5": [0.6915, 0.0568, 0.6505],
+        "6": [0.7185, 0.0423, 0.6853], "7": [0.6138, 0.0192, 0.5942], "8": [0.7350, 0.0442, 0.6910],
+        "9": [0.7185, 0.0333, 0.6763] } }
 }
 // the width of a digit's ink in a stock instance (em), or 0
 function digitInk(metrics, d) {
@@ -822,6 +834,96 @@ var PILOT = {
     dots: { minute: [180.5, 188.2], minuteWidth: 2, hour: [172.7, 188.5], hourWidth: 4, dot: 14, dotRadius: 181.3 },
     // Dashes (tickstyle_dashes): the same ticks, a 4 px bar at every hour (r 168.7-188.4)
     dashes: { minute: [180.5, 188.2], minuteWidth: 2, hour: [168.7, 188.4], hourWidth: 4 }
+}
+
+/* Pacific (A-10; watch_face_pacific.xml, PacificWatchFaceService; RWF gmq 13-20, goa 0-4, gns, gnv to gny (the
+ * elements each layout enables and their states), gob the boxes; pacific_indices.png and the vector drawables
+ * pacific_indices_*.xml, measured; preview_pacific.png): a diver's analog face. A ring of ticks in the colour (the
+ * minutes at half), the hour indices in the colour (a rounded triangle at 12, capsules at 3, 6, 9, round markers at the
+ * other hours at 30 %), Analog's hands. Color: the 35, default Ocean (index 28); Layout Markers (default), Date,
+ * Numerals I (12 and 6 as numerals), Numerals II (small numerals where the markers were), Info (bulbs left and right,
+ * larger markers, 12 and 6 numerals); Seconds on; no Styles. */
+var PACIFIC_LAYOUTS = ["markers", "date", "numerals1", "numerals2", "info"]
+var PACIFIC_LAYOUT_NAMES = ["Markers", "Date", "Numerals I", "Numerals II", "Info"]
+function pacific(layout) {
+    var l = PACIFIC_LAYOUTS.indexOf(layout) >= 0 ? layout : "markers"
+    // what each layout enables (gnv 12, gnx 12, gny 12, gnw 5, gnv 6): the triangle and the bar at 6 (rect-tb), the
+    // bars at 3 and 9 (rect-lr; Date: 9 alone, rect-left), the small or the large round markers, the numerals 12 and 6
+    // (text-medium), the small numerals (text-small), the date (date-digits)
+    var tb = l === "markers" || l === "date" || l === "numerals2"
+    var bars = []
+    if (l === "markers" || l === "numerals1" || l === "numerals2")
+        bars = [3, 9]
+    else if (l === "date")
+        bars = [9]
+    if (tb)
+        bars = bars.concat([6])
+    return {
+        triangle: tb,
+        bars: bars,
+        markers: l === "info" ? "large" : l === "numerals2" ? "" : "small",
+        medium: l === "numerals1" || l === "info",
+        small: l === "numerals2",
+        window: l === "date" ? box(291.66, 175, 52, 35) : null,
+        // Info: Left 24,77 and Right 126,77 units (Weather, Date and month)
+        bulbs: l === "info" ? { left: bulbAt(48, 154), right: bulbAt(252, 154) } : null
+    }
+}
+// the round markers' hours
+var PACIFIC_MARKER_HOURS = [1, 2, 4, 5, 7, 8, 10, 11]
+var PACIFIC = {
+    // pacific_indices.png (tinted with the colour): a 3.3 px tick at the hours (r 173-191) and, at half alpha, at the
+    // minutes (r 182-191)
+    ticks: { hour: [173, 191], minute: [182, 191], width: 3.3, minuteAlpha: 0.5 },
+    // the vector indices (193 units drawn on the 192-unit face: 1.99 px a unit), about the art's middle: the capsules
+    // 12.8 units across from 49.1 to 74.1 units out (25.5 px, r 97.7-147.4); the triangle at 12, its corners rounded
+    // by 3.43 units: the top edge 72.4 units above the middle, 30.1 units wide, the point 49.3 units above it
+    bar: { inner: 97.7, outer: 147.4, width: 25.5 },
+    triangle: { top: 144.05, tip: 98.03, half: 30.1, radius: 6.82 },
+    // the round markers at 30 % (fillAlpha 0.3): small, r 14.1 px on r 133.3 (Markers, Date, Numerals I); large,
+    // r 16.4 px on r 153.6 (Info)
+    markers: { small: { r: 14.13, at: 133.27 }, large: { r: 16.41, at: 153.6 }, alpha: 0.3 },
+    // always-on (the *_ambient drawables): the triangle and the capsules as a 1.5-unit outline (3 px) with the inside at
+    // 30 %, their outer edge where the shapes' was
+    outline: { stroke: 2.98, alpha: 0.3 },
+    // Numerals I and Info: 12 and 6 (text-medium, 32 units of wght 450, wdth 120, centred in gob.a and gob.b: 45.6 px
+    // digits, 7 px stems): Roboto Medium 63 px
+    medium: { size: 63, at: { "12": [191.84, 48.0], "6": [192.38, 313.0] } },
+    // Numerals II: the others (text-small, 26 units of wght 600, wdth 125, centred in gob.c to gob.j: 37 px digits,
+    // 7 px stems): Roboto Bold 51 px
+    small: { size: 51, at: { "1": [273.84, 61.82], "2": [324.34, 119.82], "4": [323.34, 263.82], "5": [273.84, 319.82],
+                             "7": [113.84, 319.82], "8": [59.84, 263.82], "10": [70.84, 119.82], "11": [113.84, 61.82] } },
+    // Date: Pilot's window (gob.k = goi.b; StandardDateElement)
+    window: { stroke: 3, radius: 6, size: 24 },
+    // always-on the hour hand is its outline (gly 11: 1.5 units; the fill at opacity 0, gla 17)
+    hourOutline: 3
+}
+// the rounded triangle at 12, `inset` px inside its edge: the path's points about the face's middle (px) and its
+// corners' radius. Corners A (top left), B (top right), C (the point); each corner is an arc of the radius between the
+// points where it meets the edges (Shape: start at a, line to b, arc to c, line to d, arc to e, line to f, arc to a)
+function pacificTriangle(inset) {
+    var g = PACIFIC.triangle
+    var A = [-g.half, -g.top], B = [g.half, -g.top], C = [0, -g.tip]
+    // the incentre and inradius: an inset triangle is this one scaled about it
+    var a = Math.hypot(C[0] - B[0], C[1] - B[1]), b = Math.hypot(A[0] - C[0], A[1] - C[1]), c = B[0] - A[0]
+    var I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)]
+    var rho = I[1] - A[1]
+    var d = inset || 0
+    var s = (rho - d) / rho
+    function sc(p) { return [I[0] + (p[0] - I[0]) * s, I[1] + (p[1] - I[1]) * s] }
+    A = sc(A); B = sc(B); C = sc(C)
+    var r = Math.max(0.1, g.radius - d)
+    function unit(p, q) { var l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l] }
+    function along(p, u, t) { return [p[0] + u[0] * t, p[1] + u[1] * t] }
+    // half the interior angles (at the point, at the top corners) and the arcs' tangent points' distances from the corners
+    var hc = Math.atan2(B[0] - C[0], C[1] - B[1])
+    var ht = (Math.PI / 2 - hc) / 2
+    var dc = r / Math.tan(hc), dt = r / Math.tan(ht)
+    var uAB = unit(A, B), uBC = unit(B, C), uCA = unit(C, A)
+    return {
+        r: r,
+        pts: [along(A, uAB, dt), along(B, uAB, -dt), along(B, uBC, dt), along(C, uBC, -dc), along(C, uCA, dc), along(A, uCA, -dt)]
+    }
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
