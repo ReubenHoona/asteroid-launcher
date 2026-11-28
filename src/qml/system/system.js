@@ -34,13 +34,17 @@ var VERY_LONG_PRESS_MS = 3000
  * after setup): Power off, Restart, Touch lock. No emergency rows: they
  * have nothing to open on this watch (DECISIONS Q32). Touch lock is there
  * only where the touch lock exists. */
-function powerMenuRows(touchLockAvailable) {
+function powerMenuRows(touchLockAvailable, bugReport) {
     var rows = [
         { id: "powerOff", icon: "ios-power" },
         { id: "restart", icon: "ios-refresh" }
     ]
     if (touchLockAvailable)
         rows.push({ id: "touchLock", icon: "ms-screen_lock_portrait" })
+    // R7 C-19: Developer options > Bug report in menu (stock bugreport_in_power_menu, global_action_bug_report,
+    // the last of the global actions)
+    if (bugReport === true)
+        rows.push({ id: "bugReport", icon: "ios-bug-outline" })
     return rows
 }
 

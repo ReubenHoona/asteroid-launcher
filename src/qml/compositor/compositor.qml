@@ -261,7 +261,8 @@ Item {
     Item {
         property bool ready: false
         id: appLayer
-        visible: comp ? comp.appActive || transitions.backActive : false
+        // R7 B-05: also while a window that closed itself plays its exit over the face (AppLifecycle.exitShowing)
+        visible: comp ? comp.appActive || transitions.backActive || comp.exitShowing : false
         z: 2
 
         /* An application leaving (WindowTransitions): the crown shrinks it to
@@ -432,6 +433,12 @@ Item {
     Magnifier {
         id: magnifier
         z: 7
+    }
+    /* R7 C-19: Developer options > Pointer location, Show taps and Show rotary input, over everything as stock's
+     * system overlays (nothing is made or run while the three are off) */
+    InputDebug {
+        id: inputDebug
+        z: 8
     }
     VibrationWatch {
         id: vibrationWatch

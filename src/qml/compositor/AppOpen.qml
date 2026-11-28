@@ -140,38 +140,38 @@ Item {
     // the origin launch (A2): position, size, the face, and the 50 ms fade after 50 ms
     WearSpring {
         id: posSpring
-        stiffness: WM.ORIGIN.position.stiffness
+        stiffness: WM.scaledStiffness(WM.ORIGIN.position.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.ORIGIN.position.dampingRatio
         visibilityThreshold: WM.ORIGIN.visibleChange
         onFinished: if (open.fromOrigin) open._one()
     }
     WearSpring {
         id: sizeSpring
-        stiffness: WM.ORIGIN.size.stiffness
+        stiffness: WM.scaledStiffness(WM.ORIGIN.size.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.ORIGIN.size.dampingRatio
         visibilityThreshold: WM.ORIGIN.visibleChange
         onFinished: if (open.fromOrigin) open._one()
     }
     WearSpring {
         id: faceSpring
-        stiffness: WM.ORIGIN.face.stiffness
+        stiffness: WM.scaledStiffness(WM.ORIGIN.face.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.ORIGIN.face.dampingRatio
         visibilityThreshold: WM.ORIGIN.visibleChange
         onFinished: if (open.fromOrigin) open._one()
     }
     SequentialAnimation {
         id: originFade
-        PauseAnimation { duration: Motion.duration(WM.ORIGIN.fadeDelayMs) }
+        PauseAnimation { duration: WM.transitionMs(WM.ORIGIN.fadeDelayMs, Motion) }
         NumberAnimation {
             target: open; property: "_oAlpha"; to: 1
-            duration: Motion.duration(WM.ORIGIN.fadeMs); easing.type: Easing.Linear
+            duration: WM.transitionMs(WM.ORIGIN.fadeMs, Motion); easing.type: Easing.Linear
         }
         ScriptAction { script: if (open.fromOrigin) open._one() }
     }
 
     WearSpring {
         id: base
-        stiffness: WM.LAUNCH.baseline.stiffness
+        stiffness: WM.scaledStiffness(WM.LAUNCH.baseline.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.LAUNCH.baseline.dampingRatio
         stopAtFraction: WM.LAUNCH.baseline.stopAtFraction
         visibilityThreshold: 0.001
@@ -180,7 +180,7 @@ Item {
 
     WearSpring {
         id: fadeSpring
-        stiffness: WM.LAUNCH.fade.stiffness
+        stiffness: WM.scaledStiffness(WM.LAUNCH.fade.stiffness, WM.transitionScale(Motion))
         dampingRatio: WM.LAUNCH.fade.dampingRatio
         stopAtFraction: WM.LAUNCH.fade.stopAtFraction
         visibilityThreshold: 0.001

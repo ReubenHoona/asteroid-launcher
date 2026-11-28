@@ -61,6 +61,7 @@
 #include "offbody.h"
 #include "lockservice.h"
 #include "touchobserver.h"
+#include "inputdebug.h"
 #include "facepreviews.h"
 #include "eosquietpolicy.h"
 #include "wristorientation.h"
@@ -143,6 +144,10 @@ int main(int argc, char **argv)
     // no touch and is not installed while both are off
     TouchObserver *touchObserver = new TouchObserver(&app);
     app.engine()->rootContext()->setContextProperty("touchObserver", touchObserver);
+    // R7 C-19: Developer options > Pointer location, Show taps, Show rotary input (qml/compositor/InputDebug.qml):
+    // the touches and the crown as the window gets them; not installed while the three are off
+    InputDebugObserver *inputDebugObserver = new InputDebugObserver(&app);
+    app.engine()->rootContext()->setContextProperty("inputDebugObserver", inputDebugObserver);
     // the cached previews of the watch face picker (~/.cache/asteroid-launcher/face-previews)
     FacePreviews *facePreviews = new FacePreviews(QString(), &app);
     app.engine()->rootContext()->setContextProperty("facePreviews", facePreviews);

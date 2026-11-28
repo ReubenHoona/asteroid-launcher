@@ -184,10 +184,42 @@ function exitReason(isFront, visible, displayOff, alert, moving) {
 
 /* The launcher's journal line at the end of an application window (one per window): "app window end: exit motion"
  * or "at once (<reason>)", the app's key ("?" unknown), and ", no last frame" when lipstick kept no frame to animate
- * (the client unmapped its surface before destroying it) */
-function windowEndLine(reason, key, frame) {
+ * (LipstickCompositorWindow.lastFrameKept false: the view had no buffer when the surface went).
+ * R7 B-05: an exit also says where its window is drawn as it starts (`scene`, sceneOf()): ", drawn yes|no, layer z
+ * <z> over|under the face z <z>" */
+function windowEndLine(reason, key, frame, scene) {
+    var s = ""
+    if (scene)
+        s = ", drawn " + (scene.shown ? "yes" : "no") + ", layer z " + scene.z
+            + (scene.z >= scene.faceZ ? " over" : " under") + " the face z " + scene.faceZ
     return "app window end: " + (reason === "" ? "exit motion" : "at once (" + reason + ")")
-           + ", app " + (key ? key : "?") + (frame === false ? ", no last frame" : "")
+           + ", app " + (key ? key : "?") + (frame === false ? ", no last frame" : "") + s
+}
+
+/* R7 B-05: an item is drawn when it and every item above it are visible (Item.visible is the effective visibility)
+ * and none of the items above it is fully transparent (its own opacity is the exit's fade) */
+function shownInScene(item) {
+    if (!item || item.visible !== true)
+        return false
+    for (var p = item.parent; p; p = p.parent)
+        if (p.opacity <= 0)
+            return false
+    return true
+}
+
+/* R7 B-05: where a leaving window is drawn: shown (shownInScene), the z of its layer (its wrapper's parent, the
+ * compositor's application layer) and of the face's layer (declared before it in compositor.qml: at the same z the
+ * application layer is drawn over it) */
+function sceneOf(wrapper, face) {
+    var layer = wrapper ? wrapper.parent : null
+    return { shown: shownInScene(wrapper), z: layer ? layer.z : 0, faceZ: face ? face.z : 0 }
+}
+
+/* R7 B-05: the journal line at the end of an exit: in how many of its frames the window was drawn, and how long it
+ * ran ("app window exit end: app asteroid-settings, drawn in 15 of 15 frames, 251 ms") */
+function exitEndLine(key, frames, shown, ms) {
+    return "app window exit end: app " + (key ? key : "?") + ", drawn in " + shown + " of " + frames + " frames, "
+           + Math.round(ms) + " ms"
 }
 
 var CLOSE_WHEN_HIDDEN = ["asteroid-hrm", "asteroid-compass", "asteroid-map"]

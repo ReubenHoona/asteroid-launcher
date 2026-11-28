@@ -20,6 +20,7 @@ set(SRC
 	offbody.cpp
 	lockservice.cpp
 	touchobserver.cpp
+	inputdebug.cpp
 	facepreviews.cpp
 	wristorientation.cpp
 	worldzones.cpp
@@ -48,6 +49,7 @@ set(HEADERS
 	lockservice.h
 	eoslock.h
 	touchobserver.h
+	inputdebug.h
 	eostouch.h
 	facepreviews.h
 	wristorientation.h
@@ -234,6 +236,7 @@ set(QML_FILES
 	qml/compositor/AppLifecycle.qml
 	qml/compositor/WindowTransitions.qml
 	qml/compositor/OverlayArbiter.qml
+	qml/compositor/InputDebug.qml
 	qml/home/FaceLayer.qml
 	qml/home/Trays.qml
 	qml/home/TilesRing.qml
@@ -457,6 +460,7 @@ set_source_files_properties(qml/compositor/WatchfaceReveal.qml            PROPER
 set_source_files_properties(qml/compositor/AppLifecycle.qml               PROPERTIES QT_RESOURCE_ALIAS compositor/AppLifecycle.qml)
 set_source_files_properties(qml/compositor/WindowTransitions.qml          PROPERTIES QT_RESOURCE_ALIAS compositor/WindowTransitions.qml)
 set_source_files_properties(qml/compositor/OverlayArbiter.qml             PROPERTIES QT_RESOURCE_ALIAS compositor/OverlayArbiter.qml)
+set_source_files_properties(qml/compositor/InputDebug.qml                 PROPERTIES QT_RESOURCE_ALIAS compositor/InputDebug.qml)
 set_source_files_properties(qml/home/FaceLayer.qml                        PROPERTIES QT_RESOURCE_ALIAS home/FaceLayer.qml)
 set_source_files_properties(qml/home/Trays.qml                            PROPERTIES QT_RESOURCE_ALIAS home/Trays.qml)
 set_source_files_properties(qml/home/TilesRing.qml                        PROPERTIES QT_RESOURCE_ALIAS home/TilesRing.qml)

@@ -4,6 +4,7 @@
  */
 
 import QtQuick
+import Nemo.Configuration
 import Nemo.DBus
 import org.asteroid.controls
 import "system.js" as Sys
@@ -20,6 +21,9 @@ import "system.js" as Sys
  * the crown (close-system-dialogs), a swipe back and the display going off
  * (OverlayArbiter). No emergency rows: they have nothing to open here
  * (DECISIONS Q32).
+ * R7 C-19: Developer options > Bug report in menu (/org/asteroidos/developer/bug-report-in-menu) adds Bug report
+ * last (stock global_action_bug_report): it asks for a report (the user unit eos-bugreport-request.service; the
+ * layer's eos-bugreport collects it and posts stock's "Bug report #N is being generated" / "captured") and closes.
  *
  * Instantiated by OverlayArbiter at z `arbiter.layers.powerMenu`. */
 Item {
@@ -32,7 +36,11 @@ Item {
     readonly property bool shown: open
     /* the touch lock exists: its row shows */
     property bool touchLockAvailable: false
-    readonly property var rows: Sys.powerMenuRows(touchLockAvailable)
+    /* R7 C-19: Developer options > Bug report in menu */
+    property bool bugReportAvailable: bugReportSetting.value === true || bugReportSetting.value === "true"
+    readonly property var rows: Sys.powerMenuRows(touchLockAvailable, bugReportAvailable)
+    // the request the Bug report row made (for the tests: the unit it started)
+    property string lastRequest: ""
     readonly property var metrics: Sys.powerMenuMetrics(width, height)
     readonly property alias list: list
 
@@ -65,6 +73,9 @@ Item {
         if (id === "restart")
             //% "Restart"
             return qsTrId("id-restart") + localeManager.changesObserver
+        if (id === "bugReport")
+            //% "Bug report"
+            return qsTrId("id-power-bug-report") + localeManager.changesObserver
         //% "Touch lock"
         return qsTrId("id-qs-touch-lock") + localeManager.changesObserver
     }
@@ -83,10 +94,28 @@ Item {
         case "touchLock":
             touchLockRequested()
             break
+        case "bugReport":
+            // the request goes to root through the user unit (as Settings' factory reset)
+            lastRequest = "eos-bugreport-request.service"
+            userSystemd.call("StartUnit", [lastRequest, "replace"])
+            break
         default:
             return
         }
         close()
+    }
+
+    ConfigurationValue {
+        id: bugReportSetting
+        key: "/org/asteroidos/developer/bug-report-in-menu"
+        defaultValue: false
+    }
+    DBusInterface {
+        id: userSystemd
+        bus: DBus.SessionBus
+        service: "org.freedesktop.systemd1"
+        path: "/org/freedesktop/systemd1"
+        iface: "org.freedesktop.systemd1.Manager"
     }
 
     DBusInterface {

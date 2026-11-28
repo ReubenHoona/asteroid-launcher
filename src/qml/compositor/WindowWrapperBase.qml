@@ -33,6 +33,7 @@ import QtQuick
 import org.asteroid.controls
 import org.asteroid.utils
 import "windowmotion.js" as WM
+import "lifecycle.js" as Life
 
 Item {
     id: wrapper
@@ -68,14 +69,39 @@ Item {
     property real exitScale: 1
     property real exitOpacity: 1
     readonly property alias exitAnimation: exitAnim
+    /* R7 B-05: the exit's frames and how many of them drew the window (lifecycle.js shownInScene), for the journal
+     * line at its end (exitEnded, AppLifecycle): the on-watch proof that the exit is seen */
+    property int exitFrames: 0
+    property int exitFramesShown: 0
+    property real exitStartMs: 0
+    property bool exitReported: false
+    signal exitEnded(int frames, int shown, real ms)
     function playExit() {
         exiting = true
+        // R7 B-05: its client is gone: no touch reaches it while it leaves
+        enabled = false
+        exitFrames = 0
+        exitFramesShown = 0
+        exitStartMs = Date.now()
         exitAnim.restart()
     }
     function finishExit() {
         exitAnim.stop()
+        if (exiting && !exitReported) {
+            exitReported = true
+            exitEnded(exitFrames, exitFramesShown, Date.now() - exitStartMs)
+        }
         if (window && window.delayRemove !== undefined)
             window.delayRemove = false
+    }
+    // R7 B-05: one count per frame of the exit (runs only while it plays)
+    FrameAnimation {
+        running: wrapper.exiting && exitAnim.running
+        onTriggered: {
+            wrapper.exitFrames++
+            if (Life.shownInScene(wrapper))
+                wrapper.exitFramesShown++
+        }
     }
     Connections {
         target: wrapper.window
@@ -86,12 +112,13 @@ Item {
         id: exitAnim
         NumberAnimation {
             target: wrapper; property: "exitScale"; from: 1; to: WM.EXIT.toScale
-            duration: Motion.duration(WM.EXIT.durationMs)
+            // a task transition: Transition animation scale (R7 C-19)
+            duration: WM.transitionMs(WM.EXIT.durationMs, Motion)
             easing.type: Easing.BezierSpline; easing.bezierCurve: WM.EXIT.bezier
         }
         NumberAnimation {
             target: wrapper; property: "exitOpacity"; from: 1; to: 0
-            duration: Motion.duration(WM.EXIT.durationMs)
+            duration: WM.transitionMs(WM.EXIT.durationMs, Motion)
             easing.type: Easing.BezierSpline; easing.bezierCurve: WM.EXIT.bezier
         }
         onFinished: wrapper.finishExit()

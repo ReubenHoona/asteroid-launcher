@@ -564,6 +564,22 @@ Compositor {
         }
     }
 
+    /* R7 B-05: the windows playing the task close exit. compositor.qml shows the application layer only while an
+     * application is in front (appActive), and an exit starts with the face in front (setCurrentWindow(null)): so
+     * the leaving window was hidden with its layer from the exit's first frame (on the watch: the journal said
+     * "exit motion", the screen went from the app to the full face with nothing between). The layer now also
+     * shows while an exit plays (exitShowing), over the face (z 2 over the face's 0) */
+    property var exitingWindows: []
+    readonly property bool exitShowing: exitingWindows.length > 0
+    function endExitShowing(w) {
+        var i = exitingWindows.indexOf(w)
+        if (i < 0)
+            return
+        var l = exitingWindows.slice()
+        l.splice(i, 1)
+        exitingWindows = l
+    }
+
     /* R5 B-05: the application in front closed its window itself: the face is shown under it (close-enter
      * @null) and the window leaves with the task close exit (WindowWrapperBase.playExit); anything else goes
      * at once (lifecycle.js exitsWithMotion) */
@@ -573,15 +589,27 @@ Compositor {
         var moving = typeof transitions !== "undefined" && transitions !== null && transitions.windowMoving === true
         var why = Life.exitReason(topmostWindow === w, w.visible, displayIsOff || Lipstick.compositor.displayAmbient,
                                   alertWindow === w, moving)
-        // R6 B-05 diagnostics: one journal line per window end (the on-watch check of a kill and a self close);
-        // the surface still exists while lipstick says closing(): did it keep a frame?
-        var surface = w.window ? w.window.surface : null
-        console.info(Life.windowEndLine(why, keyOf(w), surface ? surface.hasContent === true : undefined))
+        // R6 B-05 diagnostics: one journal line per window end (the on-watch check of a kill and a self close).
+        // R7: the surface is already gone from the item when lipstick says closing() (QWaylandView drops it before
+        // the surface's destruction signal): whether a frame was kept is lipstick's lastFrameKept
+        var key = keyOf(w)
+        var frame = w.window && w.window.lastFrameKept !== undefined ? w.window.lastFrameKept === true : undefined
         w.endLogged = true
         if (why === "") {
+            exitingWindows = exitingWindows.concat([w])
+            w.exitEnded.connect(function (frames, shown, ms) {
+                comp.endExitShowing(w)
+                console.info(Life.exitEndLine(key, frames, shown, ms))
+            })
             setCurrentWindow(null)
+            // the leaving window is not the one a new application hides (setCurrentWindow's prev): it plays on
+            if (topmostApplicationWindow === w)
+                topmostApplicationWindow = null
             w.playExit()
+            // where it is drawn as the exit starts (lifecycle.js sceneOf)
+            console.info(Life.windowEndLine(why, key, frame, Life.sceneOf(w, root.homeItem)))
         } else {
+            console.info(Life.windowEndLine(why, key, frame))
             w.finishExit()
         }
     }
@@ -752,6 +780,9 @@ Compositor {
         }
         if (topmostApplicationWindow == w)
             topmostApplicationWindow = null
+        // R7 B-05: a window removed while its exit plays (lipstick's one second at most) shows no more
+        if (w)
+            endExitShowing(w)
         delete meta[id]
         countHidden()
         scheduleFreeze()

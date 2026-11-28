@@ -88,6 +88,13 @@ set_target_properties(tst_touch PROPERTIES AUTOMOC ON)
 target_include_directories(tst_touch PRIVATE ../src)
 target_link_libraries(tst_touch PRIVATE Qt6::Core Qt6::Gui)
 
+# R7 C-19: the input debug observer of Pointer location, Show taps, Show rotary input (src/inputdebug.*):
+#   ./tst_inputdebug   (offscreen)
+add_executable(tst_inputdebug tst_inputdebug.cpp ../src/inputdebug.cpp ../src/inputdebug.h)
+set_target_properties(tst_inputdebug PROPERTIES AUTOMOC ON)
+target_include_directories(tst_inputdebug PRIVATE ../src)
+target_link_libraries(tst_inputdebug PRIVATE Qt6::Core Qt6::Gui)
+
 # The freezer of hidden applications (lipstick/src/compositor/eosfreezer.h), plain C++
 add_executable(tst_freezer tst_freezer.cpp)
 target_include_directories(tst_freezer PRIVATE ../lipstick/src/compositor)
