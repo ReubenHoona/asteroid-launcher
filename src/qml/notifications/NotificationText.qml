@@ -68,6 +68,10 @@ Column {
         return h !== undefined && h !== null && String(h) !== ""
     }
 
+    // R8 B-04: an open conversation has stock's Message header instead (SysUI kql: the people's pictures
+    // and the app's icon, centred; no app name, no time): NotificationMessageHeader
+    readonly property bool messageHeader: centredTitle
+
     // The header (E08-E10, grw.java:7450-7712): a 24 dp circle (iconSize) in the app's
     // accent with a glyph 3/4 of it (18 dp) in onPrimary, 6 dp, the app name (titleSmall,
     // onSurfaceVariant, takes the free width), 6 dp, the time (bodyMedium,
@@ -76,7 +80,8 @@ Column {
         id: header
         x: nt.headerInset
         width: parent.width - 2 * nt.headerInset
-        height: iconCircle.height
+        visible: !nt.messageHeader
+        height: visible ? iconCircle.height : 0
         readonly property real gap: Theme.dp(6)
 
         Rectangle {
@@ -113,6 +118,18 @@ Column {
             role: "bodyMedium"
             color: Theme.color.onSurfaceVariant
         }
+    }
+
+    NotificationMessageHeader {
+        id: messageHeaderView
+        width: parent.width
+        visible: nt.messageHeader
+        height: visible ? implicitHeight : 0
+        notification: nt.messageHeader ? nt.notification : null
+        messages: nt.messageHeader ? conversationView.messages : []
+        group: conversationView.showSenders
+        accent: nt.accentOf(nt.notification)
+        iconName: nt.iconOf(nt.notification)
     }
 
     // 2 dp between the header and the title (grw.java:6163-6190 padding top 2 dp)
