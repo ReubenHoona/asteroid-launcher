@@ -10,6 +10,9 @@
 //    with no letter first gets the contact icon; a tap opens the Contacts app on the contact; the chooser's rows
 //    are the module's list, starred first, then by name; nothing of the module is made unless a slot shows a
 //    contact (or the editor lists them).
+//  - R6: Search Maps (Google Maps' MapsSearchComplicationDataSourceService, ICON): the search glyph, "Search Maps",
+//    a tap asks the Map app for its search (/map/open "search@<ms>") and opens it; both Maps sources fill only
+//    the slots that take an icon (stock declares ICON only).
 // Invented contacts only. Staged as tst_ambientsources.qml (MODE=amb) with ContactSource.qml; shot in
 // /tmp/r5aod-shots/a16-slots.png.
 import QtQuick
@@ -107,6 +110,39 @@ Item {
             sources.ambient = true
             sources.hubDrawn = true
             compare(sources.info("map").text, "Show map")
+            sources.ambient = false
+            sources.hubDrawn = false
+        }
+
+        function test_02b_search_maps() {
+            verify(sources.isSource("mapsearch"))
+            verify(sources.all.indexOf("mapsearch") === sources.all.indexOf("map") + 1, "after Show map")
+            compare(sources.name("mapsearch"), "Search Maps")
+            compare(FE.appOf("mapsearch"), "maps")
+            var d = sources.info("mapsearch")
+            compare(d.type, "icon")
+            compare(d.title, "Search Maps")
+            compare(d.icon, "ios-search")
+            desktop.launched = []
+            Backend.confSet("/map/open", "")
+            sources.open("mapsearch", null)
+            compare(desktop.launched, ["asteroid-map"])
+            var req = String(Backend.confGet("/map/open"))
+            verify(req.indexOf("search@") === 0, req)
+            verify(Math.abs(Number(req.slice(7)) - Date.now()) < 5000, "a fresh request")
+            // Show map asks for nothing: the Map app's start page
+            Backend.confSet("/map/open", "")
+            sources.open("map", null)
+            compare(String(Backend.confGet("/map/open")), "")
+            // ICON only: a bulb takes them, the long slot does not
+            verify(FE.accepts("mapsearch", FE.slotTypes("bulb")))
+            verify(!FE.accepts("mapsearch", FE.slotTypes("long")))
+            verify(!FE.accepts("map", FE.slotTypes("long")))
+            verify(!FE.accepts("mapsearch", FE.slotTypes("ring")))
+            // it stays in the always-on screen (nothing in it goes stale)
+            sources.ambient = true
+            sources.hubDrawn = true
+            compare(sources.info("mapsearch").text, "Search Maps")
             sources.ambient = false
             sources.hubDrawn = false
         }

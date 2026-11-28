@@ -315,6 +315,43 @@ function focusCardio(c) {
         return { known: false, percent: 0, load: load, ratio: 0 }
     return { known: true, percent: Math.round(100 * load / high), load: load, ratio: Math.min(1, load / high) }
 }
+
+/* ---- Cardio Load (R6 E-09) ---- */
+
+var CARDIO_WEEK_DAYS = 7
+/* The Cardio Load tile's week from HealthMetricsLoader.cardioLoad(today) (stock zxh.java, CardioLoadWeeklyTileData):
+ * { calibrated (sensorlogd's hasTarget), daysLeft (days still needed, at least 1), today (today's load), load (the
+ * week's: the seven days of `week` that have one, floor, as tpe.java sums them; today's load when there is no week),
+ * known (a target), target (seven times the top of the day's target: stock's weekly target is the account's), percent
+ * (round, tul.bc), ratio (0..2, as the Main goal's ring), kind (left, met, over), met, times (whole load / target when
+ * over, stock's "%1$dx") } */
+function weeklyCardio(c) {
+    c = c || {}
+    var today = Math.max(0, Math.round(Number(c.load) || 0))
+    var week = c.week || []
+    var sum = 0
+    for (var i = 0; i < week.length; i++) {
+        var l = Number(week[i] ? week[i].load : -1)
+        if (l >= 0)
+            sum += l
+    }
+    if (week.length === 0)
+        sum = today
+    var load = Math.floor(sum)
+    var none = { calibrated: false, daysLeft: Math.max(1, Math.round(Number(c.daysLeft) || 0)), today: today, load: load,
+                 known: false, target: 0, percent: 0, ratio: 0, kind: "none", met: false, times: 0 }
+    if (c.hasTarget !== true)
+        return none
+    none.calibrated = true
+    var high = Number(c.high) || 0
+    if (!(high > 0))
+        return none
+    var target = Math.floor(CARDIO_WEEK_DAYS * high)
+    var s = goalState(load, target)
+    return { calibrated: true, daysLeft: 0, today: today, load: load, known: true, target: target,
+             percent: Math.round(100 * load / target), ratio: s.ratio, kind: s.kind, met: s.met,
+             times: s.kind === "over" ? Math.floor(load / target) : 0 }
+}
 /* Fitbit's assessment of a sleep score (aahn.java: Excellent, Good, Fair, Poor; Fitbit's bands 90, 80, 60) */
 function sleepWord(score) {
     var s = Number(score)

@@ -82,6 +82,9 @@ Item {
         "lastactivity": { app: "asteroid-exercise", file: "tiles/LastActivityTile.qml", name: qsTrId("id-tile-last-activity"), icon: "ios-run" },
         // R5 E-17: stock's Focus Metrics (TileFocusMetricsService, 0x7f140886), in the add list
         "focusmetrics": { app: "asteroid-health", file: "tiles/FocusMetricsTile.qml", name: qsTrId("id-tile-focus-metrics"), icon: "ms-monitor_heart" },
+        // R6 E-09: stock's Cardio Load (TileReadinessAndLoadService, its label 0x7f140c27; the load half), in the add list
+        //% "Cardio Load"
+        "cardioload": { app: "asteroid-health", file: "tiles/CardioLoadTile.qml", name: qsTrId("id-tile-label-cardio-load"), icon: "ms-monitor_heart" },
         //% "Maps"
         "maps": { app: "asteroid-map", file: "tiles/MapsTile.qml", name: qsTrId("id-tile-maps"), icon: "ios-map-outline" },
         //% "Solar"

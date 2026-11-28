@@ -7,6 +7,8 @@
 // rounded_window_exit, scale 1 -> 0.75 about the centre and alpha 1 -> 0 in 250 ms on (0.4, 0, 0.2, 1)), when it
 // is the window in front and seen (lifecycle.js exitsWithMotion); then its delayRemove goes false and lipstick
 // removes it. The window is a stand-in with LipstickCompositorWindow's delayRemove and closing(). MODE=st.
+// R6 B-05: the reason a window's end is not animated (lifecycle.js exitReason) and its journal line
+// ("app window end: exit motion | at once (<reason>)", windowEndLine) for the on-watch check.
 import QtQuick
 import QtTest
 import "st/qml/compositor/lifecycle.js" as Life
@@ -72,6 +74,25 @@ Item {
             tryCompare(win, "delayRemove", false, 2000)
             compare(w.exitScale, 0.75)
             compare(w.opacity, 0)
+        }
+
+        function test_04_end_reasons_and_lines() {
+            compare(Life.exitReason(true, true, false, false, false), "", "in front and seen: the exit motion")
+            compare(Life.exitReason(false, true, false, false, false), "not in front")
+            compare(Life.exitReason(true, false, false, false, false), "hidden")
+            compare(Life.exitReason(true, true, true, false, false), "display off")
+            compare(Life.exitReason(true, true, false, true, false), "system alert")
+            compare(Life.exitReason(true, true, false, false, true), "a transition moves it")
+            compare(Life.exitReason(false, false, true, true, true), "system alert", "the first reason")
+            // exitsWithMotion is exactly "no reason"
+            for (var i = 0; i < 32; i++) {
+                var a = [!!(i & 1), !!(i & 2), !!(i & 4), !!(i & 8), !!(i & 16)]
+                compare(Life.exitsWithMotion(a[0], a[1], a[2], a[3], a[4]), Life.exitReason(a[0], a[1], a[2], a[3], a[4]) === "", "case " + i)
+            }
+            compare(Life.windowEndLine("", "asteroid-settings", true), "app window end: exit motion, app asteroid-settings")
+            compare(Life.windowEndLine("display off", "asteroid-timer", true), "app window end: at once (display off), app asteroid-timer")
+            compare(Life.windowEndLine("", "asteroid-weather", false), "app window end: exit motion, app asteroid-weather, no last frame")
+            compare(Life.windowEndLine("removed with no close signal", "", undefined), "app window end: at once (removed with no close signal), app ?")
         }
 
         function test_03_at_once() {

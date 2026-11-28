@@ -219,7 +219,7 @@ var APPS = {
     weather: "weather", uv: "weather", precipitation: "weather", aqi: "weather", sun: "weather",
     nextevent: "calendar",
     alarm: "clock", timer: "clock", stopwatch: "clock", moon: "clock", countdown: "clock",
-    media: "media", assistant: "assistant", map: "maps", contact: "contacts"
+    media: "media", assistant: "assistant", map: "maps", mapsearch: "maps", contact: "contacts"
 }
 function appOf(kind) {
     return APPS.hasOwnProperty(kind) ? APPS[kind] : "settings"
@@ -248,9 +248,10 @@ var SOURCE_TYPES = {
     alarm: ["SHORT_TEXT"], timer: ["SHORT_TEXT"], stopwatch: ["SHORT_TEXT"], countdown: ["SHORT_TEXT", "LONG_TEXT"],
     media: ["LARGE_IMAGE", "SMALL_IMAGE", "LONG_TEXT"], assistant: ["MONOCHROMATIC_IMAGE", "SMALL_IMAGE", "LONG_TEXT"],
     app: ["SMALL_IMAGE", "LONG_TEXT"],
-    // the sources added after A-14 (stock-providers.tsv): Favorite contact SMALL_IMAGE, Show map ICON, Cardio load
-    // GOAL_PROGRESS and SHORT_TEXT
-    contact: ["SMALL_IMAGE"], map: ["MONOCHROMATIC_IMAGE"], cardioload: ["GOAL_PROGRESS", "SHORT_TEXT"]
+    // the sources added after A-14 (stock-providers.tsv): Favorite contact SMALL_IMAGE, Google Maps' Show map and
+    // Search Maps ICON only, Cardio load GOAL_PROGRESS and SHORT_TEXT
+    contact: ["SMALL_IMAGE"], map: ["MONOCHROMATIC_IMAGE"], mapsearch: ["MONOCHROMATIC_IMAGE"],
+    cardioload: ["GOAL_PROGRESS", "SHORT_TEXT"]
 }
 /* The types a slot takes, by its shape, as the Pixel faces declare their slots (watch_face_*.xml, RWF
  * strings.xml:86,100,172; watchface-catalogue AUDIT 2.5): a round bulb, a line, an edge arc, the long slot
