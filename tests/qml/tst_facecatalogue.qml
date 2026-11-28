@@ -15,7 +15,8 @@
  *    the carousel's name), screenshots;
  *  - A-08 (R6): the Adventure face (the 42 colours and their roles, the five layouts' parts and slots, the
  *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots;
- *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), screenshots.
+ *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), and the Radial
+ *    face (the dial, its hands, the styles, the three bulbs, the outline always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -694,6 +695,71 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/031-analog.qml"), "Analog")
+        }
+
+        // ---- A-10 (R6): Radial ----
+        function test_a10_radial() {
+            at(10, 9, false)
+            var f = load("032-radial")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the 35, Bubble Gum (four_colorway index 34); Styles None (default), Numerals, Dashes I, Dashes II
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.opt("color"), "bubble-gum")
+            compare(f.eosOptions[1].labels, ["None", "Numerals", "Dashes I", "Dashes II"])
+            compare(f.opt("styles"), "none")
+            compare(f.opt("seconds"), true)
+            // three bulbs down the right (Top 110,20 Center 132.5,74.5 Bottom 110,129 units): Weather, Date and
+            // month, Heart rate
+            compare(activeSlots(f), ["bottom", "center", "top"])
+            var t = slotOf(f, "top"), c = slotOf(f, "center"), b = slotOf(f, "bottom")
+            compare([t.x, t.y, t.width], [220, 40, 86])
+            compare([c.x, c.y], [265, 149])
+            compare([b.x, b.y], [220, 258])
+            compare([t.defaultSource, c.defaultSource, b.defaultSource], ["weather", "datemonth", "heartrate"])
+            // the dial (gqn: 58 units at -33 units): centre 126, 192, r 116, the colour at 15 % (alpha 38: the preview's
+            // #261E23 over black)
+            var dial = findAll(f, "eosRadialDial")[0]
+            compare([dial.x, dial.y, dial.width], [10, 76, 232])
+            compare(String(dial.color), "#26ffcaed")
+            // the hands on the dial's centre: the hour 18 px in the colour, the minute 4 px white, the seconds in the
+            // dark tone (Bubble Gum d #EF8FBD)
+            var h = findAll(f, "eosRadialHourHand")[0], m = findAll(f, "eosRadialMinuteHand")[0]
+            compare([h.x, h.y, h.rotation, h.length, h.w], [126, 192, 304.5, 61.6, 18])
+            compare(String(h.color), "#ffcaed")
+            compare([m.rotation, m.length, m.w], [54, 100, 4])
+            compare(String(f.dark), "#ef8fbd")
+            verify(findAll(f, "eosRadialSecondHand")[0].visible)
+            compare(findAll(f, "eosRadialNumeral").length + findAll(f, "eosRadialDash").length, 0)
+            shoot("radial-1009.png")
+            // the styles, in the dial
+            f.eosStyle = { styles: "numerals" }
+            var nums = findAll(f, "eosRadialNumeral")
+            compare(nums.length, 12)
+            compare(String(nums[0].color), "#bdc1c6")
+            var nine = middleOf(nums[8])
+            verify(Math.abs(nine.x - (126 - 97)) <= 0.5 && Math.abs(nine.y - 192) <= 0.5, nine.x + "," + nine.y)
+            f.eosStyle = { styles: "dashes1" }
+            compare(findAll(f, "eosRadialDash").length, 12)
+            compare(findAll(f, "eosRadialTick").length, 0)
+            f.eosStyle = { styles: "dashes2" }
+            compare(findAll(f, "eosRadialDash").length, 12)
+            compare(findAll(f, "eosRadialTick").length, 48)
+            shoot("radial-dashes2-1009.png")
+            // always-on: the dial an outline (5.7 px), the hands thin and dim, no second hand; no hub items
+            at(10, 9, true)
+            f = load("032-radial")
+            tryCompare(f, "blend", 1, 5000)
+            dial = findAll(f, "eosRadialDial")[0]
+            compare(String(dial.color), "#00000000")
+            compare(dial.border.width, 5.7)
+            verify(!findAll(f, "eosRadialSecondHand")[0].visible)
+            compare(findAll(f, "eosRadialHourHand")[0].w, 18 * Kit.HAND_AMBIENT_WIDTH)
+            compare(findAll(f, "eosHubHour").length, 0)
+            shoot("radial-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/032-radial.qml"), "Radial")
         }
     }
 }

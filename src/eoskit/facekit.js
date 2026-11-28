@@ -642,6 +642,30 @@ var ANALOG = {
     dots: { r: 185, d: 6 }
 }
 
+/* Radial (A-10; watch_face_timeintime.xml, TimeInTimeWatchFaceService; RWF gpk 20, gqn, glq a and x-z;
+ * preview_timeintime.png): a small filled dial at the left with its own hands, three bulbs down the right. Color: the
+ * 35, default Bubble Gum (index 34); Styles None (default), Numerals, Dashes I, Dashes II (tickstyle_timeintime_*,
+ * untinted); Seconds on.
+ * gqn: the dial ("clock-bound", "circular-frame-fill") is a circle of 58 units at -33 units from the middle: centre
+ * (126, 192), r 116 px, filled with the colour at 15 % (alpha 38/255 over black: the preview's #261E23 for Bubble
+ * Gum); always-on it is an outline of 2.85 units (5.7 px) instead ("circularborder-frame-stroke-ambient"). The hands
+ * (gqn 6, 7, 13, 14, 16; the
+ * preview): the hour a capsule 9 units wide (18 px) from -4.59 units, 40 long (to 70.8 px), in the colour; the minute
+ * 2 units (4 px), round, to 53 units (the preview's tip at 102 px), white; the seconds 2 px to 105 px over an 8 px dot,
+ * in the colour's dark tone. */
+var RADIAL_STYLES = ["none", "numerals", "dashes1", "dashes2"]
+var RADIAL_STYLE_NAMES = ["None", "Numerals", "Dashes I", "Dashes II"]
+var RADIAL = {
+    dial: { cx: 126, cy: 192, r: 116, fill: 0.15, ring: 5.7 },
+    // the slots (Top 110,20 Center 132.5,74.5 Bottom 110,129 units, 43 across)
+    top: bulbAt(220, 40), center: bulbAt(265, 149), bottom: bulbAt(220, 258),
+    hands: { hour: 61.6, hourWidth: 18, minute: 100, minuteWidth: 4, second: 105, secondWidth: 2, dot: 8 },
+    // in the dial (centre 126, 192): Numerals 1 ... 12 on r 97 (16 px digits: Roboto 22 px, #BDC1C6); Dashes I 12
+    // white dashes r 100.5-108.5, 2 px; Dashes II those and a 1 px tick each minute, r 105.5-108.5
+    numerals: { size: 22, radius: 97, color: "#bdc1c6" },
+    dashes: { r: [100.5, 108.5], width: 2, minute: [105.5, 108.5], minuteWidth: 1 }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 
