@@ -429,7 +429,9 @@ Item {
     }
 
     /* Accessibility (W3-launcher-a11y-security): magnification (the scene's own transform), the
-     * vibration watch, and the screen reader's state (KeyRouter reads its shortcut and toggle) */
+     * vibration watch, and the screen reader (KeyRouter reads its shortcut and toggle; R8 C-08: it reads
+     * this scene, the application layer being the applications' own, and draws its focus outline over
+     * everything) */
     Magnifier {
         id: magnifier
         z: 7
@@ -445,7 +447,13 @@ Item {
         displayOn: comp ? !comp.displayIsOff : true
         onFace: root.faceCurrent
     }
-    ScreenReader { id: screenReader }
+    ScreenReader {
+        id: screenReader
+        z: 9
+        sceneRoot: root
+        windowLayer: appLayer
+        lifecycle: comp
+    }
 
     KeyRouter { id: keyRouter }
 

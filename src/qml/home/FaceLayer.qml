@@ -308,13 +308,16 @@ Item {
                 watchfaceLoader.enabled = false
                 Qt.callLater(function () { watchfaceLoader.enabled = true })
             }
-            // stock's "Edit watch face" accessibility action: the long click that opens the picker
+            /* The screen reader (R8 C-08) reads the face as its time and date (the watch face's content
+             * description: the time in the watch's 12 / 24 hour format, the day); its texts are not read one
+             * by one. The picker opens with the reader's long press (a double tap held), which reaches
+             * the long press above; a double tap is a tap on the face, as TalkBack's click. */
             Accessible.role: Accessible.Pane
             //% "Watch face"
-            Accessible.name: qsTrId("id-face-watchface") + localeManager.changesObserver
-            //% "Edit watch face"
-            Accessible.description: qsTrId("id-face-edit") + localeManager.changesObserver
-            Accessible.onPressAction: desktop.openFacePicker()
+            readonly property string faceWord: qsTrId("id-face-watchface") + localeManager.changesObserver
+            Accessible.name: typeof wallClock !== "undefined" && wallClock && wallClock.time
+                             ? Qt.formatTime(wallClock.time, typeof use12H !== "undefined" && use12H.value === true ? "h:mm AP" : "HH:mm")
+                               + ", " + Qt.formatDate(wallClock.time, "dddd d MMMM") : faceWord
             // the face on screen and its file, for the clock (checkSeconds)
             readonly property Item activeFace: nightstandWatchfaceActive ? nightstandWatchfaceLoader.item
                                                                          : (watchfaceLoader.item ? watchfaceLoader.item : fallbackLoader.item)

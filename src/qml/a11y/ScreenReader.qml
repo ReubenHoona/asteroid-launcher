@@ -5,47 +5,70 @@
 
 import QtQuick
 import Nemo.Configuration
+import Nemo.DBus
 import org.asteroid.controls
+import org.asteroid.utils
 import "a11y.js" as A11y
 
 /*
- * The screen reader's skeleton (W3-launcher-a11y-security,
- * accessibility-lock-security-18; DECISIONS.md Q43: build it, it needs a TTS
- * engine). Stock is TalkBack (TalkbackFragment, TalkBack's values-watch):
- * Settings > Accessibility > TalkBack switch with the "full control" dialog,
- * the Button shortcut (triple press of the side button, KeyRouter), the focus
- * ring (#bf39b500, 4 dp, thick 6 dp), the Wear gestures (A11y.swipeAction and
- * tapAction), and, while it is on, Always-on screen, Tilt-to-wake and Raise
- * to talk off ("TalkBack is on").
+ * The screen reader (AUDIT-72 C-08; stock TalkBack for Wear, TalkbackFragment and TalkBack's
+ * values-watch). On with Settings > Accessibility > Screen reader (dconf
+ * /org/asteroidos/a11y/screen-reader) or the Button shortcut (a triple press of the side button,
+ * KeyRouter, with /org/asteroidos/a11y/screen-reader-button-shortcut), when the image can speak
+ * (asteroid-assistant's speech helper: Speak).
  *
- * What is here: the on/off state and the shortcut (the names KeyRouter and
- * the SOS countdown already read: shortcutEnabled, toggle(), touchExploring),
- * the dconf keys, the focus ring over a node, traversal (next, previous,
- * activate) over the nodes a provider lists, the gesture map, the spoken text
- * through `speaker` when the image has one, and the always-on screen forced
- * off while it is on (saved and put back).
+ * How it works, as Android's accessibility does it:
+ *  - the touches: ScreenReaderInput (C++, `screenReaderInput`) takes every touch of the launcher's
+ *    window while the reader runs and gives the gestures: one finger right / left = next / previous,
+ *    a double tap = activate, a double tap held = long press, right then up / down = volume up /
+ *    down, a single tap or a finger resting and moving = explore by touch (the node under it),
+ *    two fingers double tap held = media (no handler yet); two fingers dragging reach the screen as
+ *    one finger (scroll, the swipe back from the left edge, the panels);
+ *  - the crown: it scrolls what is on screen as before (RotaryInput); while the focus is on a node
+ *    outside anything that scrolls it moves the focus instead (TalkBack MotionEventController);
+ *  - the nodes: ScreenReaderAgent (org.asteroid.controls) reads Accessible.* of the items where they
+ *    are: the launcher's own screens (the face, tiles, the app list, quick settings, notifications,
+ *    the overlays) through the agent of ScreenReaderTree.qml, an application's through the agent its
+ *    Application runs while the reader is on (org.asteroidos.a11y.agent.p<pid> on the session bus).
+ *    What the launcher draws over an application (a heads-up, a call, the power menu) comes first; an
+ *    application is read when nothing of the launcher is over it (the agent's windowShown);
+ *  - what is said: TalkBack's description, state, name, type (pref_node_desc_order_default
+ *    state_name_role_pos, the role and state words of TalkBack's strings), through
+ *    asteroid-assistant's Speak (the speaker at the Text-to-speech output rate); a new one cuts the
+ *    one before. "Screen reader on" / "off" as TalkBack's "TalkBack on" / "TalkBack off", and the
+ *    title of a window that comes to the front;
+ *  - the focus outline: the agent that has the node draws it (the application its own; the
+ *    launcher's here), TalkBack's #bf39b500, 4 dp.
+ * While it runs, Always-on screen is off and comes back as it was (TalkBack is on: stock turns it
+ * off), and the SOS countdown is longer (KeyRouter).
  *
- * What is not: the nodes of the other applications' windows (a Qt
- * accessibility bridge to the compositor: only items of the launcher with
- * Accessible.* can be listed), the explore-by-touch filter in the compositor,
- * and the TTS engine itself (espeak-ng or piper is not in the image). Until
- * those exist `available` is false and the shortcut stays off: the switch in
- * Settings must not be shown. See pkg/W3-launcher-a11y-security/NOTES.md.
- *
- * dconf: /org/asteroidos/a11y/screen-reader (b), -button-shortcut (b),
- * -speech-rate (i, 60 to 400, 100).
+ * Battery: off, nothing runs: no filter, no agent, no bus call. On, nothing polls: everything
+ * follows a gesture.
  */
 Item {
     id: sr
     objectName: "screenReader"
     anchors.fill: parent
+    // the reader's own outline is not read
+    property bool eosA11yHidden: true
 
-    // a TTS engine and a node provider exist (the image sets these when they do)
-    property bool available: false
-    // object with say(text, rate) and stop(); null when the image has no engine
-    property QtObject speaker: typeof speech !== "undefined" ? speech : null
-    // function () -> [{ name, role, x, y, width, height, activate: function, longPress: function }] in reading order
-    property var provider: null
+    // the speech helper of asteroid-assistant (Speak), as Settings' Text-to-speech output finds it
+    readonly property string ttsHelper: "/usr/libexec/asteroid-assistant/asteroid-assistant-tts"
+    property bool available: FileInfo.exists(ttsHelper)
+    // say(text) and stop(): asteroid-assistant over the bus; a test puts its own
+    property QtObject speaker: assistantSpeaker
+    // the compositor's scene: its root and the layer of the applications (compositor.qml)
+    property Item sceneRoot: null
+    property Item windowLayer: null
+    // AppLifecycle (the window in front)
+    property QtObject lifecycle: null
+    // the touch and crown filter (main.cpp), none in tests
+    property QtObject input: typeof screenReaderInput !== "undefined" ? screenReaderInput : null
+    // the launcher's agent: ScreenReaderTree.qml's; a test puts its own
+    property QtObject localAgent: null
+    readonly property QtObject local: localAgent ? localAgent : (treeLoader.item ? treeLoader.item.agent : null)
+    // the application's agent: call(method, args, done(answer)); the bus by default, a test puts its own
+    property var appCall: busCall
 
     ConfigurationValue {
         id: onSetting
@@ -57,11 +80,6 @@ Item {
         key: "/org/asteroidos/a11y/screen-reader-button-shortcut"
         defaultValue: false
     }
-    ConfigurationValue {
-        id: rateSetting
-        key: "/org/asteroidos/a11y/screen-reader-speech-rate"
-        defaultValue: A11y.SPEECH_RATE_NORMAL
-    }
     // Settings > Display > Always-on screen: put back when the reader goes off
     ConfigurationValue {
         id: aodSetting
@@ -72,21 +90,67 @@ Item {
     readonly property bool running: available && (onSetting.value === true || onSetting.value === "true")
     readonly property bool shortcutEnabled: available && (shortcutSetting.value === true || shortcutSetting.value === "true")
     readonly property bool touchExploring: running
-    readonly property int speechRate: Math.max(A11y.SPEECH_RATE_MIN, Math.min(A11y.SPEECH_RATE_MAX, Math.round(Number(rateSetting.value))))
     property bool thick: false
 
-    // the node in focus
-    property var nodes: []
-    property int focusIndex: -1
-    readonly property var focused: focusIndex >= 0 && focusIndex < nodes.length ? nodes[focusIndex] : null
+    // who has the focus: "launcher", "app" or ""
+    property string owner: ""
+    // the node in focus, as its agent described it
+    property var focused: null
     // what was said last (the tests)
     property string lastSpoken: ""
     // the always-on screen was on when the reader came up
     property var savedAod: undefined
 
+    // the application in front and its process
+    readonly property Item frontWindow: lifecycle && lifecycle.topmostWindow ? lifecycle.topmostWindow : null
+    readonly property real frontPid: frontWindow && frontWindow.window ? frontWindow.window.processId : 0
+
     signal volumeStep(int direction)
-    signal scrollRequested(string direction)
     signal mediaRequested()
+
+    // TalkBack's words (values/strings.xml: value_*, heading_template, talkback_on, talkback_disabled)
+    readonly property var words: ({
+        //% "Button"
+        button: qsTrId("id-sr-role-button"),
+        //% "Switch"
+        switch: qsTrId("id-sr-role-switch"),
+        //% "Check box"
+        checkbox: qsTrId("id-sr-role-checkbox"),
+        //% "Radio button"
+        radio: qsTrId("id-sr-role-radio"),
+        //% "Slider"
+        slider: qsTrId("id-sr-role-slider"),
+        //% "Heading"
+        heading: qsTrId("id-sr-role-heading"),
+        //% "Image"
+        image: qsTrId("id-sr-role-image"),
+        //% "Edit box"
+        editbox: qsTrId("id-sr-role-editbox"),
+        //% "Link"
+        link: qsTrId("id-sr-role-link"),
+        //% "Tab"
+        tab: qsTrId("id-sr-role-tab"),
+        //% "Progress bar"
+        progress: qsTrId("id-sr-role-progress"),
+        //% "Drop down list"
+        dropdown: qsTrId("id-sr-role-dropdown"),
+        //% "on"
+        on: qsTrId("id-sr-state-on"),
+        //% "off"
+        off: qsTrId("id-sr-state-off"),
+        //% "checked"
+        checked: qsTrId("id-sr-state-checked"),
+        //% "not checked"
+        notChecked: qsTrId("id-sr-state-not-checked"),
+        //% "selected"
+        selected: qsTrId("id-sr-state-selected"),
+        //% "disabled"
+        disabled: qsTrId("id-sr-state-disabled"),
+        //% "Unlabelled"
+        unlabelled: qsTrId("id-sr-unlabelled"),
+        //% "%1 percent"
+        percent: qsTrId("id-sr-percent")
+    })
 
     function toggle() {
         if (!available)
@@ -95,45 +159,142 @@ Item {
     }
 
     function say(text) {
-        lastSpoken = text
-        if (speaker !== null && running)
-            speaker.say(text, speechRate)
-    }
-
-    function refresh() {
-        nodes = provider ? provider() : []
-        if (focusIndex >= nodes.length)
-            focusIndex = nodes.length - 1
-    }
-
-    function focusNode(i) {
-        refresh()
-        if (i < 0 || i >= nodes.length)
+        if (!running || text === "")
             return
-        focusIndex = i
-        say(nodes[i].name)
+        lastSpoken = text
+        if (speaker !== null)
+            speaker.say(text)
     }
 
-    function next() { focusNode(focusIndex < 0 ? 0 : Math.min(nodes.length - 1, focusIndex + 1)) }
-    function previous() { focusNode(focusIndex < 0 ? 0 : Math.max(0, focusIndex - 1)) }
+    function describe(n) { return A11y.describe(n, words) }
+
+    function parse(answer) {
+        if (answer === null || answer === undefined || answer === "")
+            return null
+        if (typeof answer === "string") {
+            try { return JSON.parse(answer) } catch (e) { return null }
+        }
+        return answer
+    }
+    function isNode(n) { return n !== null && n !== undefined && n.name !== undefined }
+
+    // a node came into focus: said, and the other agent lets its focus go
+    function focusFrom(who, n) {
+        if (owner !== who) {
+            if (owner === "launcher" && local)
+                local.clear()
+            else if (owner === "app")
+                appCall("Clear", [], function () {})
+        }
+        owner = who
+        focused = n
+        say(describe(n))
+    }
+
+    function busCall(method, args, done) {
+        if (!running || frontPid <= 0) {
+            done(null)
+            return
+        }
+        var typed = []
+        for (var i = 0; i < args.length; i++)
+            typed.push({ "type": method === "Scroll" ? "i" : "d", "value": args[i] })
+        appBus.typedCall(method, typed, function (r) { done(r) }, function () { done(null) })
+    }
+    property QtObject appBus: DBusInterface {
+        bus: DBus.SessionBus
+        service: sr.frontPid > 0 ? "org.asteroidos.a11y.agent.p" + Math.round(sr.frontPid) : ""
+        path: "/org/asteroidos/a11y/agent"
+        iface: "org.asteroidos.a11y.Agent"
+    }
+    property QtObject assistantSpeaker: QtObject {
+        property QtObject bus: DBusInterface {
+            bus: DBus.SessionBus
+            service: "org.asteroidos.assistant"
+            path: "/org/asteroidos/assistant"
+            iface: "org.asteroidos.assistant"
+        }
+        function say(text) { bus.typedCall("Speak", [{ "type": "s", "value": text }], function () {}, function () {}) }
+        function stop() { bus.typedCall("StopSpeaking", [], function () {}, function () {}) }
+    }
+
+    // the application is what shows (nothing of the launcher is over it)
+    function appInFront() { return frontPid > 0 && local !== null && local.windowShown === true }
+
+    /* next / previous: the launcher's nodes when it has any on screen, else the application's */
+    function move(which) {
+        if (!running)
+            return
+        var n = local ? local[which]() : null
+        if (isNode(n) && !(n.edge && owner === "app")) {
+            if (!(n.edge && owner === "launcher" && focused && focused.name === n.name))
+                focusFrom("launcher", n)
+            return
+        }
+        if (!appInFront())
+            return
+        appCall(which === "next" ? "Next" : "Previous", [], function (r) {
+            var a = parse(r)
+            // the end: the focus stays and nothing is said again (TalkBack plays an earcon there)
+            if (isNode(a) && !(a.edge && owner === "app"))
+                focusFrom("app", a)
+        })
+    }
+    function next() { move("next") }
+    function previous() { move("previous") }
+
+    /* explore by touch: the node under the finger; nothing new while it stays on the one in focus */
+    function explore(x, y) {
+        if (!running)
+            return
+        if (owner === "launcher" && focused && x >= focused.x && x < focused.x + focused.width
+                && y >= focused.y && y < focused.y + focused.height)
+            return
+        var n = local ? local.at(x, y) : null
+        if (isNode(n)) {
+            if (owner !== "launcher" || !focused || focused.name !== n.name || focused.x !== n.x || focused.y !== n.y)
+                focusFrom("launcher", n)
+            return
+        }
+        if (!appInFront())
+            return
+        // the application's own pixels: the window item turns and scales with the scene
+        var p = frontWindow.mapFromItem(null, x, y)
+        if (owner === "app" && focused && p.x >= focused.x && p.x < focused.x + focused.width
+                && p.y >= focused.y && p.y < focused.y + focused.height)
+            return
+        appCall("At", [p.x, p.y], function (r) {
+            var a = parse(r)
+            if (isNode(a))
+                focusFrom("app", a)
+        })
+    }
 
     function activate() {
-        if (focused && focused.activate)
-            focused.activate()
+        if (!running)
+            return
+        if (owner === "launcher" && local)
+            local.activate()
+        else if (owner === "app")
+            appCall("Activate", [], function () {})
     }
 
-    /* one finger touching or exploring: the node under it takes the focus */
-    function explore(x, y) {
-        refresh()
-        for (var i = nodes.length - 1; i >= 0; i--) {
-            var n = nodes[i]
-            if (x >= n.x && x < n.x + n.width && y >= n.y && y < n.y + n.height) {
-                if (i !== focusIndex)
-                    focusNode(i)
-                return true
-            }
-        }
-        return false
+    function longPress() {
+        if (!running)
+            return
+        if (owner === "launcher" && local)
+            local.longPress()
+        else if (owner === "app")
+            appCall("LongPress", [], function () {})
+    }
+
+    function clearFocus() {
+        if (owner === "launcher" && local)
+            local.clear()
+        else if (owner === "app")
+            appCall("Clear", [], function () {})
+        owner = ""
+        focused = null
     }
 
     /* the Wear gestures (A11y.swipeAction, tapAction) */
@@ -141,10 +302,8 @@ Item {
         switch (A11y.swipeAction(fingers, dir, second || "")) {
         case "next": next(); break
         case "previous": previous(); break
-        case "volumeUp": volumeStep(1); break
-        case "volumeDown": volumeStep(-1); break
-        case "scrollUp": case "scrollDown": case "scrollLeft": case "scrollRight":
-            scrollRequested(A11y.swipeAction(fingers, dir, second || "")); break
+        case "volumeUp": changeVolume(1); break
+        case "volumeDown": changeVolume(-1); break
         default: break
         }
     }
@@ -152,10 +311,74 @@ Item {
     function tapGesture(fingers, taps, held) {
         switch (A11y.tapAction(fingers, taps, held === true)) {
         case "activate": activate(); break
-        case "longPress": if (focused && focused.longPress) focused.longPress(); break
+        case "longPress": longPress(); break
         case "media": mediaRequested(); break
         default: break
         }
+    }
+
+    // TalkBack's volume gestures: a step of the volume lipstick shows (VolumePopup)
+    property QtObject volume: typeof volumeControl !== "undefined" ? volumeControl : null
+    function changeVolume(dir) {
+        volumeStep(dir)
+        if (volume && volume.maximumVolume > 0)
+            volume.volume = Math.max(0, Math.min(volume.maximumVolume, volume.volume + dir))
+    }
+
+    // the input
+    Binding {
+        target: sr.input
+        property: "enabled"
+        value: sr.running
+        when: sr.input !== null
+    }
+    Binding {
+        target: sr.input
+        property: "density"
+        value: Theme.dp(1)
+        when: sr.input !== null
+    }
+    Binding {
+        target: sr.input
+        property: "flipped"
+        value: sr.sceneRoot ? sr.sceneRoot.rotation === 180 : false
+        when: sr.input !== null
+    }
+    // the crown moves the focus while it is on a node outside anything that scrolls
+    readonly property bool crownToFocus: running && focused !== null && focused.scrollable !== true
+    Binding {
+        target: sr.input
+        property: "crownToFocus"
+        value: sr.crownToFocus
+        when: sr.input !== null
+    }
+    Connections {
+        target: sr.input
+        ignoreUnknownSignals: true
+        function onSwipe(fingers, first, second) { sr.swipe(fingers, first, second) }
+        function onTap(fingers, taps, held, x, y) { sr.tapGesture(fingers, taps, held) }
+        function onExplore(x, y) { sr.explore(x, y) }
+        function onCrownStep(direction) { if (direction > 0) sr.next(); else sr.previous() }
+    }
+
+    // the launcher's own nodes (a Loader: an image without the agent type still loads the compositor)
+    Loader {
+        id: treeLoader
+        active: sr.running && sr.sceneRoot !== null && sr.localAgent === null
+        source: "ScreenReaderTree.qml"
+        onLoaded: {
+            item.agent.root = sr.sceneRoot
+            item.agent.windowLayer = sr.windowLayer
+        }
+    }
+
+    // a window comes to the front: the focus starts again there, and its title is said (TalkBack's window title)
+    onFrontWindowChanged: {
+        if (!running)
+            return
+        clearFocus()
+        if (frontWindow && frontWindow.window && frontWindow.window.title)
+            say(frontWindow.window.title)
     }
 
     // on: the always-on screen goes off (TalkBack is on), and comes back as it was
@@ -163,8 +386,15 @@ Item {
         if (running) {
             savedAod = aodSetting.value
             aodSetting.value = false
+            //% "Screen reader on"
+            say(qsTrId("id-sr-on"))
         } else {
-            focusIndex = -1
+            clearFocus()
+            //% "Screen reader off"
+            var off = qsTrId("id-sr-off")
+            lastSpoken = off
+            if (speaker !== null && available)
+                speaker.say(off)
             if (savedAod !== undefined) {
                 aodSetting.value = savedAod
                 savedAod = undefined
@@ -172,15 +402,16 @@ Item {
         }
     }
 
-    // the focus ring: 4 dp (6 dp thick), #bf39b500
+    // the focus outline of the launcher's own nodes: #bf39b500, 4 dp (6 dp thick)
     Rectangle {
         id: ring
         objectName: "screenReaderRing"
-        visible: sr.running && sr.focused !== null
-        x: sr.focused ? sr.focused.x : 0
-        y: sr.focused ? sr.focused.y : 0
-        width: sr.focused ? sr.focused.width : 0
-        height: sr.focused ? sr.focused.height : 0
+        readonly property rect r: sr.local && sr.local.hasFocus ? sr.local.focusRect : Qt.rect(0, 0, 0, 0)
+        visible: sr.running && sr.owner === "launcher" && r.width > 0
+        x: r.x
+        y: r.y
+        width: r.width
+        height: r.height
         color: "transparent"
         radius: Theme.dp(8)
         border.width: Theme.dp(sr.thick ? A11y.FOCUS_THICK_DP : A11y.FOCUS_WIDTH_DP)

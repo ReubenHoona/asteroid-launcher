@@ -2890,5 +2890,93 @@ for %1 seconds to</translation>
         <source>Bug report</source>
         <translation>Bug report</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Button</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Switch</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Check box</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Radio button</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Slider</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Heading</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Edit box</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Tab</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Progress bar</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Drop down list</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>on</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>off</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>checked</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>not checked</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>selected</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>disabled</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Unlabelled</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 percent</translation>
+    </message>
+    <message id="id-sr-on">
+        <source>Screen reader on</source>
+        <translation>Screen reader on</translation>
+    </message>
+    <message id="id-sr-off">
+        <source>Screen reader off</source>
+        <translation>Screen reader off</translation>
+    </message>
 </context>
 </TS>
