@@ -205,7 +205,7 @@ Item {
             var t = make([run(20, 9, 30, "Swim", 1000), run(24, 18, 45, "Bike", 18000),
                           run(25, 14, 0, "Hike", 0, { endMs: 0, activeS: 0, ended: false }),
                           run(25, 12, 20, "Run", 3000, { deleted: true })])
-            compare(t.title, "Bike")
+            compare(t.title, qsTrId("id-ex-type-bike"))
             compare(find(t, "lastActivityDay").text, "Yesterday")
             compare(find(t, "lastActivityValue").text, "18.00")
             // while the workout is on, "Start" opens the app on it: no start request

@@ -89,7 +89,7 @@ Item {
             verify(sources.parameterised.indexOf("contact") >= 0)
             verify(sources.isSource("contact:" + sources.contactParam("k1", "Ada Test")))
             compare(sources.name("map"), "Show map")
-            compare(sources.name("contact"), "Favorite contact")
+            compare(sources.name("contact"), qsTrId("id-comp-favorite-contact"))
             compare(FE.appOf("map"), "maps")
             compare(FE.appOf("contact"), "contacts")
             // nothing of the Contacts module is made while no slot shows a contact

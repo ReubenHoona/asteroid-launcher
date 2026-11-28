@@ -1165,7 +1165,7 @@ Item {
             tap(b)
             verify(dialog().shown)
             compare(alert().title, "Turn on Battery Saver mode?")
-            compare(alert().text, "Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone.")
+            compare(alert().text, qsTrId("id-saver-confirm"))
             compare(alert().iconName, "ms-battery_saver")
             shot("qs-06-saver-dialog")
             yes()
@@ -1175,7 +1175,7 @@ Item {
             verify(b.checked)
             colourIs(b.shape.color, "#FEE170", "saver container")
             colourIs(b.contentColor, "#3A3000", "saver content")
-            compare(b.label, "Battery 57%. Battery saver on.")
+            compare(b.label, qsTrId("id-qs-a11y-battery").arg(57) + " " + qsTrId("id-qs-a11y-saver-on"))
             shot("qs-07-saver-on")
             // off at once, no dialog
             tap(b)
@@ -1184,7 +1184,7 @@ Item {
             // with the automatic saver on the message says at what level
             modes.autoSaverOn = true
             tap(b)
-            compare(alert().text, "Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone. Automatically turns on at 15%.")
+            compare(alert().text, qsTrId("id-saver-confirm-auto").arg("15"))
             no()
             verify(!modes.batterySaver)
         }
@@ -1221,7 +1221,7 @@ Item {
             var t = tile("bedtimeToggle")
             tap(t)
             compare(alert().title, "Turn on Bedtime mode?")
-            compare(alert().text, "Wind down for sleep.\n\nOnly selected sources such as alarms will reach you. Turns off watch screen wake gestures, and reduces brightness.")
+            compare(alert().text, qsTrId("id-bedtime-confirm"))
             // the shared AlertDialog as qml-asteroid's Q4 has it (Wear OS 6, N61-11 and N61-12): the tile's icon,
             // two round buttons 104 px wide 24 px apart; it fades in rising 10 % of the height in 200 ms and leaves
             // rising 5 % more in 150 ms, with no zoom (the CP3A rounded square, pill and scale springs are gone)
@@ -1250,12 +1250,12 @@ Item {
             var d = tile("dndToggle")
             tap(d)
             compare(alert().title, "Turn on Do Not Disturb?")
-            compare(alert().text, "Silences watch to minimize interruptions.\n\nOnly selected people and apps can reach you.")
+            compare(alert().text, qsTrId("id-dnd-confirm"))
             no()
             var th = tile("cinemaToggle")
             tap(th)
-            compare(alert().title, "Turn on Theater mode?")
-            compare(alert().text, "Silences everything including alarms.\n\nTurns off screen and wake gestures completely.")
+            compare(alert().title, qsTrId("id-theater-confirm-title"))
+            compare(alert().text, qsTrId("id-theater-confirm"))
             no()
             verify(!modes.theater)
         }
@@ -1340,7 +1340,7 @@ Item {
             }
             verify(low < 0.9, "the old text goes out first: " + low)
             wait(450)
-            compare(label.text, "Theater mode on")
+            compare(label.text, qsTrId("id-qs-theater-on"))
             compare(label.opacity, 1)
             // held 3000 ms, then out in 375 ms: gone by 4 s after
             tryCompare(cap, "opacity", 0, 5000)
@@ -1390,13 +1390,13 @@ Item {
             compare(Backend.confGet("/org/asteroidos/sound/mute-ring-notifications"), true)
             compare(volume.volume, 70, "the media volume is not the tile's")
             verify(!s.checked)
-            compare(find(panel(), "qsCaptionText").text, "Ring & notifications off")
+            compare(find(panel(), "qsCaptionText").text, qsTrId("id-qs-sound-off"))
             compare(s.label, "Notifications and ring")
             wait(200)
             tap(s)
             compare(Backend.confGet("/org/asteroidos/sound/mute-ring-notifications"), false)
             compare(volume.volume, 70)
-            captionIs("Ring & notifications on")
+            captionIs(qsTrId("id-qs-sound-on"))
             // no volume slider, no scrub: a hold opens Settings > Sound and mutes nothing
             hold(s, 520)
             compare(Backend.confGet("/org/asteroidos/sound/mute-ring-notifications"), false)
@@ -1441,10 +1441,10 @@ Item {
         function test_60_airplane_mode() {
             var a = tile("airplaneToggle")
             verify(!a.checked)
-            compare(a.label, "Airplane mode")
+            compare(a.label, qsTrId("id-qs-airplane"))
             tap(a)
-            compare(alert().title, "Turn on Airplane mode?")
-            compare(alert().text, "When airplane mode is on, Wi-Fi and mobile networks are turned off")
+            compare(alert().title, qsTrId("id-qs-airplane-title"))
+            compare(alert().text, qsTrId("id-qs-airplane-message"))
             verify(find(alert(), "modeDialogDontShow").visible)
             shot("qs-11-airplane-dialog")
             no()
@@ -1459,7 +1459,7 @@ Item {
             verify(Backend.offline, "connman's offline mode")
             verify(a.checked)
             compare(Backend.confGet("/org/asteroidos/modes/ask/airplane"), false)
-            captionIs("Airplane mode on")
+            captionIs(qsTrId("id-qs-airplane-on"))
             // Bluetooth stays on, as stock (the radio is powered back if the offline mode took it)
             Backend.btPowered = false
             tryCompare(Backend, "btPowered", true, 3000)
@@ -1468,7 +1468,7 @@ Item {
             tap(a)
             verify(!Backend.offline)
             verify(!dialog().shown)
-            captionIs("Airplane mode off")
+            captionIs(qsTrId("id-qs-airplane-off"))
             // and no longer asked
             tap(a)
             verify(!dialog().shown)
@@ -1504,8 +1504,8 @@ Item {
         function test_61_airplane_long_press_is_an_info_dialog() {
             hold(tile("airplaneToggle"), 520)
             verify(dialog().shown)
-            compare(alert().title, "Airplane mode")
-            compare(alert().text, "When airplane mode is on, Wi-Fi and mobile networks are turned off")
+            compare(alert().title, qsTrId("id-qs-airplane"))
+            compare(alert().text, qsTrId("id-qs-airplane-message"))
             compare(alert().buttons, "edge")
             verify(!find(alert(), "modeDialogDontShow").visible)
             verify(!Backend.offline)
@@ -1523,7 +1523,7 @@ Item {
             tap(m)
             // on -> asks, no check box row
             compare(alert().title, "Turn off mobile networks?")
-            compare(alert().text, "Calls, messages, and mobile data will not be available when watch is disconnected from phone.")
+            compare(alert().text, qsTrId("id-qs-mobile-message"))
             verify(!find(alert(), "modeDialogDontShow").visible)
             no()
             verify(m.checked)
@@ -1552,8 +1552,8 @@ Item {
             var t = tile("touchLockToggle")
             // stock asks first (touch_lock_dialog_title, _message), without "Don't show again"
             tap(t)
-            compare(alert().title, "Turn on Touch lock?")
-            compare(alert().text, "Turns off touch screen. Press & hold crown for 2 sec. to turn it back on.")
+            compare(alert().title, qsTrId("id-touch-lock-confirm-title"))
+            compare(alert().text, qsTrId("id-touch-lock-confirm"))
             compare(alert().iconName, "ms-screen_lock_portrait")
             compare(alert().buttons, "confirmDismiss")
             verify(!find(alert(), "modeDialogDontShow").visible)
@@ -1579,7 +1579,7 @@ Item {
             tap(f)
             compare(launched(), "asteroid-flashlight")
             hold(f, 520)
-            compare(alert().title, "Flashlight")
+            compare(alert().title, qsTrId("id-qs-flashlight"))
             compare(alert().text, "Lights up your watch screen")
             dialog().close()
             wait(300)
@@ -1699,7 +1699,7 @@ Item {
             verify(st.popup.shown)
             compare(st.popup.title, "Bluetooth is off")
             compare(st.popup.edgeText, "Close")
-            compare(st.popup.settingsButton.text, "Bluetooth Settings")
+            compare(st.popup.settingsButton.text, qsTrId("id-qs-bluetooth-settings"))
             shot("qs-14-pill-popup")
             // its button opens the Bluetooth page of Settings
             pressIn(st.popup, st.popup.settingsButton)
@@ -1737,7 +1737,7 @@ Item {
             wait(300)
             compare(st.popup.title, "Disconnected from phone")
             compare(st.popup.text, "Make sure your phone is nearby and Bluetooth is turned on")
-            compare(st.popup.settingsButton.text, "Bluetooth Settings")
+            compare(st.popup.settingsButton.text, qsTrId("id-qs-bluetooth-settings"))
             st.popup.close()
         }
 

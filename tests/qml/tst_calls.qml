@@ -931,9 +931,9 @@ Item {
             settle(s)
             verify(/^00:2/.test(s.statusLabel.text), s.statusLabel.text)
             view.audio.take({ "callState": "dialing" })
-            compare(s.statusLabel.text, "Calling...")
+            compare(s.statusLabel.text, qsTrId("id-call-calling"))
             view.audio.take({ "callState": "alerting" })
-            compare(s.statusLabel.text, "Calling...")
+            compare(s.statusLabel.text, qsTrId("id-call-calling"))
             // answered: the timer counts from now, not from the dial
             view.audio.take({ "callState": "active" })
             verify(/^00:0[0-2]$/.test(s.statusLabel.text), s.statusLabel.text)
