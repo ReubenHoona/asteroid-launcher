@@ -146,6 +146,9 @@ Item {
     readonly property real pillBodyGap: Theme.dp(10)
     readonly property bool hasPill: expressive && pillText !== ""
 
+    // R8 C-08: a tile covers what is behind it (the face zoomed to 0.8 under the carousel): the screen reader reads
+    // the tile only while it fills the screen (ScreenReaderAgent eosA11yOpaque)
+    property bool eosA11yOpaque: !preview
     Rectangle {
         anchors.fill: parent
         radius: width / 2
