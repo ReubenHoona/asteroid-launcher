@@ -113,7 +113,7 @@
     <message id="id-gps-unavailable">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="299"/>
         <source>Not available</source>
-        <translation type="unfinished"></translation>
+        <translation>غير متاحة</translation>
     </message>
     <message id="id-gps-fix" numerus="yes">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="302"/>
@@ -157,7 +157,7 @@
     <message id="id-gps">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="506"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>نظام تحديد المواقع العالمي (GPS)</translation>
     </message>
     <message id="id-country-selection">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="523"/>
@@ -281,9 +281,9 @@
     </message>
     <message id="id-brightness">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="461"/>
-        <source></source>
+        <source>Brightness</source>
         <oldsource>Brightness</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>السطوع</translation>
     </message>
     <message id="id-volume">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="468"/>
@@ -293,8 +293,8 @@
     </message>
     <message id="id-power-off">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="814"/>
-        <source>Powering off in</source>
-        <translation type="unfinished"></translation>
+        <source>Power off</source>
+        <translation>إطفاء</translation>
     </message>
     <message id="id-tap-to-cancel">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="541"/>
@@ -358,8 +358,8 @@
     <message id="qtn_ener_lowbatt">
         <location filename="../lipstick/src/notifications/batterynotifier.cpp" line="240"/>
         <location filename="../lipstick/tests/ut_batterynotifier/ut_batterynotifier.cpp" line="101"/>
-        <source>Low battery level</source>
-        <translation>مستوى بطارية قليل</translation>
+        <source>Low battery</source>
+        <translation>طاقة البطارية منخفضة</translation>
     </message>
     <message id="qtn_ener_nopowcharge">
         <location filename="../lipstick/src/notifications/batterynotifier.cpp" line="244"/>
@@ -475,6 +475,2402 @@
         <location filename="../lipstick/tests/ut_usbmodeselector/ut_usbmodeselector.cpp" line="237"/>
         <source></source>
         <translation></translation>
+    </message>
+    <message id="id-apps-header">
+        <source>Apps</source>
+        <translation>التطبيقات</translation>
+    </message>
+    <message id="id-grid-view">
+        <source>Grid view</source>
+        <translation>العرض على شكل مربّعات</translation>
+    </message>
+    <message id="id-list-view">
+        <source>List view</source>
+        <translation>العرض على شكل قائمة</translation>
+    </message>
+    <message id="id-recents-header">
+        <source>Recents</source>
+        <translation>التطبيقات المستخدَمة حديثًا</translation>
+    </message>
+    <message id="id-recents-empty">
+        <source>Recently used apps will appear here</source>
+        <translation>ستظهر التطبيقات المُستخدمة مؤخرًا هنا.</translation>
+    </message>
+    <message id="id-all-apps">
+        <source>All apps</source>
+        <translation>جميع التطبيقات</translation>
+    </message>
+    <message id="id-call-volume-up-a11y">
+        <source>Increase volume</source>
+        <translation>رفع مستوى الصوت</translation>
+    </message>
+    <message id="id-call-volume">
+        <source>Volume</source>
+        <translation>مستوى الصوت</translation>
+    </message>
+    <message id="id-call-volume-down-a11y">
+        <source>Decrease volume</source>
+        <translation>خفض مستوى الصوت</translation>
+    </message>
+    <message id="id-call-reject-a11y">
+        <source>Reject incoming call</source>
+        <translation>رفض المكالمة الواردة</translation>
+    </message>
+    <message id="id-call-mute-a11y">
+        <source>Mute</source>
+        <translation>كتم الصوت</translation>
+    </message>
+    <message id="id-call-more-a11y">
+        <source>More options</source>
+        <translation>المزيد من الخيارات</translation>
+    </message>
+    <message id="id-call-end-a11y">
+        <source>End call</source>
+        <translation>إنهاء المكالمة</translation>
+    </message>
+    <message id="id-call-answer-a11y">
+        <source>Answer incoming call</source>
+        <translation>الرد على المكالمة الواردة</translation>
+    </message>
+    <message id="id-call-keypad">
+        <source>Keypad</source>
+        <translation>لوحة المفاتيح</translation>
+    </message>
+    <message id="id-call-audio">
+        <source>Audio</source>
+        <translation>صوت</translation>
+    </message>
+    <message id="id-call-audio-speaker">
+        <source>Speaker</source>
+        <translation>مكبّر صوت</translation>
+    </message>
+    <message id="id-call-audio-phone">
+        <source>Phone</source>
+        <translation>الهاتف</translation>
+    </message>
+    <message id="id-call-pull-audio">
+        <source>Pull call audio to watch</source>
+        <translation>تحويل الصوت إلى الساعة</translation>
+    </message>
+    <message id="id-call-reply-1">
+        <source>On my way!</source>
+        <translation>في الطريق</translation>
+    </message>
+    <message id="id-call-reply-2">
+        <source>I&apos;ll call you back</source>
+        <translation>سأعاود الاتصال بك</translation>
+    </message>
+    <message id="id-call-reply-3">
+        <source>Running late</source>
+        <translation>سأتأخّر</translation>
+    </message>
+    <message id="id-call-answer-phone">
+        <source>Answer on phone</source>
+        <translation>الرد من الهاتف</translation>
+    </message>
+    <message id="id-call-send-message">
+        <source>Send a message</source>
+        <translation>إرسال رسالة</translation>
+    </message>
+    <message id="id-charging-problem-misaligned">
+        <source>Check if charger is aligned and has power</source>
+        <translation>يُرجى التأكّد من محاذاة الشاحن واتصاله بمصدر طاقة.</translation>
+    </message>
+    <message id="id-charging-problem-moisture">
+        <source>Dry watch and charger, wait 1 min for charging to resume</source>
+        <translation>يُرجى تجفيف الساعة والشاحن، والانتظار لمدة دقيقة واحدة من أجل استئناف الشحن</translation>
+    </message>
+    <message id="id-charging-problem-unsupported">
+        <source>Unsupported charger</source>
+        <translation>الشاحن غير متوافق</translation>
+    </message>
+    <message id="id-status-charging">
+        <source>Charging</source>
+        <translation>جارٍ الشحن</translation>
+    </message>
+    <message id="id-charging-percent">
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message id="id-comp-empty">
+        <source>Empty</source>
+        <translation>حقل فارغ</translation>
+    </message>
+    <message id="id-comp-date">
+        <source>Day and date</source>
+        <translation>اليوم والتاريخ</translation>
+    </message>
+    <message id="id-comp-day-month">
+        <source>Date</source>
+        <translation>التاريخ</translation>
+    </message>
+    <message id="id-comp-date-month">
+        <source>Date and month</source>
+        <translation>التاريخ والشهر</translation>
+    </message>
+    <message id="id-comp-weekday">
+        <source>Day of the week</source>
+        <translation>يوم من الأسبوع</translation>
+    </message>
+    <message id="id-comp-time-date">
+        <source>Time and date</source>
+        <translation>الوقت والتاريخ</translation>
+    </message>
+    <message id="id-tile-steps">
+        <source>Steps</source>
+        <translation>الخطوات</translation>
+    </message>
+    <message id="id-tile-heart-rate">
+        <source>Heart rate</source>
+        <translation>معدّل نبضات القلب</translation>
+    </message>
+    <message id="id-comp-distance">
+        <source>Distance</source>
+        <translation>المسافة</translation>
+    </message>
+    <message id="id-comp-calories">
+        <source>Calories</source>
+        <translation>السعرات الحرارية</translation>
+    </message>
+    <message id="id-comp-floors">
+        <source>Floors</source>
+        <translation>الطوابق</translation>
+    </message>
+    <message id="id-comp-azm">
+        <source>Active Zone Minutes</source>
+        <translation>دقائق نطاق النشاط</translation>
+    </message>
+    <message id="id-comp-exercise-days">
+        <source>Exercise days</source>
+        <translation>أيام ممارسة التمارين الرياضية</translation>
+    </message>
+    <message id="id-comp-cardio-load">
+        <source>Cardio load</source>
+        <translation>استجابة القلب للإجهاد</translation>
+    </message>
+    <message id="id-comp-battery">
+        <source>Battery</source>
+        <translation>البطارية</translation>
+    </message>
+    <message id="id-comp-notifications">
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message id="id-comp-health">
+        <source>Health</source>
+        <translation>صحة</translation>
+    </message>
+    <message id="id-comp-exercise">
+        <source>Exercise</source>
+        <translation>ممارسة الرياضة</translation>
+    </message>
+    <message id="id-tile-weather">
+        <source>Weather</source>
+        <translation>Weather</translation>
+    </message>
+    <message id="id-comp-uv">
+        <source>UV Index</source>
+        <translation>مؤشر أشعة UV</translation>
+    </message>
+    <message id="id-comp-precipitation">
+        <source>Precipitation</source>
+        <translation>هطول الأمطار</translation>
+    </message>
+    <message id="id-comp-aqi">
+        <source>Air quality index</source>
+        <translation>مؤشر جودة الهواء</translation>
+    </message>
+    <message id="id-comp-sun">
+        <source>Sunrise and sunset</source>
+        <translation>شروق الشمس وغروبها</translation>
+    </message>
+    <message id="id-comp-moon">
+        <source>Moon phase</source>
+        <translation>طور القمر</translation>
+    </message>
+    <message id="id-comp-next-event">
+        <source>Next event</source>
+        <translation>الحدث التالي</translation>
+    </message>
+    <message id="id-tile-alarm">
+        <source>Alarm</source>
+        <translation>المنبّه</translation>
+    </message>
+    <message id="id-tile-timer">
+        <source>Timer</source>
+        <translation>الموقّت</translation>
+    </message>
+    <message id="id-comp-stopwatch">
+        <source>Stopwatch</source>
+        <translation>ساعة التوقيف</translation>
+    </message>
+    <message id="id-comp-media">
+        <source>Media controls</source>
+        <translation>أدوات التحكّم في الوسائط</translation>
+    </message>
+    <message id="id-comp-assistant">
+        <source>Assistant</source>
+        <translation>‏مساعد Google</translation>
+    </message>
+    <message id="id-comp-world-clock">
+        <source>World clock</source>
+        <translation>الساعة الدولية</translation>
+    </message>
+    <message id="id-comp-countdown">
+        <source>Countdown to date</source>
+        <translation>العد التنازلي حتى تاريخ محدد</translation>
+    </message>
+    <message id="id-comp-app-shortcut">
+        <source>App shortcut</source>
+        <translation>اختصار التطبيق</translation>
+    </message>
+    <message id="id-comp-show-map">
+        <source>Show map</source>
+        <translation>إظهار الخريطة</translation>
+    </message>
+    <message id="id-comp-favorite-contact">
+        <source>Favorite contact</source>
+        <translation>جهة اتصال مفضَّلة</translation>
+    </message>
+    <message id="id-comp-none">
+        <source>None</source>
+        <translation>بدون أمان</translation>
+    </message>
+    <message id="id-comp-no-events-today">
+        <source>No events today</source>
+        <translation>ليس هناك أحداث اليوم.</translation>
+    </message>
+    <message id="id-comp-now">
+        <source>Now</source>
+        <translation>الآن</translation>
+    </message>
+    <message id="id-comp-today">
+        <source>Today</source>
+        <translation>اليوم</translation>
+    </message>
+    <message id="id-comp-tomorrow">
+        <source>Tomorrow</source>
+        <translation>غدًا</translation>
+    </message>
+    <message id="id-comp-sunrise">
+        <source>Sunrise</source>
+        <translation>الشروق</translation>
+    </message>
+    <message id="id-comp-sunset">
+        <source>Sunset</source>
+        <translation>غروب الشمس</translation>
+    </message>
+    <message id="id-comp-nothing-playing">
+        <source>Nothing playing</source>
+        <translation>ما مِن وسائط مشغَّلة</translation>
+    </message>
+    <message id="id-comp-wx-thunderstorm">
+        <source>Thunderstorm</source>
+        <translation>عاصفة رعدية</translation>
+    </message>
+    <message id="id-comp-wx-drizzle">
+        <source>Drizzle</source>
+        <translation>تساقط رذاذ</translation>
+    </message>
+    <message id="id-comp-wx-rain">
+        <source>Rain</source>
+        <translation>أمطار</translation>
+    </message>
+    <message id="id-comp-wx-snow">
+        <source>Snow</source>
+        <translation>جليد</translation>
+    </message>
+    <message id="id-comp-wx-fog">
+        <source>Fog</source>
+        <translation>ضباب</translation>
+    </message>
+    <message id="id-comp-wx-clear">
+        <source>Clear</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message id="id-comp-wx-partly-cloudy">
+        <source>Partly cloudy</source>
+        <translation>غائم جزئيًا</translation>
+    </message>
+    <message id="id-comp-wx-cloudy">
+        <source>Cloudy</source>
+        <translation>غائم</translation>
+    </message>
+    <message id="id-comp-low">
+        <source>Low</source>
+        <translation>منخفض</translation>
+    </message>
+    <message id="id-comp-mod">
+        <source>Mod.</source>
+        <translation>متوسط</translation>
+    </message>
+    <message id="id-comp-high">
+        <source>High</source>
+        <translation>مرتفع</translation>
+    </message>
+    <message id="id-comp-extreme">
+        <source>Extreme</source>
+        <translation>قصوى</translation>
+    </message>
+    <message id="id-comp-slight">
+        <source>Slight</source>
+        <translation>خفيف جدًا</translation>
+    </message>
+    <message id="id-comp-chance">
+        <source>Chance</source>
+        <translation>محتمل</translation>
+    </message>
+    <message id="id-comp-likely">
+        <source>Likely</source>
+        <translation>مرجَّح</translation>
+    </message>
+    <message id="id-comp-aqi-good">
+        <source>Good</source>
+        <translation>جيد</translation>
+    </message>
+    <message id="id-comp-aqi-unhealthy">
+        <source>Unhealthy</source>
+        <translation>غير صحية</translation>
+    </message>
+    <message id="id-comp-aqi-very-unhealthy">
+        <source>V. Unhealthy</source>
+        <translation>غير صحية على الإطلاق</translation>
+    </message>
+    <message id="id-comp-aqi-hazardous">
+        <source>Hazardous</source>
+        <translation>خطيرة</translation>
+    </message>
+    <message id="id-comp-moon-new">
+        <source>New moon</source>
+        <translation>محاق</translation>
+    </message>
+    <message id="id-comp-moon-waxing-crescent">
+        <source>Waxing crescent</source>
+        <translation>هلال (أول الشهر)</translation>
+    </message>
+    <message id="id-comp-moon-first-quarter">
+        <source>First quarter</source>
+        <translation>تربيع أول</translation>
+    </message>
+    <message id="id-comp-moon-waxing-gibbous">
+        <source>Waxing gibbous</source>
+        <translation>أحدب متزايد</translation>
+    </message>
+    <message id="id-comp-moon-full">
+        <source>Full moon</source>
+        <translation>بدر</translation>
+    </message>
+    <message id="id-comp-moon-waning-gibbous">
+        <source>Waning gibbous</source>
+        <translation>أحدب متناقص</translation>
+    </message>
+    <message id="id-comp-moon-last-quarter">
+        <source>Last quarter</source>
+        <translation>تربيع ثانٍ</translation>
+    </message>
+    <message id="id-comp-moon-waning-crescent">
+        <source>Waning crescent</source>
+        <translation>هلال (آخر الشهر)</translation>
+    </message>
+    <message id="id-face-toggle-on">
+        <source>%1 On</source>
+        <translation>إعداد %1 مفعّل</translation>
+    </message>
+    <message id="id-face-toggle-off">
+        <source>%1 Off</source>
+        <translation>إعداد %1 غير مفعل</translation>
+    </message>
+    <message id="id-face-add-complication">
+        <source>Add complication</source>
+        <translation>إدراج إضافة</translation>
+    </message>
+    <message id="id-face-show-date">
+        <source>Date</source>
+        <translation>التاريخ</translation>
+    </message>
+    <message id="id-face-show-seconds">
+        <source>Seconds</source>
+        <translation>الثواني</translation>
+    </message>
+    <message id="id-face-opt-color">
+        <source>Color</source>
+        <translation>اللون</translation>
+    </message>
+    <message id="id-face-opt-layout">
+        <source>Layout</source>
+        <translation>التنسيق</translation>
+    </message>
+    <message id="id-face-opt-styles">
+        <source>Styles</source>
+        <translation>الأنماط</translation>
+    </message>
+    <message id="id-face-opt-fonts">
+        <source>Fonts</source>
+        <translation>الخطوط</translation>
+    </message>
+    <message id="id-face-opt-bold-time">
+        <source>Bold Time</source>
+        <translation>عرض الوقت بخط غامق</translation>
+    </message>
+    <message id="id-face-opt-photo">
+        <source>Photo</source>
+        <translation>صورة</translation>
+    </message>
+    <message id="id-face-complications">
+        <source>Complications</source>
+        <translation>الإضافات</translation>
+    </message>
+    <message id="id-face-other-options">
+        <source>Other options</source>
+        <translation>خيارات أخرى</translation>
+    </message>
+    <message id="id-face-app-settings">
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
+    </message>
+    <message id="id-face-app-health">
+        <source>Health</source>
+        <translation>صحة</translation>
+    </message>
+    <message id="id-face-app-weather">
+        <source>Weather</source>
+        <translation>Weather</translation>
+    </message>
+    <message id="id-face-app-calendar">
+        <source>Calendar</source>
+        <translation>التقويم</translation>
+    </message>
+    <message id="id-face-app-clock">
+        <source>Clock</source>
+        <translation>Clock</translation>
+    </message>
+    <message id="id-face-app-media">
+        <source>Media controls</source>
+        <translation>أدوات التحكّم في الوسائط</translation>
+    </message>
+    <message id="id-face-app-assistant">
+        <source>Assistant</source>
+        <translation>‏مساعد Google</translation>
+    </message>
+    <message id="id-face-app-maps">
+        <source>Maps</source>
+        <translation>Maps</translation>
+    </message>
+    <message id="id-face-app-contacts">
+        <source>Contacts</source>
+        <translation>جهات الاتصال</translation>
+    </message>
+    <message id="id-comp-region-africa">
+        <source>Africa</source>
+        <translation>إفريقيا</translation>
+    </message>
+    <message id="id-comp-region-asia">
+        <source>Asia</source>
+        <translation>آسيا</translation>
+    </message>
+    <message id="id-comp-region-atlantic">
+        <source>Atlantic</source>
+        <translation>الأطلسي</translation>
+    </message>
+    <message id="id-comp-region-australia">
+        <source>Australia</source>
+        <translation>أستراليا</translation>
+    </message>
+    <message id="id-comp-region-europe">
+        <source>Europe</source>
+        <translation>أوروبا</translation>
+    </message>
+    <message id="id-comp-region-indian">
+        <source>Indian Ocean</source>
+        <translation>المحيط الهندي</translation>
+    </message>
+    <message id="id-comp-region-north-america">
+        <source>North America</source>
+        <translation>أمريكا الشمالية</translation>
+    </message>
+    <message id="id-comp-region-pacific">
+        <source>Pacific</source>
+        <translation>المحيط الهادئ</translation>
+    </message>
+    <message id="id-comp-region-south-america">
+        <source>South America</source>
+        <translation>أمريكا الجنوبية</translation>
+    </message>
+    <message id="id-comp-region-universal">
+        <source>Universal</source>
+        <translation>التوقيت العالمي</translation>
+    </message>
+    <message id="id-setup-your-language">
+        <source>Choose your language</source>
+        <translation>اختر لغتك</translation>
+    </message>
+    <message id="id-setup-charge-to">
+        <source>Charge to %1% to get started</source>
+        <translation>يجب شحن البطارية بنسبة %%1 للبدء</translation>
+    </message>
+    <message id="id-setup-code-legacy">
+        <source>Legacy</source>
+        <translation>معيار قديم</translation>
+    </message>
+    <message id="id-setup-code-secure">
+        <source>Secure</source>
+        <translation>آمن</translation>
+    </message>
+    <message id="id-setup-complete">
+        <source>Setup complete</source>
+        <translation>اكتملت عملية الإعداد.</translation>
+    </message>
+    <message id="id-setup-pairing-success">
+        <source>Pairing success</source>
+        <translation>تم الإقران بنجاح.</translation>
+    </message>
+    <message id="id-setup-keep-close">
+        <source>Keep the watch &amp; phone close</source>
+        <translation>يجب إبقاء الساعة والهاتف قريبَين</translation>
+    </message>
+    <message id="id-setup-choose-language">
+        <source>Choose watch language</source>
+        <translation>اختَر لغة الساعة.</translation>
+    </message>
+    <message id="id-setup-help-title">
+        <source>On your phone</source>
+        <translation>على هاتفك</translation>
+    </message>
+    <message id="id-setup-help-tip-open">
+        <source>2. Open the %1 app and connect to your watch</source>
+        <translation>2. افتح تطبيق %1 وأكمِل عملية الربط بساعتك</translation>
+    </message>
+    <message id="id-setup-help-tip-internet">
+        <source>3. Make sure your phone is connected to the internet and Bluetooth is turned on</source>
+        <translation>3. تأكّد من اتصال هاتفك بالإنترنت وفعِّل البلوتوث</translation>
+    </message>
+    <message id="id-setup-help-more">
+        <source>For more help, go to this URL on your phone:</source>
+        <translation>‏للحصول على المزيد من المساعدة، انتقل إلى عنوان URL هذا على هاتفك:</translation>
+    </message>
+    <message id="id-setup-download-open">
+        <source>On your phone, download &amp; open:</source>
+        <translation>على هاتفك، نزِّل التطبيق التالي وافتحه:</translation>
+    </message>
+    <message id="id-setup-connect-to">
+        <source>In the app, connect to</source>
+        <translation>في التطبيق، يمكنك ربط الهاتف بـ</translation>
+    </message>
+    <message id="id-setup-need-help">
+        <source>Need help?</source>
+        <translation>هل تحتاج للمساعدة؟</translation>
+    </message>
+    <message id="id-tutorial-example-title">
+        <source>Welcome to your watch.</source>
+        <translation>مرحبًا بك في ساعتك.</translation>
+    </message>
+    <message id="id-tutorial-explore-app">
+        <source>Tips</source>
+        <translation>النصائح</translation>
+    </message>
+    <message id="id-tutorial-explore-title">
+        <source>Explore your new watch</source>
+        <translation>تعرَّف على ميزات ساعتك الجديدة</translation>
+    </message>
+    <message id="id-tutorial-explore-body">
+        <source>Try the tutorial on watch</source>
+        <translation>ننصحك بتجربة الدليل التوجيهي على الساعة</translation>
+    </message>
+    <message id="id-tutorial-hi-there">
+        <source>Hi there</source>
+        <translation>مرحبًا</translation>
+    </message>
+    <message id="id-tutorial-start">
+        <source>Start</source>
+        <translation>بدء</translation>
+    </message>
+    <message id="id-tutorial-splash-title">
+        <source>Let&apos;s review some navigation basics!</source>
+        <translation>لِنراجع بعض أساسيات التنقّل</translation>
+    </message>
+    <message id="id-tutorial-skip">
+        <source>Skip</source>
+        <translation>التخطّي</translation>
+    </message>
+    <message id="id-tutorial-continue">
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message id="id-tutorial-tiles-intro">
+        <source>Widgets are accessed from the watch face &amp; show helpful info from your apps</source>
+        <translation>عرض معلومات مفيدة من تطبيقاتك عبر التطبيقات المصغّرة في خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-tutorial-next">
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message id="id-tutorial-all-set">
+        <source>All set</source>
+        <translation>اكتملت العملية بنجاح</translation>
+    </message>
+    <message id="id-tutorial-explore">
+        <source>Time to explore your watch!</source>
+        <translation>حان الوقت لاستكشاف ساعتك.</translation>
+    </message>
+    <message id="id-tutorial-done">
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message id="id-tutorial-swipe-up">
+        <source>Swipe up for notifications</source>
+        <translation>تمرير سريع للأعلى لعرض إشعارات</translation>
+    </message>
+    <message id="id-tutorial-swipe-down">
+        <source>Swipe down for Quick Settings</source>
+        <translation>يمكنك التمرير سريعًا للأسفل لعرض &quot;الإعدادات السريعة&quot;</translation>
+    </message>
+    <message id="id-tutorial-tiles-swipe">
+        <source>Swipe left or right to cycle through widgets</source>
+        <translation>يمكنك التمرير سريعًا لليمين أو لليسار للتنقّل بين التطبيقات المصغّرة</translation>
+    </message>
+    <message id="id-tutorial-keep-left">
+        <source>Keep swiping left for more widgets</source>
+        <translation>يمكنك مواصلة التمرير سريعًا إلى اليمين لمزيد من التطبيقات المصغّرة</translation>
+    </message>
+    <message id="id-tutorial-keep-right">
+        <source>Keep swiping right for more widgets</source>
+        <translation>يمكنك مواصلة التمرير سريعًا إلى اليسار لمزيد من التطبيقات المصغّرة</translation>
+    </message>
+    <message id="id-tutorial-tiles-info">
+        <source>Widgets provide quick access to helpful info</source>
+        <translation>تتيح التطبيقات المصغّرة الوصول السريع إلى المعلومات المفيدة</translation>
+    </message>
+    <message id="id-tutorial-crown-face">
+        <source>Press the crown to return to the watch face</source>
+        <translation>اضغط على زر الساعة للرجوع إلى خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-tutorial-crown-apps">
+        <source>From the watch face, press the crown to see apps</source>
+        <translation>من خلفية شاشة الساعة، اضغط على زر الساعة لعرض التطبيقات</translation>
+    </message>
+    <message id="id-tutorial-side-recents">
+        <source>Press side button for recent apps</source>
+        <translation>اضغط على الزر الجانبي للتطبيقات المُستخدَمة مؤخرًا</translation>
+    </message>
+    <message id="id-whatsnew-splash">
+        <source>Your watch just got better!</source>
+        <translation>كل جديد لتحسين أداء ساعتك</translation>
+    </message>
+    <message id="id-whatsnew-next">
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message id="id-whatsnew-done">
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message id="id-whatsnew-back">
+        <source>Back</source>
+        <translation>رجوع</translation>
+    </message>
+    <message id="id-face-watchface">
+        <source>Watch face</source>
+        <translation>خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-face-edit">
+        <source>Edit watch face</source>
+        <translation>تعديل خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-status-thermal">
+        <source>Watch is warm</source>
+        <translation>درجة حرارة الساعة مرتفعة أكثر من اللازم.</translation>
+    </message>
+    <message id="id-status-water-lock">
+        <source>Water lock on</source>
+        <translation>تم تفعيل ميزة &quot;قفل الماء&quot;</translation>
+    </message>
+    <message id="id-touch-lock-on">
+        <source>Touch lock on</source>
+        <translation>تفعيل وضع &quot;إيقاف وظيفة اللمس&quot;</translation>
+    </message>
+    <message id="id-status-mic">
+        <source>Microphone on</source>
+        <translation>الميكروفون مفعَّل</translation>
+    </message>
+    <message id="id-status-location">
+        <source>Location on</source>
+        <translation>خدمة الموقع الجغرافي مفعّلة</translation>
+    </message>
+    <message id="id-status-safety">
+        <source>Safety signal is active</source>
+        <translation>خدمة &quot;الوصول إلى ميزات السلامة&quot; نشطة.</translation>
+    </message>
+    <message id="id-status-screen-lock">
+        <source>Device is locked</source>
+        <translation>الجهاز مُقفَل</translation>
+    </message>
+    <message id="id-status-airplane">
+        <source>Airplane mode on</source>
+        <translation>تم تفعيل وضع &quot;الطائرة&quot;.</translation>
+    </message>
+    <message id="id-status-bt-off">
+        <source>Bluetooth off</source>
+        <translation>البلوتوث غير مفعّل</translation>
+    </message>
+    <message id="id-status-lte">
+        <source>LTE Disconnected</source>
+        <translation>‏تم قطع الاتصال بشبكة LTE.</translation>
+    </message>
+    <message id="id-status-phone">
+        <source>Disconnected from phone</source>
+        <translation>انقطع الاتصال بالهاتف</translation>
+    </message>
+    <message id="id-status-bedtime">
+        <source>Bedtime mode on</source>
+        <translation>وضع &quot;وقت النوم&quot; مفعّل</translation>
+    </message>
+    <message id="id-status-theater">
+        <source>Theater mode on</source>
+        <translation>&quot;وضع المسرح&quot; مُفعّل</translation>
+    </message>
+    <message id="id-status-dnd">
+        <source>Do Not Disturb Mode on</source>
+        <translation>ميزة &quot;عدم الإزعاج&quot; مفعّلة</translation>
+    </message>
+    <message id="id-status-saver">
+        <source>Power Save mode on</source>
+        <translation>تم تفعيل وضع &quot;توفير الطاقة&quot;.</translation>
+    </message>
+    <message id="id-status-battery-low">
+        <source>Battery Low</source>
+        <translation>مستوى شحن البطارية منخفض.</translation>
+    </message>
+    <message id="id-live-menu-show-on-watch">
+        <source>Show on watch face</source>
+        <translation>العرض على خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-live-menu-icon-and-text">
+        <source>Icon and text</source>
+        <translation>الرمز والنص</translation>
+    </message>
+    <message id="id-live-menu-icon-only">
+        <source>Icon only</source>
+        <translation>الرمز فقط</translation>
+    </message>
+    <message id="id-live-menu-mute-title">
+        <source>%1 live updates</source>
+        <translation>التحديثات الفورية من تطبيق &quot;%1&quot;</translation>
+    </message>
+    <message id="id-live-menu-turn-off">
+        <source>Turn off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message id="id-live-menu-mute-description">
+        <source>Ongoing notifications from %1 won’t appear on your watch face</source>
+        <translation>لن تظهر على خلفية شاشة ساعتك الإشعارات بنشاط مستمر في الخلفية من تطبيق &quot;%1&quot;</translation>
+    </message>
+    <message id="id-ongoing-description">
+        <source>Ongoing %1 running in the background</source>
+        <translation>يتم تشغيل تطبيق %1 بشكل مستمر في الخلفية.</translation>
+    </message>
+    <message id="id-live-turn-off-title">
+        <source>Turn off %1 live updates?</source>
+        <translation>إيقاف التحديثات الفورية من تطبيق &quot;%1&quot;؟</translation>
+    </message>
+    <message id="id-live-turn-off-text">
+        <source>You can still manage settings in the %1 app on your phone</source>
+        <translation>لا يزال بإمكانك إدارة الإعدادات في تطبيق &quot;%1&quot; على هاتفك</translation>
+    </message>
+    <message id="id-tile-label-heart-rate">
+        <source>Daily heart rate</source>
+        <translation>المعدّل اليومي لنبضات القلب</translation>
+    </message>
+    <message id="id-tile-label-steps">
+        <source>Main goal</source>
+        <translation>الهدف الرئيسي</translation>
+    </message>
+    <message id="id-tile-label-weather">
+        <source>Forecast</source>
+        <translation>التوقعات</translation>
+    </message>
+    <message id="id-tile-label-agenda">
+        <source>Next event</source>
+        <translation>الحدث التالي</translation>
+    </message>
+    <message id="id-tile-media">
+        <source>Media</source>
+        <translation>الوسائط</translation>
+    </message>
+    <message id="id-tile-assistant">
+        <source>Assistant</source>
+        <translation>‏مساعد Google</translation>
+    </message>
+    <message id="id-tile-label-alarm">
+        <source>Next Alarm</source>
+        <translation>المنبّه التالي</translation>
+    </message>
+    <message id="id-tile-battery">
+        <source>Battery</source>
+        <translation>البطارية</translation>
+    </message>
+    <message id="id-tile-sleep">
+        <source>Sleep</source>
+        <translation>النوم</translation>
+    </message>
+    <message id="id-tile-quick-start">
+        <source>Quick start</source>
+        <translation>البدء بسرعة</translation>
+    </message>
+    <message id="id-tile-last-activity">
+        <source>Last activity</source>
+        <translation>آخر نشاط</translation>
+    </message>
+    <message id="id-tile-focus-metrics">
+        <source>Focus Metrics</source>
+        <translation>مقاييس التركيز</translation>
+    </message>
+    <message id="id-tile-maps">
+        <source>Maps</source>
+        <translation>Maps</translation>
+    </message>
+    <message id="id-tile-solar">
+        <source>Solar</source>
+        <translation>حالة الشمس</translation>
+    </message>
+    <message id="id-tile-uv-title">
+        <source>UV Index</source>
+        <translation>مؤشر أشعة UV</translation>
+    </message>
+    <message id="id-tile-favorites">
+        <source>Favorites</source>
+        <translation>جهات الاتصال المفضلة</translation>
+    </message>
+    <message id="id-tile-contact">
+        <source>Contact</source>
+        <translation>جهة الاتصال</translation>
+    </message>
+    <message id="id-tile-quick-add">
+        <source>Quick Add</source>
+        <translation>إضافة سريعة</translation>
+    </message>
+    <message id="id-lock-icon">
+        <source>Lock icon</source>
+        <translation>رمز القفل</translation>
+    </message>
+    <message id="id-lock-unlock">
+        <source>Unlock</source>
+        <translation>فتح القفل</translation>
+    </message>
+    <message id="id-lock-unlock-to-use">
+        <source>Unlock the watch to use %1</source>
+        <translation>افتح قفل الساعة لاستخدام %1.</translation>
+    </message>
+    <message id="id-lock-screen-locked">
+        <source>Screen locked</source>
+        <translation>تم قفل الشاشة.</translation>
+    </message>
+    <message id="id-lock-try-seconds">
+        <source>Try again in %1 sec</source>
+        <translation>يُرجى إعادة المحاولة خلال %1 ثانية.</translation>
+    </message>
+    <message id="id-lock-try-minutes">
+        <source>Try again in %1 min %2 sec</source>
+        <translation>يُرجى إعادة المحاولة خلال %1 دقيقة و%2 ثانية.</translation>
+    </message>
+    <message id="id-lock-try-hours">
+        <source>Try again in %1 hr %2 min</source>
+        <translation>يُرجى إعادة المحاولة خلال %1 ساعة و%2 دقيقة.</translation>
+    </message>
+    <message id="id-lock-try-day">
+        <source>Try again in 24 hr</source>
+        <translation>أعد المحاولة بعد 24 ساعة</translation>
+    </message>
+    <message id="id-lock-too-many">
+        <source>Too many attempts</source>
+        <translation>محاولات كثيرة جدًا</translation>
+    </message>
+    <message id="id-lock-ok">
+        <source>OK</source>
+        <translation>جيدة</translation>
+    </message>
+    <message id="id-lock-draw-pattern">
+        <source>Draw pattern</source>
+        <translation>يُرجى رسم النقش</translation>
+    </message>
+    <message id="id-lock-delete">
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message id="id-lock-enter">
+        <source>Enter</source>
+        <translation>إدخال</translation>
+    </message>
+    <message id="id-lock-pin-area">
+        <source>PIN area</source>
+        <translation>منطقة رقم التعريف الشخصي</translation>
+    </message>
+    <message id="id-btagent-device">
+        <source>device</source>
+        <translation>جهاز</translation>
+    </message>
+    <message id="id-btagent-legacy-pair-with">
+        <source>Legacy pair with %1</source>
+        <translation>الإقران بجهاز &quot;%1&quot; بالمعيار القديم</translation>
+    </message>
+    <message id="id-btagent-secure-pair-with">
+        <source>Secure pair with %1</source>
+        <translation>الإقران بجهاز &quot;%1&quot; بأمان</translation>
+    </message>
+    <message id="id-btagent-legacy-pair">
+        <source>Legacy pair %1</source>
+        <translation>إقران &quot;%1&quot; بالمعيار القديم</translation>
+    </message>
+    <message id="id-btagent-secure-pair">
+        <source>Secure pair %1</source>
+        <translation>إقران &quot;%1&quot; بأمان</translation>
+    </message>
+    <message id="id-btagent-enter-pin">
+        <source>Enter PIN:</source>
+        <translation>إدخال رقم التعريف الشخصي</translation>
+    </message>
+    <message id="id-btagent-codes-match">
+        <source>Do codes match?</source>
+        <translation>هل تتطابق الرموز؟</translation>
+    </message>
+    <message id="id-btagent-code-on-phone">
+        <source>Enter this code on phone</source>
+        <translation>أدخل هذا الرمز على الهاتف</translation>
+    </message>
+    <message id="id-btagent-code-on-other">
+        <source>Enter code on other device</source>
+        <translation>أدخل الرمز على جهاز آخر</translation>
+    </message>
+    <message id="id-face-add-new">
+        <source>Add new</source>
+        <translation>إضافة جديد</translation>
+    </message>
+    <message id="id-face-delete">
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message id="id-face-add-more">
+        <source>Add watch face</source>
+        <translation>إضافة خلفية شاشة الساعة</translation>
+    </message>
+    <message id="id-face-move-left">
+        <source>Move watchface position left in the list</source>
+        <translation>نقل موضع خلفية شاشة الساعة إلى اليسار في القائمة</translation>
+    </message>
+    <message id="id-face-move-right">
+        <source>Move watchface position right in the list</source>
+        <translation>نقل موضع خلفية شاشة الساعة إلى اليمين في القائمة</translation>
+    </message>
+    <message id="id-bedtime-ending">
+        <source>Turning off Bedtime mode…</source>
+        <translation>جارٍ إيقاف وضع &quot;وقت النوم&quot;…</translation>
+    </message>
+    <message id="id-bedtime-starting">
+        <source>Starting Bedtime mode…</source>
+        <translation>جارٍ بدء تفعيل وضع &quot;وقت النوم&quot;…</translation>
+    </message>
+    <message id="id-recents-clear">
+        <source>Clear from Recents</source>
+        <translation>محو من أحدث العناصر</translation>
+    </message>
+    <message id="id-recents-app-info">
+        <source>App Info</source>
+        <translation>معلومات التطبيق</translation>
+    </message>
+    <message id="id-restarting">
+        <source>Restarting...</source>
+        <translation>جارٍ إعادة التشغيل…</translation>
+    </message>
+    <message id="id-bye">
+        <source>Bye</source>
+        <translation>إلى اللقاء</translation>
+    </message>
+    <message id="id-card-start">
+        <source>Start</source>
+        <translation>بدء</translation>
+    </message>
+    <message id="id-card-end">
+        <source>End</source>
+        <translation>إنهاء</translation>
+    </message>
+    <message id="id-card-open">
+        <source>Open</source>
+        <translation>فتح</translation>
+    </message>
+    <message id="id-card-start-tutorial">
+        <source>Start tutorial</source>
+        <translation>بدء البرنامج التعليمي</translation>
+    </message>
+    <message id="id-card-open-app">
+        <source>Open app</source>
+        <translation>فتح التطبيق</translation>
+    </message>
+    <message id="id-findwatch-ringing">
+        <source>Playing sound…</source>
+        <translation>جارٍ تشغيل الصوت…</translation>
+    </message>
+    <message id="id-stop-sound">
+        <source>Stop sound</source>
+        <translation>إيقاف الصوت</translation>
+    </message>
+    <message id="id-call-unknown">
+        <source>Unknown</source>
+        <translation>غير معروف</translation>
+    </message>
+    <message id="id-call-hanging-up">
+        <source>Hanging up</source>
+        <translation>إنهاء المكالمة</translation>
+    </message>
+    <message id="id-call-ended">
+        <source>Call ended</source>
+        <translation>تم إنهاء الاتصال</translation>
+    </message>
+    <message id="id-call-calling">
+        <source>Calling...</source>
+        <translation>جارٍ الاتصال…</translation>
+    </message>
+    <message id="id-call-second-title">
+        <source>End current call?</source>
+        <translation>إنهاء المكالمة الحالية؟</translation>
+    </message>
+    <message id="id-call-second-message">
+        <source>Answering new call will end current call</source>
+        <translation>سيؤدي الرد على المكالمة الجديدة إلى إنهاء المكالمة الحالية</translation>
+    </message>
+    <message id="id-call-decline">
+        <source>Decline</source>
+        <translation>رفض</translation>
+    </message>
+    <message id="id-call-answer">
+        <source>Answer</source>
+        <translation>ردّ</translation>
+    </message>
+    <message id="id-call-end">
+        <source>End call</source>
+        <translation>إنهاء المكالمة</translation>
+    </message>
+    <message id="id-reply-ok">
+        <source>OK</source>
+        <translation>جيدة</translation>
+    </message>
+    <message id="id-reply-yes">
+        <source>Yes</source>
+        <translation>نعم</translation>
+    </message>
+    <message id="id-reply-no">
+        <source>No</source>
+        <translation>لا</translation>
+    </message>
+    <message id="id-reply-on-my-way">
+        <source>On my way</source>
+        <translation>على الطريق</translation>
+    </message>
+    <message id="id-reply-thanks">
+        <source>Thanks!</source>
+        <translation>شكرًا.</translation>
+    </message>
+    <message id="id-input-emoji">
+        <source>Emoji input</source>
+        <translation>إدخال رموز إيموجي</translation>
+    </message>
+    <message id="id-input-voice">
+        <source>Voice input</source>
+        <translation>إدخال صوتي</translation>
+    </message>
+    <message id="id-input-keyboard">
+        <source>Keyboard input</source>
+        <translation>إدخالات لوحة المفاتيح</translation>
+    </message>
+    <message id="id-more">
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
+    <message id="id-open-on-phone">
+        <source>Open on phone</source>
+        <translation>فتح على الهاتف</translation>
+    </message>
+    <message id="id-notifications-menu-title">
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message id="id-blocking-text">
+        <source>Notifications from %1 won’t appear on your watch.</source>
+        <translation>‏لن تظهر على ساعتك الإشعارات من تطبيق &quot;‎%1&quot;.</translation>
+    </message>
+    <message id="id-blocking-immutable">
+        <source>Notifications from %1 can’t be turned off</source>
+        <translation>لا يمكن إيقاف الإشعارات من &quot;%1&quot;</translation>
+    </message>
+    <message id="id-blocking-turn-off">
+        <source>Turn off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message id="id-blocking-confirm-title">
+        <source>Turn off %1 notifications?</source>
+        <translation>إيقاف الإشعارات من تطبيق &quot;%1&quot;؟</translation>
+    </message>
+    <message id="id-blocking-confirm-text">
+        <source>You can still manage settings in the %1 app on your phone</source>
+        <translation>لا يزال بإمكانك إدارة الإعدادات في تطبيق &quot;%1&quot; على هاتفك</translation>
+    </message>
+    <message id="id-conversation-minutes-ago">
+        <source>%1m ago</source>
+        <translation>قبل %1 د</translation>
+    </message>
+    <message id="id-picture-error">
+        <source>Can&apos;t display image</source>
+        <translation>يتعذّر عرض الصورة.</translation>
+    </message>
+    <message id="id-action-failed-title">
+        <source>Can’t finish action</source>
+        <translation>يتعذّر إنهاء الإجراء</translation>
+    </message>
+    <message id="id-send-reconnect">
+        <source>To send, reconnect to your phone</source>
+        <translation>للإرسال، يُرجى إعادة ربط هاتفك.</translation>
+    </message>
+    <message id="id-action-success">
+        <source>Success</source>
+        <translation>تم تنفيذ الإجراء بنجاح</translation>
+    </message>
+    <message id="id-action-failed-text">
+        <source>Please check your connection</source>
+        <translation>يُرجى التحقّق من الاتصال</translation>
+    </message>
+    <message id="id-action-slow-title">
+        <source>Slow connection</source>
+        <translation>الاتصال بطيء</translation>
+    </message>
+    <message id="id-action-slow-text">
+        <source>Check back soon</source>
+        <translation>يُرجى معاودة التحقق قريبًا</translation>
+    </message>
+    <message id="id-action-gone-title">
+        <source>Action not completed</source>
+        <translation>لم يتم إكمال الإجراء</translation>
+    </message>
+    <message id="id-action-gone-text">
+        <source>Notification is no longer active</source>
+        <translation>لم يعُد الإشعار نشطًا</translation>
+    </message>
+    <message id="id-voice-unavailable">
+        <source>Voice input not available</source>
+        <translation>الإدخال الصوتي غير متاح</translation>
+    </message>
+    <message id="id-clear-all">
+        <source>Clear all</source>
+        <translation>محو الكل</translation>
+    </message>
+    <message id="id-all-caught-up">
+        <source>You&apos;re all caught up</source>
+        <translation>ما مِن إشعارات جديدة</translation>
+    </message>
+    <message id="id-phonealarm-title">
+        <source>Alarm</source>
+        <translation>المنبّه</translation>
+    </message>
+    <message id="id-alarm-snooze">
+        <source>Snooze</source>
+        <translation>تأجيل</translation>
+    </message>
+    <message id="id-alarm-stop">
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message id="id-dont-show-again">
+        <source>Don&apos;t show again</source>
+        <translation>عدم الإظهار مرة أخرى</translation>
+    </message>
+    <message id="id-qs-a11y-charging">
+        <source>Charging.</source>
+        <translation>جارٍ الشحن.</translation>
+    </message>
+    <message id="id-qs-a11y-saver-on">
+        <source>Battery saver on.</source>
+        <translation>ميزة &quot;توفير شحن البطارية&quot; مفعَّلة.</translation>
+    </message>
+    <message id="id-saver-confirm-title">
+        <source>Turn on Battery Saver mode?</source>
+        <translation>هل تريد تفعيل وضع &quot;توفير شحن البطارية&quot;؟</translation>
+    </message>
+    <message id="id-saver-confirm-auto">
+        <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone. Automatically turns on at %1%.</source>
+        <translation>‏يحدّ هذا الوضع من النشاط في الخلفية ويوقِف ميزة &quot;تشغيل الشاشة دائمًا&quot;. سيتم استخدام نظام تحديد المواقع العالمي (GPS) من الهاتف عند الحاجة. يتم تشغيله تلقائيًا عند مستوى الشحن %%1.</translation>
+    </message>
+    <message id="id-saver-confirm">
+        <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone.</source>
+        <translation>‏يحدّ هذا الوضع من النشاط في الخلفية ويوقِف ميزة &quot;تشغيل الشاشة دائمًا&quot;. سيتم استخدام نظام تحديد المواقع العالمي (GPS) من الهاتف عند الحاجة.</translation>
+    </message>
+    <message id="id-qs-settings">
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
+    </message>
+    <message id="id-qs-sound">
+        <source>Notifications and ring</source>
+        <translation>الإشعارات والرنين</translation>
+    </message>
+    <message id="id-qs-sound-off">
+        <source>Ring &amp; notifications off</source>
+        <translation>تم إيقاف الرنين والإشعارات</translation>
+    </message>
+    <message id="id-qs-sound-on">
+        <source>Ring &amp; notifications on</source>
+        <translation>تم تفعيل الرنين والإشعارات</translation>
+    </message>
+    <message id="id-qs-bedtime">
+        <source>Bedtime mode</source>
+        <translation>وضع &quot;وقت النوم&quot;</translation>
+    </message>
+    <message id="id-bedtime-confirm-title">
+        <source>Turn on Bedtime mode?</source>
+        <translation>هل تريد تفعيل وضع &quot;وقت النوم&quot;؟</translation>
+    </message>
+    <message id="id-bedtime-confirm">
+        <source>Wind down for sleep.
+
+Only selected sources such as alarms will reach you. Turns off watch screen wake gestures, and reduces brightness.</source>
+        <translation>‏الاستعداد للنوم
+
+لن يصلك رنين أو إشعارات إلا من مصادر محدّدة مثل المنبِّهات. يؤدي هذا الوضع إلى إيقاف إيماءات تنشيط شاشة الساعة وخفض درجة السطوع.</translation>
+    </message>
+    <message id="id-qs-theater">
+        <source>Theater mode</source>
+        <translation>وضع المسرح</translation>
+    </message>
+    <message id="id-qs-theater-off">
+        <source>Theater mode off</source>
+        <translation>&quot;وضع المسرح&quot; غير مُفعَّل</translation>
+    </message>
+    <message id="id-theater-confirm-title">
+        <source>Turn on Theater mode?</source>
+        <translation>هل تريد تفعيل &quot;وضع المسرح&quot;؟</translation>
+    </message>
+    <message id="id-theater-confirm">
+        <source>Silences everything including alarms.
+
+Turns off screen and wake gestures completely.</source>
+        <translation>‏يؤدي هذا الوضع إلى كتم كل الأصوات بما في ذلك المنبِّهات.
+
+ويؤدي إلى إيقاف الشاشة وإيماءات تنشيط الشاشة بشكل كامل.</translation>
+    </message>
+    <message id="id-qs-theater-on">
+        <source>Theater mode on</source>
+        <translation>&quot;وضع المسرح&quot; مُفعّل</translation>
+    </message>
+    <message id="id-qs-dnd">
+        <source>Do Not Disturb</source>
+        <translation>عدم الإزعاج</translation>
+    </message>
+    <message id="id-qs-dnd-off">
+        <source>Do Not Disturb off</source>
+        <translation>ميزة &quot;عدم الإزعاج&quot; غير مُفعَّلة</translation>
+    </message>
+    <message id="id-dnd-confirm-title">
+        <source>Turn on Do Not Disturb?</source>
+        <translation>هل تريد تفعيل ميزة &quot;عدم الإزعاج&quot;؟</translation>
+    </message>
+    <message id="id-dnd-confirm">
+        <source>Silences watch to minimize interruptions.
+
+Only selected people and apps can reach you.</source>
+        <translation>‏يؤدي هذا الوضع إلى كتم صوت الساعة للحدّ من حالات الانقطاع.
+
+يمكن فقط لأشخاص وتطبيقات محدّدة الوصول إليك.</translation>
+    </message>
+    <message id="id-qs-dnd-on">
+        <source>Do Not Disturb on</source>
+        <translation>ميزة &quot;عدم الإزعاج&quot; مفعَّلة</translation>
+    </message>
+    <message id="id-qs-airplane">
+        <source>Airplane mode</source>
+        <translation>وضع الطيران</translation>
+    </message>
+    <message id="id-qs-airplane-off">
+        <source>Airplane mode off</source>
+        <translation>وضع &quot;الطيران&quot; غير مُفعَّل</translation>
+    </message>
+    <message id="id-qs-airplane-title">
+        <source>Turn on Airplane mode?</source>
+        <translation>هل مطلوب تفعيل &quot;وضع الطيران&quot;؟</translation>
+    </message>
+    <message id="id-qs-airplane-message">
+        <source>When airplane mode is on, Wi-Fi and mobile networks are turned off</source>
+        <translation>‏عند تفعيل &quot;وضع الطيران&quot;، يتم إيقاف شبكة Wi-Fi وشبكة الجوّال</translation>
+    </message>
+    <message id="id-qs-airplane-bt-toast">
+        <source>Bluetooth will stay on during airplane mode</source>
+        <translation>سيظل البلوتوث مفعَّلاً أثناء استخدام &quot;وضع الطيران&quot;.</translation>
+    </message>
+    <message id="id-qs-airplane-on">
+        <source>Airplane mode on</source>
+        <translation>تم تفعيل وضع &quot;الطائرة&quot;.</translation>
+    </message>
+    <message id="id-qs-flashlight">
+        <source>Flashlight</source>
+        <translation>ضوء الفلاش</translation>
+    </message>
+    <message id="id-qs-flashlight-info">
+        <source>Lights up your watch screen</source>
+        <translation>يؤدي إلى إضاءة شاشة ساعتك.</translation>
+    </message>
+    <message id="id-qs-touch-lock">
+        <source>Touch lock</source>
+        <translation>إيقاف وظيفة اللمس</translation>
+    </message>
+    <message id="id-touch-lock-confirm-title">
+        <source>Turn on Touch lock?</source>
+        <translation>هل تريد تفعيل وضع &quot;تعطيل وظيفة اللمس&quot;؟</translation>
+    </message>
+    <message id="id-touch-lock-confirm">
+        <source>Turns off touch screen. Press &amp; hold crown for 2 sec. to turn it back on.</source>
+        <translation>يتم إطفاء الشاشة التي تعمل باللمس. اضغط مع الاستمرار على زرّ الساعة لمدة ثانيتَين لإعادة تشغيلها.</translation>
+    </message>
+    <message id="id-qs-mobile">
+        <source>Mobile</source>
+        <translation>الجهاز الجوّال</translation>
+    </message>
+    <message id="id-qs-mobile-on">
+        <source>Mobile auto</source>
+        <translation>الجهاز الجوَّال متصل تلقائيًا</translation>
+    </message>
+    <message id="id-qs-mobile-title">
+        <source>Turn off mobile networks?</source>
+        <translation>هل مطلوب إيقاف شبكات الجوّال؟</translation>
+    </message>
+    <message id="id-qs-mobile-message">
+        <source>Calls, messages, and mobile data will not be available when watch is disconnected from phone.</source>
+        <translation>لن يكون بإمكانك إجراء المكالمات وإرسال الرسائل واستخدام بيانات الجوّال عند قطع الاتصال بين الساعة والهاتف.</translation>
+    </message>
+    <message id="id-qs-mobile-off">
+        <source>Mobile off</source>
+        <translation>تم إيقاف شبكة الجوّال</translation>
+    </message>
+    <message id="id-voice-no-phone">
+        <source>Phone not connected</source>
+        <translation>الهاتف غير متصل</translation>
+    </message>
+    <message id="id-qs-find-phone">
+        <source>Find My Phone</source>
+        <translation>العثور على هاتفي</translation>
+    </message>
+    <message id="id-qs-find-phone-info">
+        <source>Rings your phone even when the phone is muted or on vibrate</source>
+        <translation>يؤدي إلى إصدار رنين من هاتفك حتى في حالة كتم الصوت أو تفعيل الاهتزاز.</translation>
+    </message>
+    <message id="id-qs-are-you-sure">
+        <source>Are you sure?</source>
+        <translation>هل أنت متأكد؟</translation>
+    </message>
+    <message id="id-qs-restart-title">
+        <source>Restart device?</source>
+        <translation>إعادة تشغيل الجهاز؟</translation>
+    </message>
+    <message id="id-qs-connected-to">
+        <source>Connected to</source>
+        <translation>مرتبط بـ</translation>
+    </message>
+    <message id="id-qs-disconnected-phone">
+        <source>Disconnected from phone</source>
+        <translation>انقطع الاتصال بالهاتف</translation>
+    </message>
+    <message id="id-qs-bluetooth-off">
+        <source>Bluetooth is off</source>
+        <translation>تقنية البلوتوث غير مفعّلة.</translation>
+    </message>
+    <message id="id-qs-upcoming-alarm">
+        <source>Upcoming alarm</source>
+        <translation>المنبّه القادم</translation>
+    </message>
+    <message id="id-qs-phone">
+        <source>Phone</source>
+        <translation>الهاتف</translation>
+    </message>
+    <message id="id-qs-phone-nearby">
+        <source>Make sure your phone is nearby and Bluetooth is turned on</source>
+        <translation>تأكَّد من أنّ هاتفك قريب وأنّ تقنية البلوتوث مفعَّلة.</translation>
+    </message>
+    <message id="id-qs-wifi">
+        <source>wi-fi</source>
+        <translation>‏شبكة Wi-Fi</translation>
+    </message>
+    <message id="id-qs-disambig-phone">
+        <source>Connected to phone</source>
+        <translation>متصل بالهاتف.</translation>
+    </message>
+    <message id="id-qs-disambig-wifi">
+        <source>Connected to Wifi</source>
+        <translation>‏متصل بشبكة Wi-Fi.</translation>
+    </message>
+    <message id="id-qs-bluetooth-settings">
+        <source>Bluetooth Settings</source>
+        <translation>إعدادات البلوتوث</translation>
+    </message>
+    <message id="id-qs-close">
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message id="id-app-not-responding">
+        <source>%1 isn&apos;t responding</source>
+        <translation>%1 لا يستجيب</translation>
+    </message>
+    <message id="id-app-keeps-stopping">
+        <source>%1 keeps stopping</source>
+        <translation>تستمر عملية %1 في التوقف.</translation>
+    </message>
+    <message id="id-app-info-button">
+        <source>App info</source>
+        <translation>معلومات التطبيق</translation>
+    </message>
+    <message id="id-app-wait">
+        <source>Wait</source>
+        <translation>انتظار</translation>
+    </message>
+    <message id="id-app-close">
+        <source>Close app</source>
+        <translation>إغلاق التطبيق</translation>
+    </message>
+    <message id="id-find-phone-title">
+        <source>Find my phone</source>
+        <translation>أريد العثور على هاتفي</translation>
+    </message>
+    <message id="id-sos-no-phone">
+        <source>Your watch is not connected to your phone</source>
+        <translation>الساعة غير متصلة بهاتفك.</translation>
+    </message>
+    <message id="id-find-phone-stop">
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message id="id-goal-complete">
+        <source>Goal complete!</source>
+        <translation>تم إكمال الهدف.</translation>
+    </message>
+    <message id="id-reminder-to-move">
+        <source>Reminder to move</source>
+        <translation>تذكير بالتحرّك</translation>
+    </message>
+    <message id="id-goal-steps">
+        <source>Steps</source>
+        <translation>الخطوات</translation>
+    </message>
+    <message id="id-goal-calories">
+        <source>Calories</source>
+        <translation>السعرات الحرارية</translation>
+    </message>
+    <message id="id-goal-distance">
+        <source>Distance</source>
+        <translation>المسافة</translation>
+    </message>
+    <message id="id-goal-floors">
+        <source>Floors</source>
+        <translation>الطوابق</translation>
+    </message>
+    <message id="id-goal-azm">
+        <source>Active Zone Min</source>
+        <translation>دقائق قسم النشاط</translation>
+    </message>
+    <message id="id-goal-hourly">
+        <source>Hourly Activity</source>
+        <translation>الخطوات لكل ساعة</translation>
+    </message>
+    <message id="id-goal-cal-value">
+        <source>%1 cal</source>
+        <translation>‫%1 سعرة حرارية</translation>
+    </message>
+    <message id="id-goal-floors-value">
+        <source>%1 floors</source>
+        <translation>‫%1 طابق</translation>
+    </message>
+    <message id="id-goal-azm-value">
+        <source>%1 Zone Mins</source>
+        <translation>دقائق قسم النشاط %1</translation>
+    </message>
+    <message id="id-goal-hours-value">
+        <source>%1 hr</source>
+        <translation>‫%1 ساعة</translation>
+    </message>
+    <message id="id-goal-km-value">
+        <source>%1 km</source>
+        <translation>‫%1 كيلومتر</translation>
+    </message>
+    <message id="id-goal-mi-value">
+        <source>%1 mi</source>
+        <translation>‫%1 ميل</translation>
+    </message>
+    <message id="id-rtm-steps-left" numerus="yes">
+        <source>%n step(s) left
+this hour</source>
+        <translation>
+            <numerusform>تتبقّى %n خطوة
+لهذه الساعة</numerusform>
+            <numerusform>تتبقّى خطوة واحدة (%n)
+لهذه الساعة</numerusform>
+            <numerusform>تتبقّى خطوتَان (%n)
+لهذه الساعة</numerusform>
+            <numerusform>تتبقّى %n خطوات
+لهذه الساعة</numerusform>
+            <numerusform>تتبقّى %n خطوة
+لهذه الساعة</numerusform>
+            <numerusform>تتبقّى %n خطوة
+لهذه الساعة</numerusform>
+        </translation>
+    </message>
+    <message id="id-hralert-high">
+        <source>High heart rate</source>
+        <translation>معدّل نبضات القلب مرتفع</translation>
+    </message>
+    <message id="id-hralert-low">
+        <source>Low heart rate</source>
+        <translation>معدّل نبضات القلب منخفض</translation>
+    </message>
+    <message id="id-hralert-bpm">
+        <source>%1 bpm</source>
+        <translation>‫%1 نبضة في الدقيقة</translation>
+    </message>
+    <message id="id-hralert-high-detail">
+        <source>Your heart rate rose above %1 bpm while you appeared to be inactive from %2 - %3.</source>
+        <translation>زاد معدّل نبضات قلبك عن %1 نبضة في الدقيقة خلال الفترة من %2 إلى %3 التي لم تتم ممارسة أي أنشطة فيها.</translation>
+    </message>
+    <message id="id-hralert-low-detail">
+        <source>Your heart rate fell below %1 bpm while you appeared to be inactive from %2 - %3.</source>
+        <translation>انخفض معدّل نبضات قلبك عن %1 نبضة في الدقيقة خلال الفترة من %2 إلى %3 التي لم تتم ممارسة أي أنشطة فيها.</translation>
+    </message>
+    <message id="id-hralert-dismiss">
+        <source>Dismiss</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message id="id-live-in-hours">
+        <source>in %1h</source>
+        <translation>‏خلال ‎%1 س</translation>
+    </message>
+    <message id="id-live-in-minutes">
+        <source>in %1m</source>
+        <translation>‏خلال ‎%1 د</translation>
+    </message>
+    <message id="id-live-now">
+        <source>Now</source>
+        <translation>الآن</translation>
+    </message>
+    <message id="id-phone-away-title">
+        <source>Phone away</source>
+        <translation>الهاتف بعيد</translation>
+    </message>
+    <message id="id-phone-away-text">
+        <source>Phone is not nearby or Bluetooth is off</source>
+        <translation>الهاتف ليس قريبًا أو البلوتوث قيد الإيقاف</translation>
+    </message>
+    <message id="id-restart">
+        <source>Restart</source>
+        <translation>إعادة التشغيل</translation>
+    </message>
+    <message id="id-smartlink-sent">
+        <source>Message sent</source>
+        <translation>تم إرسال الرسالة</translation>
+    </message>
+    <message id="id-smartlink-not-sent">
+        <source>Not sent.</source>
+        <translation>لم يتم الإرسال.</translation>
+    </message>
+    <message id="id-smartlink-message">
+        <source>Message</source>
+        <translation>إرسال رسالة</translation>
+    </message>
+    <message id="id-smartlink-call">
+        <source>Call</source>
+        <translation>اتصال</translation>
+    </message>
+    <message id="id-sos-calling-number">
+        <source>Calling %1...</source>
+        <translation>جارٍ الاتصال على الرقم ‎%1…</translation>
+    </message>
+    <message id="id-sos-hold-for">
+        <source>Hold for %1 seconds</source>
+        <translation>يجب الضغط مع الاستمرار لثوانٍ عددها %1</translation>
+    </message>
+    <message id="id-sos-touch-for">
+        <source>Touch screen
+for %1 seconds to</source>
+        <translation>يجب لمس الشاشة
+لثوانٍ عددها %1 من أجل</translation>
+    </message>
+    <message id="id-sos-calling">
+        <source>Calling</source>
+        <translation>الاتصال</translation>
+    </message>
+    <message id="id-sos-touch-call">
+        <source>call %1</source>
+        <translation>الاتصال على الرقم ‎%1</translation>
+    </message>
+    <message id="id-sos-cancel">
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message id="id-thermal-end-title">
+        <source>Watch was too warm</source>
+        <translation>ارتفعت درجة حرارة الساعة أكثر من اللازم</translation>
+    </message>
+    <message id="id-thermal-end-text">
+        <source>It is now running normally</source>
+        <translation>تعمل الساعة الآن بشكلٍ طبيعي.</translation>
+    </message>
+    <message id="id-thermal-boot-text">
+        <source>It turned off to cool down and is now running normally</source>
+        <translation>تم إيقاف تشغيل الساعة لخفض درجة حرارتها وهي تعمل الآن بشكل طبيعي.</translation>
+    </message>
+    <message id="id-thermal-warm-title">
+        <source>Watch is getting warm</source>
+        <translation>تزداد درجة حرارة الساعة</translation>
+    </message>
+    <message id="id-thermal-ok">
+        <source>OK</source>
+        <translation>جيدة</translation>
+    </message>
+    <message id="id-thermal-cooling">
+        <source>Cooling down…</source>
+        <translation>الساعة قيد التبريد…</translation>
+    </message>
+    <message id="id-thermal-hot-title">
+        <source>Your watch has overheated</source>
+        <translation>ارتفعت درجة حرارة ساعتك أكثر من اللازم.</translation>
+    </message>
+    <message id="id-thermal-hot-text">
+        <source>Move your watch to a cooler place</source>
+        <translation>انقل ساعتك إلى مكان أكثر برودة.</translation>
+    </message>
+    <message id="id-touch-lock-exit">
+        <source>Press &amp; hold crown 2 sec to exit touch lock</source>
+        <translation>يُرجى الضغط مع الاستمرار على زر الساعة لمدة ثانيتَين للخروج من وضع &quot;تعطيل وظيفة اللمس&quot;</translation>
+    </message>
+    <message id="id-volume-call">
+        <source>In-call volume</source>
+        <translation>مستوى صوت المكالمات الواردة</translation>
+    </message>
+    <message id="id-volume-media">
+        <source>Media volume</source>
+        <translation>مستوى صوت الوسائط</translation>
+    </message>
+    <message id="id-tile-calendar">
+        <source>Calendar</source>
+        <translation>التقويم</translation>
+    </message>
+    <message id="id-tile-now">
+        <source>Now</source>
+        <translation>الآن</translation>
+    </message>
+    <message id="id-tile-today">
+        <source>Today</source>
+        <translation>اليوم</translation>
+    </message>
+    <message id="id-tile-tomorrow">
+        <source>Tomorrow</source>
+        <translation>غدًا</translation>
+    </message>
+    <message id="id-tile-today-date">
+        <source>Today • %1 %2</source>
+        <translation>اليوم • %1 %2</translation>
+    </message>
+    <message id="id-tile-all-day">
+        <source>All day</source>
+        <translation>طوال اليوم</translation>
+    </message>
+    <message id="id-tile-day-clear">
+        <source>Your day is clear</source>
+        <translation>ما من أحداث اليوم</translation>
+    </message>
+    <message id="id-tile-open">
+        <source>Open</source>
+        <translation>فتح</translation>
+    </message>
+    <message id="id-tile-alarm-one-time">
+        <source>One time</source>
+        <translation>مرة واحدة</translation>
+    </message>
+    <message id="id-tile-alarm-every-day">
+        <source>Every day</source>
+        <translation>كل يوم</translation>
+    </message>
+    <message id="id-tile-alarm-togo-d">
+        <source>%1d</source>
+        <translation>%1 يوم</translation>
+    </message>
+    <message id="id-tile-alarm-togo-hm">
+        <source>%1h %2m</source>
+        <translation>‫%1 س و%2 د</translation>
+    </message>
+    <message id="id-tile-alarm-togo-h">
+        <source>%1h</source>
+        <translation>%1 ساعة</translation>
+    </message>
+    <message id="id-tile-alarm-togo-m">
+        <source>%1m</source>
+        <translation>%1 د</translation>
+    </message>
+    <message id="id-tile-no-alarms">
+        <source>No alarms</source>
+        <translation>ما مِن منبّهات</translation>
+    </message>
+    <message id="id-tile-add-alarm">
+        <source>Add alarm</source>
+        <translation>إضافة منبه</translation>
+    </message>
+    <message id="id-tile-set-new">
+        <source>Set new</source>
+        <translation>ضبط منبّه جديد</translation>
+    </message>
+    <message id="id-tile-snoozed">
+        <source>Snoozed</source>
+        <translation>منبّه مؤجَّل</translation>
+    </message>
+    <message id="id-tile-offer-timer">
+        <source>Set a 5 minute timer</source>
+        <translation>ضبط موقّت مدته 5 دقائق</translation>
+    </message>
+    <message id="id-tile-offer-alarm">
+        <source>Set an alarm for 7 am</source>
+        <translation>ضبط منبّه الساعة 7 صباحًا</translation>
+    </message>
+    <message id="id-tile-offer-message">
+        <source>Send a message</source>
+        <translation>إرسال رسالة</translation>
+    </message>
+    <message id="id-tile-offer-calendar">
+        <source>What’s on my calendar?</source>
+        <translation>ماذا يتضمّن تقويمي؟</translation>
+    </message>
+    <message id="id-tile-asst-add">
+        <source>Tap to add new Assistant actions</source>
+        <translation>‏انقر لإضافة إجراء جديد لتطبيق &quot;مساعد Google&quot;.</translation>
+    </message>
+    <message id="id-tile-asst-added">
+        <source>Added</source>
+        <translation>تمّت الإضافة.</translation>
+    </message>
+    <message id="id-tile-asst-exists">
+        <source>Chip already exists</source>
+        <translation>تتوفّر شريحة بهذا الاسم حاليًا.</translation>
+    </message>
+    <message id="id-tile-asst-create">
+        <source>Create your own</source>
+        <translation>إنشاء شريحتك الخاصة</translation>
+    </message>
+    <message id="id-tile-asst-done">
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message id="id-tile-phone">
+        <source>Phone</source>
+        <translation>الهاتف</translation>
+    </message>
+    <message id="id-tile-phone-disconnected">
+        <source>Phone not connected</source>
+        <translation>الهاتف غير متصل</translation>
+    </message>
+    <message id="id-tile-charging">
+        <source>Charging</source>
+        <translation>جارٍ الشحن</translation>
+    </message>
+    <message id="id-tile-watch">
+        <source>Watch</source>
+        <translation>Watch</translation>
+    </message>
+    <message id="id-tile-select">
+        <source>Select</source>
+        <translation>اختيار</translation>
+    </message>
+    <message id="id-tile-call">
+        <source>Call</source>
+        <translation>اتصال</translation>
+    </message>
+    <message id="id-tile-text">
+        <source>Text</source>
+        <translation>نص</translation>
+    </message>
+    <message id="id-tile-contact-setup">
+        <source>Select who you want to quickly reach out to</source>
+        <translation>اختَر جهة الاتصال التي تريد التواصل معها بسرعة</translation>
+    </message>
+    <message id="id-tiles-empty-title">
+        <source>Add a widget</source>
+        <translation>إضافة تطبيق مصغّر</translation>
+    </message>
+    <message id="id-tiles-empty-message">
+        <source>Long press any widget to edit your carousel</source>
+        <translation>يمكنك الضغط مع الاستمرار على أي تطبيق مصغّر لتعديل لوحة العرض الدوّارة</translation>
+    </message>
+    <message id="id-tile-exercise">
+        <source>Exercise</source>
+        <translation>ممارسة الرياضة</translation>
+    </message>
+    <message id="id-tile-more">
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
+    <message id="id-tile-start-exercise">
+        <source>Start %1</source>
+        <translation>بدء %1</translation>
+    </message>
+    <message id="id-tile-in-progress">
+        <source>In progress</source>
+        <translation>قيد التقدم</translation>
+    </message>
+    <message id="id-tile-contacts">
+        <source>Contacts</source>
+        <translation>جهات الاتصال</translation>
+    </message>
+    <message id="id-tile-add">
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message id="id-tile-refresh">
+        <source>Refresh</source>
+        <translation>إعادة التحميل</translation>
+    </message>
+    <message id="id-tile-fav-add-text">
+        <source>Add contacts to your Favorites to see them here</source>
+        <translation>يجب إضافة جهات اتصال إلى قائمة &quot;المفضّلة&quot; لعرضها هنا</translation>
+    </message>
+    <message id="id-tile-fav-setup-text">
+        <source>To see favorites here, add them on your phone</source>
+        <translation>للاطّلاع على جهات الاتصال المفضَّلة هنا، عليك إضافتها إلى الهاتف.</translation>
+    </message>
+    <message id="id-tile-sleep-excellent">
+        <source>Excellent</source>
+        <translation>ممتاز</translation>
+    </message>
+    <message id="id-tile-sleep-good">
+        <source>Good</source>
+        <translation>جيد</translation>
+    </message>
+    <message id="id-tile-sleep-fair">
+        <source>Fair</source>
+        <translation>معتدل</translation>
+    </message>
+    <message id="id-tile-sleep-poor">
+        <source>Poor</source>
+        <translation>رديء</translation>
+    </message>
+    <message id="id-tile-percent">
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message id="id-tile-plus">
+        <source>+%1</source>
+        <translation>+%1</translation>
+    </message>
+    <message id="id-tile-no-data">
+        <source>No data</source>
+        <translation>بلا بيانات</translation>
+    </message>
+    <message id="id-tile-current-bpm">
+        <source>Current bpm</source>
+        <translation>معدّل نبضات القلب الحالي</translation>
+    </message>
+    <message id="id-tile-hr-description">
+        <source>Heart rate in past 2 hours, highest %1 bpm, lowest %2 bpm</source>
+        <translation>معدّل نبضات القلب في آخر ساعتَين: أعلى معدّل %1، وأقل معدّل %2 نبضة في الدقيقة</translation>
+    </message>
+    <message id="id-tile-hr-empty">
+        <source>No heart rate data has been collected in the last 2 hrs.</source>
+        <translation>لم يتم تسجيل أي بيانات لمعدّل نبضات القلب خلال آخر ساعتَين.</translation>
+    </message>
+    <message id="id-tile-start">
+        <source>Start</source>
+        <translation>بدء</translation>
+    </message>
+    <message id="id-tile-yesterday">
+        <source>Yesterday</source>
+        <translation>أمس</translation>
+    </message>
+    <message id="id-tile-last-activity-empty">
+        <source>Track an exercise to see your achievements!</source>
+        <translation>يجب تتبُّع أحد التمارين الرياضية للاطّلاع على إنجازاتك.</translation>
+    </message>
+    <message id="id-tile-maps-title">
+        <source>Search &amp; go</source>
+        <translation>البحث والانتقال</translation>
+    </message>
+    <message id="id-tile-map">
+        <source>Map</source>
+        <translation>خريطة</translation>
+    </message>
+    <message id="id-tile-home">
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
+    <message id="id-tile-work">
+        <source>Work</source>
+        <translation>عمل</translation>
+    </message>
+    <message id="id-tile-music">
+        <source>Music</source>
+        <translation>Music</translation>
+    </message>
+    <message id="id-tile-nothing-playing">
+        <source>Nothing playing</source>
+        <translation>ما مِن وسائط مشغَّلة</translation>
+    </message>
+    <message id="id-tile-add-new-widget">
+        <source>Add new widget</source>
+        <translation>إضافة تطبيق جديد</translation>
+    </message>
+    <message id="id-tile-add-new">
+        <source>Add new</source>
+        <translation>إضافة جديد</translation>
+    </message>
+    <message id="id-tile-sleep-score">
+        <source>Sleep score</source>
+        <translation>نتائج النوم</translation>
+    </message>
+    <message id="id-tile-sleep-times">
+        <source>%1x</source>
+        <translation>‎%1x</translation>
+    </message>
+    <message id="id-tile-sleep-empty">
+        <source>No recent data. Wear your watch to sleep.</source>
+        <translation>ما مِن بيانات حديثة. يُرجى ارتداء ساعتك عند النوم.</translation>
+    </message>
+    <message id="id-tile-sunset">
+        <source>Sunset</source>
+        <translation>غروب الشمس</translation>
+    </message>
+    <message id="id-tile-sunrise">
+        <source>Sunrise</source>
+        <translation>الشروق</translation>
+    </message>
+    <message id="id-tile-no-sun">
+        <source>No sunrise/sunset data</source>
+        <translation>لا تتوفّر بيانات عن الشروق/الغروب</translation>
+    </message>
+    <message id="id-tile-daily-goal">
+        <source>Daily Goal</source>
+        <translation>الهدف اليومي</translation>
+    </message>
+    <message id="id-tile-goal-met">
+        <source>Goal met</source>
+        <translation>حقّقت الهدف</translation>
+    </message>
+    <message id="id-tile-goal-over">
+        <source>%1 over goal</source>
+        <translation>مقدار تجاوز الهدف %1</translation>
+    </message>
+    <message id="id-tile-goal-left">
+        <source>%1 left</source>
+        <translation>المدة المتبقية: %1</translation>
+    </message>
+    <message id="id-tiles-preview-unavailable">
+        <source>Preview unavailable</source>
+        <translation>المعاينة غير متاحة</translation>
+    </message>
+    <message id="id-tiles-add-title">
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message id="id-tiles-management">
+        <source>Widget Management</source>
+        <translation>إدارة التطبيقات المصغّرة</translation>
+    </message>
+    <message id="id-tiles-add-new">
+        <source>Add new</source>
+        <translation>إضافة جديد</translation>
+    </message>
+    <message id="id-tiles-add-widgets">
+        <source>Add widgets</source>
+        <translation>إضافة تطبيقات مصغّرة</translation>
+    </message>
+    <message id="id-tiles-delete">
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message id="id-tiles-move-left">
+        <source>Move widget left</source>
+        <translation>نقل التطبيق المصغّر إلى اليسار</translation>
+    </message>
+    <message id="id-tiles-edit-widget">
+        <source>Edit widget</source>
+        <translation>تعديل التطبيق المصغّر</translation>
+    </message>
+    <message id="id-tiles-move-right">
+        <source>Move widget right</source>
+        <translation>نقل التطبيق المصغّر إلى اليمين</translation>
+    </message>
+    <message id="id-tiles-none-title">
+        <source>All widgets in use</source>
+        <translation>كل التطبيقات المصغّرة قيد الاستخدام</translation>
+    </message>
+    <message id="id-tiles-none">
+        <source>All available widgets are in your carousel.</source>
+        <translation>تمت إضافة كل التطبيقات المصغّرة المتاحة إلى لوحة العرض الدوّارة.</translation>
+    </message>
+    <message id="id-tiles-full-title">
+        <source>Carousel is full</source>
+        <translation>منصّة العرض ممتلئة</translation>
+    </message>
+    <message id="id-tiles-full">
+        <source>To add a widget, please remove an existing one first.</source>
+        <translation>لإضافة تطبيق مصغّر، يُرجى إزالة أحد التطبيقات الحالية أولاً.</translation>
+    </message>
+    <message id="id-tile-new">
+        <source>New</source>
+        <translation>الإشعارات الجديدة</translation>
+    </message>
+    <message id="id-tile-hr">
+        <source>Hr</source>
+        <translation>س</translation>
+    </message>
+    <message id="id-tile-min-short">
+        <source>Min</source>
+        <translation>دقيقة</translation>
+    </message>
+    <message id="id-tile-sec">
+        <source>Sec</source>
+        <translation>ث</translation>
+    </message>
+    <message id="id-tile-max-uv">
+        <source>Max UV</source>
+        <translation>أشعة UV القصوى</translation>
+    </message>
+    <message id="id-tile-uv-index">
+        <source>UV %1</source>
+        <translation>UV %1</translation>
+    </message>
+    <message id="id-tile-forecast">
+        <source>Forecast</source>
+        <translation>التوقعات</translation>
+    </message>
+    <message id="id-tile-feels-like">
+        <source>Feels %1</source>
+        <translation>الحرارة %1</translation>
+    </message>
+    <message id="id-tile-high-low">
+        <source>High of %1 and low of %2</source>
+        <translation>تبلغ درجة الحرارة العظمى %1، والصغرى %2</translation>
+    </message>
+    <message id="id-ex-type-aerobics">
+        <source>Aerobics</source>
+        <translation>أيروبيك</translation>
+    </message>
+    <message id="id-ex-type-badminton">
+        <source>Badminton</source>
+        <translation>كرة الريشة</translation>
+    </message>
+    <message id="id-ex-type-baseball">
+        <source>Baseball</source>
+        <translation>بيسبول</translation>
+    </message>
+    <message id="id-ex-type-basketball">
+        <source>Basketball</source>
+        <translation>كرة سلة</translation>
+    </message>
+    <message id="id-ex-type-bike">
+        <source>Bike</source>
+        <translation>ركوب الدرّاجة</translation>
+    </message>
+    <message id="id-ex-type-bootcamp">
+        <source>Bootcamp</source>
+        <translation>معسكر اللياقة البدنية</translation>
+    </message>
+    <message id="id-ex-type-canoeing">
+        <source>Canoeing</source>
+        <translation>التجديف بالكانو</translation>
+    </message>
+    <message id="id-ex-type-circuittraining">
+        <source>Circuit training</source>
+        <translation>التدريب الدائري</translation>
+    </message>
+    <message id="id-ex-type-coretraining">
+        <source>Core training</source>
+        <translation>تقوية العضلات الأساسية</translation>
+    </message>
+    <message id="id-ex-type-cricket">
+        <source>Cricket</source>
+        <translation>كريكيت</translation>
+    </message>
+    <message id="id-ex-type-crosscountryski">
+        <source>Cross-country skiing</source>
+        <translation>التزلّج الريفي على الثلج</translation>
+    </message>
+    <message id="id-ex-type-crossfit">
+        <source>CrossFit</source>
+        <translation>كروس فيت</translation>
+    </message>
+    <message id="id-ex-type-dance">
+        <source>Dancing</source>
+        <translation>الرقص</translation>
+    </message>
+    <message id="id-ex-type-elliptical">
+        <source>Elliptical</source>
+        <translation>تمرين جهاز الحركة البيضاوية</translation>
+    </message>
+    <message id="id-ex-type-fieldhockey">
+        <source>Field hockey</source>
+        <translation>هوكي ميداني</translation>
+    </message>
+    <message id="id-ex-type-football">
+        <source>Football</source>
+        <translation>كرة القدم</translation>
+    </message>
+    <message id="id-ex-type-golf">
+        <source>Golf</source>
+        <translation>الغولف</translation>
+    </message>
+    <message id="id-ex-type-hiit">
+        <source>HIIT</source>
+        <translation>التمرين المتواتر العالي الكثافة (HIIT)</translation>
+    </message>
+    <message id="id-ex-type-hike">
+        <source>Hike</source>
+        <translation>المشي لمسافة طويلة</translation>
+    </message>
+    <message id="id-ex-type-indoorclimbing">
+        <source>Indoor climbing</source>
+        <translation>التسلّق الداخلي</translation>
+    </message>
+    <message id="id-ex-type-intervalworkout">
+        <source>Interval workout</source>
+        <translation>التمرين المتناوب</translation>
+    </message>
+    <message id="id-ex-type-kayaking">
+        <source>Kayaking</source>
+        <translation>التجديف بالكاياك</translation>
+    </message>
+    <message id="id-ex-type-kickboxing">
+        <source>Kickboxing</source>
+        <translation>كيك بوكسينغ</translation>
+    </message>
+    <message id="id-ex-type-martialarts">
+        <source>Martial arts</source>
+        <translation>الفنون القتالية</translation>
+    </message>
+    <message id="id-ex-type-mountainbiking">
+        <source>Mountain Biking</source>
+        <translation>ركوب الدرّاجات الجبلية</translation>
+    </message>
+    <message id="id-ex-type-outdoorworkout">
+        <source>Outdoor workout</source>
+        <translation>التمارين الخارجية</translation>
+    </message>
+    <message id="id-ex-type-openwaterswim">
+        <source>Swim - Open</source>
+        <translation>السباحة - مياه مفتوحة</translation>
+    </message>
+    <message id="id-ex-type-pickleball">
+        <source>Pickleball</source>
+        <translation>رياضة البيكلبول</translation>
+    </message>
+    <message id="id-ex-type-padel">
+        <source>Padel</source>
+        <translation>البادل</translation>
+    </message>
+    <message id="id-ex-type-pilates">
+        <source>Pilates</source>
+        <translation>بيلاتس</translation>
+    </message>
+    <message id="id-ex-type-poolswim">
+        <source>Swim - Pool</source>
+        <translation>السباحة - حمام سباحة</translation>
+    </message>
+    <message id="id-ex-type-powerlifting">
+        <source>Powerlifting</source>
+        <translation>رياضة القوة</translation>
+    </message>
+    <message id="id-ex-type-rollerblading">
+        <source>Rollerblading</source>
+        <translation>التزحلق بحذاء بعجلات</translation>
+    </message>
+    <message id="id-ex-type-rowingmachine">
+        <source>Rowing machine</source>
+        <translation>تمرين جهاز التجديف</translation>
+    </message>
+    <message id="id-ex-type-rugby">
+        <source>Rugby</source>
+        <translation>رغبي</translation>
+    </message>
+    <message id="id-ex-type-run">
+        <source>Run</source>
+        <translation>الجري</translation>
+    </message>
+    <message id="id-ex-type-skating">
+        <source>Skating</source>
+        <translation>التزلّج على الجليد</translation>
+    </message>
+    <message id="id-ex-type-skiing">
+        <source>Skiing</source>
+        <translation>التزلّج على الثلج</translation>
+    </message>
+    <message id="id-ex-type-snowboarding">
+        <source>Snowboarding</source>
+        <translation>التزحلق بألواح الثلج</translation>
+    </message>
+    <message id="id-ex-type-soccer">
+        <source>Soccer</source>
+        <translation>كرة قدم</translation>
+    </message>
+    <message id="id-ex-type-spinning">
+        <source>Spinning</source>
+        <translation>ركوب الدرّاجة الثابتة</translation>
+    </message>
+    <message id="id-ex-type-sport">
+        <source>Sport</source>
+        <translation>الرياضة</translation>
+    </message>
+    <message id="id-ex-type-stairclimber">
+        <source>Stair climber</source>
+        <translation>جهاز صعود الدرَج</translation>
+    </message>
+    <message id="id-ex-type-strengthtraining">
+        <source>Strength training</source>
+        <translation>تمارين القوة</translation>
+    </message>
+    <message id="id-ex-type-sup">
+        <source>Paddleboarding</source>
+        <translation>التجديف وقوفًا على الألواح</translation>
+    </message>
+    <message id="id-ex-type-surfing">
+        <source>Surfing</source>
+        <translation>ركوب الأمواج</translation>
+    </message>
+    <message id="id-ex-type-swim">
+        <source>Swim</source>
+        <translation>السباحة</translation>
+    </message>
+    <message id="id-ex-type-tennis">
+        <source>Tennis</source>
+        <translation>التنس</translation>
+    </message>
+    <message id="id-ex-type-treadmill">
+        <source>Treadmill</source>
+        <translation>جهاز المشي</translation>
+    </message>
+    <message id="id-ex-type-walk">
+        <source>Walk</source>
+        <translation>المشي</translation>
+    </message>
+    <message id="id-ex-type-weightlifting">
+        <source>Weightlifting</source>
+        <translation>رفع الأثقال</translation>
+    </message>
+    <message id="id-ex-type-weights">
+        <source>Weights</source>
+        <translation>الأوزان</translation>
+    </message>
+    <message id="id-ex-type-workout">
+        <source>Workout</source>
+        <translation>ممارسة التمارين</translation>
+    </message>
+    <message id="id-ex-type-yoga">
+        <source>Yoga</source>
+        <translation>اليوغا</translation>
+    </message>
+    <message id="id-tile-uv-low">
+        <source>Low</source>
+        <translation>منخفض</translation>
+    </message>
+    <message id="id-tile-uv-moderate">
+        <source>Moderate</source>
+        <translation>متوسطة</translation>
+    </message>
+    <message id="id-tile-uv-high">
+        <source>High</source>
+        <translation>مرتفع</translation>
+    </message>
+    <message id="id-tile-uv-very-high">
+        <source>Very High</source>
+        <translation>مرتفعة جدًا</translation>
+    </message>
+    <message id="id-tile-uv-extreme">
+        <source>Extreme</source>
+        <translation>قصوى</translation>
+    </message>
+    <message id="id-tile-uv-no-protection">
+        <source>No protection needed</source>
+        <translation>لا يلزم توفُّر حماية</translation>
+    </message>
+    <message id="id-tile-uv-protection">
+        <source>Protection needed</source>
+        <translation>الحماية مطلوبة</translation>
+    </message>
+    <message id="id-tile-uv-extra-protection">
+        <source>Extra protection needed</source>
+        <translation>مطلوب حماية إضافية</translation>
+    </message>
+    <message id="id-tile-wx-no-internet">
+        <source>Couldn’t connect to internet. Please check network connectivity.</source>
+        <translation>تعذّر الاتصال بالإنترنت. يُرجى التأكّد من الاتصال بالشبكة.</translation>
+    </message>
+    <message id="id-tile-wx-no-location">
+        <source>Couldn’t retrieve your location</source>
+        <translation>تعذّر استرداد بيانات موقعك الجغرافي</translation>
+    </message>
+    <message id="id-tile-wx-download-failed">
+        <source>Can’t download weather data</source>
+        <translation>يتعذّر تنزيل بيانات الطقس</translation>
+    </message>
+    <message id="id-tile-wx-loading">
+        <source>Loading Weather…</source>
+        <translation>جارٍ تحميل حالة الطقس…</translation>
+    </message>
+    <message id="id-tile-wx-settings">
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
+    </message>
+    <message id="id-tile-wx-retry">
+        <source>Retry</source>
+        <translation>إعادة المحاولة</translation>
+    </message>
+    <message id="id-tile-solar-now">
+        <source>Now</source>
+        <translation>الآن</translation>
+    </message>
+    <message id="id-tile-solar-hm">
+        <source>%1h %2m</source>
+        <translation>‫%1 س و%2 د</translation>
+    </message>
+    <message id="id-tile-solar-h">
+        <source>%1h</source>
+        <translation>%1 ساعة</translation>
+    </message>
+    <message id="id-tile-solar-m">
+        <source>%1m</source>
+        <translation>%1 د</translation>
+    </message>
+    <message id="id-storage-low-title">
+        <source>Storage space running out</source>
+        <translation>مساحة التخزين منخفضة</translation>
+    </message>
+    <message id="id-storage-low-text">
+        <source>Some system functions may not work</source>
+        <translation>قد لا تعمل بعض وظائف النظام</translation>
+    </message>
+    <message id="id-saver-auto-off">
+        <source>Battery Saver turned off</source>
+        <translation>تم إيقاف وضع &quot;توفير شحن البطارية&quot;</translation>
+    </message>
+    <message id="id-saver-auto-off-body">
+        <source>Your watch is above %1%. Battery Saver is turned off.</source>
+        <translation>مستوى شحن ساعتك أعلى من %%1. تم إيقاف وضع &quot;توفير طاقة البطارية&quot;.</translation>
+    </message>
+    <message id="id-saver-auto-on">
+        <source>Low battery</source>
+        <translation>طاقة البطارية منخفضة</translation>
+    </message>
+    <message id="id-saver-auto-on-body">
+        <source>Battery Saver was automatically turned on at %1%. Connect watch to charger.</source>
+        <translation>تم تلقائيًا تفعيل وضع &quot;توفير شحن البطارية&quot; عند مستوى الشحن %%1. عليك توصيل الساعة بالشاحن.</translation>
+    </message>
+    <message id="id-theater-expired">
+        <source>Theater mode off</source>
+        <translation>&quot;وضع المسرح&quot; غير مُفعَّل</translation>
+    </message>
+    <message id="id-theater-expired-body">
+        <source>Theater mode is turned off after 24 hours</source>
+        <translation>يتم إيقاف &quot;وضع المسرح&quot; بعد 24 ساعة</translation>
+    </message>
+    <message id="id-morning-brief">
+        <source>Start your day</source>
+        <translation>بدء يومك</translation>
+    </message>
+    <message id="id-morning-brief-body">
+        <source>Good morning! Here’s how your day is shaping up.</source>
+        <translation>صباح الخير! لنرَ كيف استعددت لليوم.</translation>
     </message>
 </context>
 </TS>

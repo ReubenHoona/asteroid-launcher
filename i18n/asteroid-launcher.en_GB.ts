@@ -310,7 +310,7 @@
     <message id="id-brightness">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="+702"/>
         <source>Brightness</source>
-        <translation type="unfinished">Brightness</translation>
+        <translation>Brightness</translation>
     </message>
     <message id="id-volume">
         <location line="+2"/>
@@ -334,11 +334,11 @@
     </message>
     <message id="qtn_ap_lipstick">
         <source>System</source>
-        <translation type="vanished">System</translation>
+        <translation>System</translation>
     </message>
     <message id="qtn_ener_charging">
         <source>Charging</source>
-        <translation type="vanished">Charging</translation>
+        <translation>Charging</translation>
     </message>
     <message id="qtn_ener_charcomp">
         <source>Charging complete</source>
@@ -365,8 +365,8 @@
         <translation type="vanished">Exiting power save mode</translation>
     </message>
     <message id="qtn_ener_lowbatt">
-        <source>Low battery level</source>
-        <translation type="vanished">Low battery level</translation>
+        <source>Low battery</source>
+        <translation>Low battery</translation>
     </message>
     <message id="qtn_ener_nopowcharge">
         <source>Power input below charging threshold</source>
@@ -695,7 +695,7 @@
     </message>
     <message id="id-comp-uv">
         <source>UV Index</source>
-        <translation>UV Index</translation>
+        <translation>UV index</translation>
     </message>
     <message id="id-comp-precipitation">
         <source>Precipitation</source>
@@ -847,7 +847,7 @@
     </message>
     <message id="id-comp-aqi-very-unhealthy">
         <source>V. Unhealthy</source>
-        <translation>V. Unhealthy</translation>
+        <translation>V. unhealthy</translation>
     </message>
     <message id="id-comp-aqi-hazardous">
         <source>Hazardous</source>
@@ -1063,7 +1063,7 @@
     </message>
     <message id="id-saver-auto-on-body">
         <source>Battery Saver was automatically turned on at %1%. Connect watch to charger.</source>
-        <translation>Battery Saver was automatically turned on at %1%. Connect watch to charger.</translation>
+        <translation>Battery Saver was turned on automatically at %1%. Connect watch to charger.</translation>
     </message>
     <message id="id-saver-auto-off">
         <source>Battery Saver turned off</source>
@@ -1087,17 +1087,17 @@
 Only selected sources such as alarms will reach you. Turns off watch screen wake gestures, and reduces brightness.</source>
         <translation>Wind down for sleep.
 
-Only selected sources such as alarms will reach you. Turns off watch screen wake gestures, and reduces brightness.</translation>
+Only selected sources, such as alarms, will reach you. Turns off watch screen wake gestures and reduces brightness.</translation>
     </message>
     <message id="id-theater-confirm-title">
         <source>Turn on Theater mode?</source>
-        <translation>Turn on Theater mode?</translation>
+        <translation>Turn on Cinema mode?</translation>
     </message>
     <message id="id-theater-confirm">
         <source>Silences everything including alarms.
 
 Turns off screen and wake gestures completely.</source>
-        <translation>Silences everything including alarms.
+        <translation>Silences everything, including alarms.
 
 Turns off screen and wake gestures completely.</translation>
     </message>
@@ -1107,11 +1107,11 @@ Turns off screen and wake gestures completely.</translation>
     </message>
     <message id="id-saver-confirm">
         <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone.</source>
-        <translation>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone.</translation>
+        <translation>Limits background activity and turns off always-on screen. When needed, GPS will be used from the phone.</translation>
     </message>
     <message id="id-saver-confirm-auto">
         <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone. Automatically turns on at %1%.</source>
-        <translation>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone. Automatically turns on at %1%.</translation>
+        <translation>Limits background activity and turns off always-on screen. When needed, GPS will be used from the phone. Turns on automatically at %1%.</translation>
     </message>
     <message id="id-dnd-confirm-title">
         <source>Turn on Do Not Disturb?</source>
@@ -1121,17 +1121,17 @@ Turns off screen and wake gestures completely.</translation>
         <source>Silences watch to minimize interruptions.
 
 Only selected people and apps can reach you.</source>
-        <translation>Silences watch to minimize interruptions.
+        <translation>Silences watch to minimise interruptions.
 
 Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-theater-expired">
         <source>Theater mode off</source>
-        <translation>Theater mode off</translation>
+        <translation>Cinema mode off</translation>
     </message>
     <message id="id-theater-expired-body">
         <source>Theater mode is turned off after 24 hours</source>
-        <translation>Theater mode is turned off after 24 hours</translation>
+        <translation>Cinema mode is turned off after 24 hours</translation>
     </message>
     <message id="id-qs-a11y-battery">
         <source>Battery %1%.</source>
@@ -1143,7 +1143,7 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-a11y-saver-on">
         <source>Battery saver on.</source>
-        <translation>Battery saver on.</translation>
+        <translation>Battery Saver on.</translation>
     </message>
     <message id="id-qs-a11y-saver-off">
         <source>Battery saver off.</source>
@@ -1159,11 +1159,11 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-sound-on">
         <source>Ring &amp; notifications on</source>
-        <translation>Ring &amp; notifications on</translation>
+        <translation>Ring and notifications on</translation>
     </message>
     <message id="id-qs-sound-off">
         <source>Ring &amp; notifications off</source>
-        <translation>Ring &amp; notifications off</translation>
+        <translation>Ring and notifications off</translation>
     </message>
     <message id="id-qs-bedtime">
         <source>Bedtime mode</source>
@@ -1171,15 +1171,15 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-theater">
         <source>Theater mode</source>
-        <translation>Theater mode</translation>
+        <translation>Cinema mode</translation>
     </message>
     <message id="id-qs-theater-off">
         <source>Theater mode off</source>
-        <translation>Theater mode off</translation>
+        <translation>Cinema mode off</translation>
     </message>
     <message id="id-qs-theater-on">
         <source>Theater mode on</source>
-        <translation>Theater mode on</translation>
+        <translation>Cinema mode on</translation>
     </message>
     <message id="id-qs-dnd">
         <source>Do Not Disturb</source>
@@ -1195,27 +1195,27 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-airplane">
         <source>Airplane mode</source>
-        <translation>Airplane mode</translation>
+        <translation>Aeroplane mode</translation>
     </message>
     <message id="id-qs-airplane-off">
         <source>Airplane mode off</source>
-        <translation>Airplane mode off</translation>
+        <translation>Aeroplane mode off</translation>
     </message>
     <message id="id-qs-airplane-title">
         <source>Turn on Airplane mode?</source>
-        <translation>Turn on Airplane mode?</translation>
+        <translation>Turn on aeroplane mode?</translation>
     </message>
     <message id="id-qs-airplane-message">
         <source>When airplane mode is on, Wi-Fi and mobile networks are turned off</source>
-        <translation>When airplane mode is on, Wi-Fi and mobile networks are turned off</translation>
+        <translation>When aeroplane mode is on, Wi-Fi and mobile networks are turned off</translation>
     </message>
     <message id="id-qs-airplane-on">
         <source>Airplane mode on</source>
-        <translation>Airplane mode on</translation>
+        <translation>Aeroplane mode on</translation>
     </message>
     <message id="id-qs-flashlight">
         <source>Flashlight</source>
-        <translation>Flashlight</translation>
+        <translation>Torch</translation>
     </message>
     <message id="id-qs-flashlight-info">
         <source>Lights up your watch screen</source>
@@ -1239,7 +1239,7 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-mobile-message">
         <source>Calls, messages, and mobile data will not be available when watch is disconnected from phone.</source>
-        <translation>Calls, messages, and mobile data will not be available when watch is disconnected from phone.</translation>
+        <translation>Calls, messages and mobile data will not be available when the watch is disconnected from the phone.</translation>
     </message>
     <message id="id-qs-mobile-off">
         <source>Mobile off</source>
@@ -1287,7 +1287,7 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-wifi">
         <source>wi-fi</source>
-        <translation>wi-fi</translation>
+        <translation>Wi-Fi</translation>
     </message>
     <message id="id-qs-disambig-phone">
         <source>Connected to phone</source>
@@ -1295,11 +1295,11 @@ Only selected people and apps can reach you.</translation>
     </message>
     <message id="id-qs-disambig-wifi">
         <source>Connected to Wifi</source>
-        <translation>Connected to Wifi</translation>
+        <translation>Connected to Wi-Fi</translation>
     </message>
     <message id="id-qs-bluetooth-settings">
         <source>Bluetooth Settings</source>
-        <translation>Bluetooth Settings</translation>
+        <translation>Bluetooth settings</translation>
     </message>
     <message id="id-qs-close">
         <source>Close</source>
@@ -1348,7 +1348,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-call-calling">
         <location filename="../src/qml/calls/IncomingCall.qml"/>
         <source>Calling...</source>
-        <translation>Calling...</translation>
+        <translation>Calling…</translation>
     </message>
     <message id="id-call-reply-1">
         <location filename="../src/qml/calls/IncomingCallMore.qml"/>
@@ -1423,17 +1423,17 @@ Only selected people and apps can reach you.</translation>
     <message id="id-touch-lock-exit">
         <location filename="../src/qml/system/TouchLock.qml"/>
         <source>Press &amp; hold crown 2 sec to exit touch lock</source>
-        <translation>Press &amp; hold crown 2 sec to exit touch lock</translation>
+        <translation>Press and hold crown for two seconds to exit touch lock</translation>
     </message>
     <message id="id-touch-lock-confirm-title">
         <location filename="../src/qml/quickpanel/QuickPanel.qml"/>
         <source>Turn on Touch lock?</source>
-        <translation>Turn on Touch lock?</translation>
+        <translation>Turn on touch lock?</translation>
     </message>
     <message id="id-touch-lock-confirm">
         <location filename="../src/qml/quickpanel/QuickPanel.qml"/>
         <source>Turns off touch screen. Press &amp; hold crown for 2 sec. to turn it back on.</source>
-        <translation>Turns off touch screen. Press &amp; hold crown for 2 sec. to turn it back on.</translation>
+        <translation>Turns off touch screen. Press and hold crown for 2 seconds to turn it back on.</translation>
     </message>
     <message id="id-sos-calling">
         <location filename="../src/qml/system/Sos.qml"/>
@@ -1493,7 +1493,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-restarting">
         <location filename="../src/qml/misc/ShutdownScreen.qml"/>
         <source>Restarting...</source>
-        <translation>Restarting...</translation>
+        <translation>Restarting…</translation>
     </message>
     <message id="id-storage-low-title">
         <location filename="../lipstick/src/notifications/diskspacenotifier.cpp"/>
@@ -1528,7 +1528,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-action-slow-text">
         <location filename="../src/qml/notifications/NotificationRemote.qml"/>
         <source>Check back soon</source>
-        <translation>Check back soon</translation>
+        <translation>Check again soon</translation>
     </message>
     <message id="id-action-gone-title">
         <location filename="../src/qml/notifications/NotificationRemote.qml"/>
@@ -1568,12 +1568,12 @@ Only selected people and apps can reach you.</translation>
     <message id="id-blocking-text">
         <location filename="../src/qml/notifications/NotificationBlockingMenu.qml"/>
         <source>Notifications from %1 won’t appear on your watch.</source>
-        <translation>Notifications from %1 won’t appear on your watch.</translation>
+        <translation>Notifications from %1 won&apos;t appear on your watch.</translation>
     </message>
     <message id="id-blocking-immutable">
         <location filename="../src/qml/notifications/NotificationBlockingMenu.qml"/>
         <source>Notifications from %1 can’t be turned off</source>
-        <translation>Notifications from %1 can’t be turned off</translation>
+        <translation>Notifications from %1 can&apos;t be turned off</translation>
     </message>
     <message id="id-blocking-turn-off">
         <location filename="../src/qml/notifications/NotificationBlockingMenu.qml"/>
@@ -1633,12 +1633,12 @@ Only selected people and apps can reach you.</translation>
     <message id="id-charging-problem-misaligned">
         <location filename="../src/qml/charging/ChargerProblem.qml"/>
         <source>Check if charger is aligned and has power</source>
-        <translation>Check if charger is aligned and has power</translation>
+        <translation>Check if the charger is aligned and has power</translation>
     </message>
     <message id="id-charging-problem-moisture">
         <location filename="../src/qml/charging/ChargerProblem.qml"/>
         <source>Dry watch and charger, wait 1 min for charging to resume</source>
-        <translation>Dry watch and charger, wait 1 min for charging to resume</translation>
+        <translation>Dry watch and charger and wait one minute for charging to resume</translation>
     </message>
     <message id="id-charging-problem-unsupported">
         <location filename="../src/qml/charging/ChargerProblem.qml"/>
@@ -1648,7 +1648,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-status-airplane">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
         <source>Airplane mode on</source>
-        <translation>Airplane mode on</translation>
+        <translation>Aeroplane mode on</translation>
     </message>
     <message id="id-status-bt-off">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
@@ -1658,7 +1658,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-status-lte">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
         <source>LTE Disconnected</source>
-        <translation>LTE Disconnected</translation>
+        <translation>LTE disconnected</translation>
     </message>
     <message id="id-status-phone">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
@@ -1673,12 +1673,12 @@ Only selected people and apps can reach you.</translation>
     <message id="id-status-theater">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
         <source>Theater mode on</source>
-        <translation>Theater mode on</translation>
+        <translation>Cinema mode on</translation>
     </message>
     <message id="id-status-dnd">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
         <source>Do Not Disturb Mode on</source>
-        <translation>Do Not Disturb Mode on</translation>
+        <translation>Do Not Disturb mode on</translation>
     </message>
     <message id="id-status-saver">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
@@ -1688,7 +1688,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-status-battery-low">
         <location filename="../src/qml/home/FaceStatusIcon.qml"/>
         <source>Battery Low</source>
-        <translation>Battery Low</translation>
+        <translation>Battery low</translation>
     </message>
     <message id="id-ongoing-description">
         <location filename="../src/qml/home/LiveSpace.qml"/>
@@ -1733,7 +1733,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-live-menu-mute-description">
         <location filename="../src/qml/home/LiveMenu.qml"/>
         <source>Ongoing notifications from %1 won’t appear on your watch face</source>
-        <translation>Ongoing notifications from %1 won’t appear on your watch face</translation>
+        <translation>Ongoing notifications from %1 won&apos;t appear on your watch face</translation>
     </message>
     <message id="id-btagent-device">
         <location filename="../src/qml/misc/BluetoothAgent.qml"/>
@@ -1788,7 +1788,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-find-phone-title">
         <location filename="../src/qml/system/FindPhone.qml"/>
         <source>Find my phone</source>
-        <translation>Find my phone</translation>
+        <translation>Find My Phone</translation>
     </message>
     <message id="id-find-phone-battery">
         <location filename="../src/qml/system/FindPhone.qml"/>
@@ -1843,7 +1843,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-qs-airplane-bt-toast">
         <location filename="../src/qml/quickpanel/QuickPanel.qml"/>
         <source>Bluetooth will stay on during airplane mode</source>
-        <translation>Bluetooth will stay on during airplane mode</translation>
+        <translation>Bluetooth will stay on during aeroplane mode</translation>
     </message>
     <message id="id-phonealarm-title">
         <location filename="../src/qml/notifications/PhoneAlarm.qml"/>
@@ -1893,7 +1893,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-goal-hourly">
         <location filename="../src/qml/system/GoalCelebration.qml"/>
         <source>Hourly Activity</source>
-        <translation>Hourly Activity</translation>
+        <translation>Hourly activity</translation>
     </message>
     <message id="id-goal-cal-value">
         <location filename="../src/qml/system/GoalCelebration.qml"/>
@@ -1908,7 +1908,7 @@ Only selected people and apps can reach you.</translation>
     <message id="id-goal-azm-value">
         <location filename="../src/qml/system/GoalCelebration.qml"/>
         <source>%1 Zone Mins</source>
-        <translation>%1 Zone Mins</translation>
+        <translation>%1 Zone mins</translation>
     </message>
     <message id="id-goal-hours-value">
         <location filename="../src/qml/system/GoalCelebration.qml"/>
@@ -2044,7 +2044,7 @@ this hour</numerusform>
     <message id="id-setup-keep-close">
         <location filename="../src/qml/firstrun/SetupFirst.qml"/>
         <source>Keep the watch &amp; phone close</source>
-        <translation>Keep the watch &amp; phone close</translation>
+        <translation>Keep the watch and phone close</translation>
     </message>
     <message id="id-setup-choose-language">
         <location filename="../src/qml/firstrun/SetupFirst.qml"/>
@@ -2069,7 +2069,7 @@ this hour</numerusform>
     <message id="id-setup-help-tip-internet">
         <location filename="../src/qml/firstrun/SetupHelp.qml"/>
         <source>3. Make sure your phone is connected to the internet and Bluetooth is turned on</source>
-        <translation>3. Make sure your phone is connected to the internet and Bluetooth is turned on</translation>
+        <translation>3. Make sure that your phone is connected to the Internet and that Bluetooth is turned on</translation>
     </message>
     <message id="id-setup-help-more">
         <location filename="../src/qml/firstrun/SetupHelp.qml"/>
@@ -2079,7 +2079,7 @@ this hour</numerusform>
     <message id="id-setup-download-open">
         <location filename="../src/qml/firstrun/SetupInstructions.qml"/>
         <source>On your phone, download &amp; open:</source>
-        <translation>On your phone, download &amp; open:</translation>
+        <translation>On your phone, download and open:</translation>
     </message>
     <message id="id-setup-connect-to">
         <location filename="../src/qml/firstrun/SetupInstructions.qml"/>
@@ -2099,7 +2099,7 @@ this hour</numerusform>
     <message id="id-tutorial-hi-there">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
         <source>Hi there</source>
-        <translation>Hi there</translation>
+        <translation>Hello</translation>
     </message>
     <message id="id-tutorial-start">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
@@ -2124,7 +2124,7 @@ this hour</numerusform>
     <message id="id-tutorial-tiles-intro">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
         <source>Widgets are accessed from the watch face &amp; show helpful info from your apps</source>
-        <translation>Widgets are accessed from the watch face &amp; show helpful info from your apps</translation>
+        <translation>Widgets are accessed from the watch face and show helpful info from your apps</translation>
     </message>
     <message id="id-tutorial-next">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
@@ -2134,7 +2134,7 @@ this hour</numerusform>
     <message id="id-tutorial-all-set">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
         <source>All set</source>
-        <translation>All set</translation>
+        <translation>Ready to go</translation>
     </message>
     <message id="id-tutorial-explore">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
@@ -2189,7 +2189,7 @@ this hour</numerusform>
     <message id="id-tutorial-side-recents">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
         <source>Press side button for recent apps</source>
-        <translation>Press side button for recent apps</translation>
+        <translation>Press the side button for recent apps</translation>
     </message>
     <message id="id-tutorial-side-assistant">
         <location filename="../src/qml/firstrun/Tutorial.qml"/>
@@ -2229,7 +2229,7 @@ this hour</numerusform>
     <message id="id-tile-alarm-togo-hm">
         <location filename="../src/qml/tiles/AlarmTile.qml"/>
         <source>%1h %2m</source>
-        <translation>%1h %2m</translation>
+        <translation>%1 h %2 m</translation>
     </message>
     <message id="id-tile-alarm-togo-h">
         <location filename="../src/qml/tiles/AlarmTile.qml"/>
@@ -2274,12 +2274,12 @@ this hour</numerusform>
     <message id="id-tile-offer-timer">
         <location filename="../src/qml/tiles/AssistantTile.qml"/>
         <source>Set a 5 minute timer</source>
-        <translation>Set a 5 minute timer</translation>
+        <translation>Set a five-minute timer</translation>
     </message>
     <message id="id-tile-offer-alarm">
         <location filename="../src/qml/tiles/AssistantTile.qml"/>
         <source>Set an alarm for 7 am</source>
-        <translation>Set an alarm for 7 am</translation>
+        <translation>Set an alarm for 7.00 a.m.</translation>
     </message>
     <message id="id-tile-offer-message">
         <location filename="../src/qml/tiles/AssistantTile.qml"/>
@@ -2357,7 +2357,7 @@ this hour</numerusform>
     </message>
     <message id="id-tiles-management">
         <source>Widget Management</source>
-        <translation>Widget Management</translation>
+        <translation>Widget management</translation>
     </message>
     <message id="id-tiles-none-title">
         <source>All widgets in use</source>
@@ -2401,7 +2401,7 @@ this hour</numerusform>
     </message>
     <message id="id-tile-label-alarm">
         <source>Next Alarm</source>
-        <translation>Next Alarm</translation>
+        <translation>Next alarm</translation>
     </message>
     <message id="id-face-other-options">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
@@ -2451,17 +2451,17 @@ this hour</numerusform>
     <message id="id-face-toggle-on">
         <location filename="../src/qml/complications/EditorBoolPage.qml"/>
         <source>%1 On</source>
-        <translation>%1 On</translation>
+        <translation>%1 on</translation>
     </message>
     <message id="id-face-toggle-off">
         <location filename="../src/qml/complications/EditorBoolPage.qml"/>
         <source>%1 Off</source>
-        <translation>%1 Off</translation>
+        <translation>%1 off</translation>
     </message>
     <message id="id-face-opt-color">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
         <source>Color</source>
-        <translation>Color</translation>
+        <translation>Colour</translation>
     </message>
     <message id="id-face-opt-layout">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
@@ -2481,7 +2481,7 @@ this hour</numerusform>
     <message id="id-face-opt-bold-time">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
         <source>Bold Time</source>
-        <translation>Bold Time</translation>
+        <translation>Bold time</translation>
     </message>
     <message id="id-face-opt-photo">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
@@ -2506,7 +2506,7 @@ this hour</numerusform>
     <message id="id-tile-high-low">
         <location filename="../src/qml/tiles/WeatherTile.qml"/>
         <source>High of %1 and low of %2</source>
-        <translation>High of %1 and low of %2</translation>
+        <translation>High of %1 and low of %2.</translation>
     </message>
     <message id="id-tile-percent">
         <location filename="../src/qml/tiles/WeatherTile.qml"/>
@@ -2536,7 +2536,7 @@ this hour</numerusform>
     <message id="id-tile-daily-goal">
         <location filename="../src/qml/tiles/StepsTile.qml"/>
         <source>Daily Goal</source>
-        <translation>Daily Goal</translation>
+        <translation>Daily goal</translation>
     </message>
     <message id="id-tile-goal-met">
         <location filename="../src/qml/tiles/StepsTile.qml"/>
@@ -2556,17 +2556,17 @@ this hour</numerusform>
     <message id="id-tile-current-bpm">
         <location filename="../src/qml/tiles/HeartRateTile.qml"/>
         <source>Current bpm</source>
-        <translation>Current bpm</translation>
+        <translation>Current BPM</translation>
     </message>
     <message id="id-tile-hr-description">
         <location filename="../src/qml/tiles/HeartRateTile.qml"/>
         <source>Heart rate in past 2 hours, highest %1 bpm, lowest %2 bpm</source>
-        <translation>Heart rate in past 2 hours, highest %1 bpm, lowest %2 bpm</translation>
+        <translation>Heart rate in past two hours, highest %1 bpm, lowest %2 bpm</translation>
     </message>
     <message id="id-tile-hr-empty">
         <location filename="../src/qml/tiles/HeartRateTile.qml"/>
         <source>No heart rate data has been collected in the last 2 hrs.</source>
-        <translation>No heart rate data has been collected in the last 2 hrs.</translation>
+        <translation>No heart rate data has been collected in the last two hours.</translation>
     </message>
     <message id="id-tile-sleep">
         <location filename="../src/qml/tiles/SleepTile.qml"/>
@@ -2646,7 +2646,7 @@ this hour</numerusform>
     <message id="id-tile-uv-title">
         <location filename="../src/qml/tiles/UvTile.qml"/>
         <source>UV Index</source>
-        <translation>UV Index</translation>
+        <translation>UV index</translation>
     </message>
     <message id="id-tile-max-uv">
         <location filename="../src/qml/tiles/UvTile.qml"/>
@@ -2661,7 +2661,7 @@ this hour</numerusform>
     <message id="id-tile-favorites">
         <location filename="../src/qml/tiles/FavoritesTile.qml"/>
         <source>Favorites</source>
-        <translation>Favorites</translation>
+        <translation>Favourites</translation>
     </message>
     <message id="id-tile-contacts">
         <location filename="../src/qml/tiles/FavoritesTile.qml"/>
@@ -2686,12 +2686,12 @@ this hour</numerusform>
     <message id="id-tile-fav-add-text">
         <location filename="../src/qml/tiles/FavoritesTile.qml"/>
         <source>Add contacts to your Favorites to see them here</source>
-        <translation>Add contacts to your Favorites to see them here</translation>
+        <translation>Add contacts to your Favourites to see them here</translation>
     </message>
     <message id="id-tile-fav-setup-text">
         <location filename="../src/qml/tiles/FavoritesTile.qml"/>
         <source>To see favorites here, add them on your phone</source>
-        <translation>To see favorites here, add them on your phone</translation>
+        <translation>To see favourites here, add them on your phone</translation>
     </message>
     <message id="id-tile-contact">
         <location filename="../src/qml/tiles/ContactTile.qml"/>
@@ -2716,7 +2716,7 @@ this hour</numerusform>
     <message id="id-tile-contact-setup">
         <location filename="../src/qml/tiles/ContactTile.qml"/>
         <source>Select who you want to quickly reach out to</source>
-        <translation>Select who you want to quickly reach out to</translation>
+        <translation>Select who you want to quickly get in touch with</translation>
     </message>
     <message id="id-tile-maps">
         <location filename="../src/qml/tiles/MapsTile.qml"/>
@@ -2771,7 +2771,7 @@ this hour</numerusform>
     <message id="id-tile-uv-very-high">
         <location filename="../src/qml/tiles/tilecontent.js"/>
         <source>Very High</source>
-        <translation>Very High</translation>
+        <translation>Very high</translation>
     </message>
     <message id="id-tile-uv-extreme">
         <location filename="../src/qml/tiles/tilecontent.js"/>
@@ -2796,12 +2796,12 @@ this hour</numerusform>
     <message id="id-tile-wx-no-internet">
         <location filename="../src/qml/tiles/tilecontent.js"/>
         <source>Couldn’t connect to internet. Please check network connectivity.</source>
-        <translation>Couldn’t connect to internet. Please check network connectivity.</translation>
+        <translation>Couldn’t connect to Internet. Please check network connectivity.</translation>
     </message>
     <message id="id-tile-wx-no-location">
         <location filename="../src/qml/tiles/tilecontent.js"/>
         <source>Couldn’t retrieve your location</source>
-        <translation>Couldn’t retrieve your location</translation>
+        <translation>Couldn&apos;t retrieve your location</translation>
     </message>
     <message id="id-tile-wx-download-failed">
         <location filename="../src/qml/tiles/tilecontent.js"/>
@@ -2831,7 +2831,7 @@ this hour</numerusform>
     <message id="id-tile-solar-hm">
         <location filename="../src/qml/tiles/tilecontent.js"/>
         <source>%1h %2m</source>
-        <translation>%1h %2m</translation>
+        <translation>%1 h %2 m</translation>
     </message>
     <message id="id-tile-solar-h">
         <location filename="../src/qml/tiles/tilecontent.js"/>
@@ -2866,7 +2866,7 @@ this hour</numerusform>
     <message id="id-ex-type-bike">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Bike</source>
-        <translation>Bike</translation>
+        <translation>Cycle</translation>
     </message>
     <message id="id-ex-type-bootcamp">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -2921,7 +2921,7 @@ this hour</numerusform>
     <message id="id-ex-type-football">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Football</source>
-        <translation>Football</translation>
+        <translation>American Football</translation>
     </message>
     <message id="id-ex-type-golf">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -2966,7 +2966,7 @@ this hour</numerusform>
     <message id="id-ex-type-mountainbiking">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Mountain Biking</source>
-        <translation>Mountain Biking</translation>
+        <translation>Mountain biking</translation>
     </message>
     <message id="id-ex-type-outdoorworkout">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -2976,7 +2976,7 @@ this hour</numerusform>
     <message id="id-ex-type-openwaterswim">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Swim - Open</source>
-        <translation>Swim - Open</translation>
+        <translation>Swim – open</translation>
     </message>
     <message id="id-ex-type-pickleball">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -2996,7 +2996,7 @@ this hour</numerusform>
     <message id="id-ex-type-poolswim">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Swim - Pool</source>
-        <translation>Swim - Pool</translation>
+        <translation>Swim – pool</translation>
     </message>
     <message id="id-ex-type-powerlifting">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -3041,7 +3041,7 @@ this hour</numerusform>
     <message id="id-ex-type-soccer">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
         <source>Soccer</source>
-        <translation>Soccer</translation>
+        <translation>Football</translation>
     </message>
     <message id="id-ex-type-spinning">
         <location filename="../src/qml/tiles/exercisetypes.js"/>
@@ -3116,7 +3116,7 @@ this hour</numerusform>
     <message id="id-tile-quick-add">
         <location filename="../src/qml/home/TilesRing.qml"/>
         <source>Quick Add</source>
-        <translation>Quick Add</translation>
+        <translation>Quick add</translation>
     </message>
     <message id="id-lock-delete">
         <location filename="../src/qml/lock/PinPad.qml"/>
@@ -3176,7 +3176,7 @@ this hour</numerusform>
     <message id="id-lock-try-day">
         <location filename="../src/qml/lock/LockoutDialog.qml"/>
         <source>Try again in 24 hr</source>
-        <translation>Try again in 24 hr</translation>
+        <translation>Try again in 24-hrs</translation>
     </message>
     <message id="id-lock-too-many">
         <location filename="../src/qml/lock/LockoutDialog.qml"/>
@@ -3191,7 +3191,7 @@ this hour</numerusform>
     <message id="id-tile-maps-title">
         <location filename="../src/qml/tiles/MapsTile.qml"/>
         <source>Search &amp; go</source>
-        <translation>Search &amp; go</translation>
+        <translation>Search and go</translation>
     </message>
     <message id="id-sos-hold-for">
         <location filename="../src/qml/system/Sos.qml"/>
@@ -3236,7 +3236,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-morning-brief-body">
         <source>Good morning! Here’s how your day is shaping up.</source>
-        <translation>Good morning! Here’s how your day is shaping up.</translation>
+        <translation>Good morning! Here&apos;s how your day is shaping up.</translation>
     </message>
     <message id="id-all-apps">
         <source>All apps</source>
@@ -3256,7 +3256,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-recents-app-info">
         <source>App Info</source>
-        <translation>App Info</translation>
+        <translation>App info</translation>
     </message>
     <message id="id-recents-clear">
         <source>Clear from Recents</source>
@@ -3272,7 +3272,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-tiles-empty-message">
         <source>Long press any widget to edit your carousel</source>
-        <translation>Long press any widget to edit your carousel</translation>
+        <translation>Long-press any widget to edit your carousel</translation>
     </message>
     <message id="id-tiles-empty-title">
         <source>Add a widget</source>
@@ -3366,12 +3366,12 @@ for %1 seconds to</translation>
     <message id="id-hralert-high-detail">
         <location filename="../src/qml/system/HrAlert.qml"/>
         <source>Your heart rate rose above %1 bpm while you appeared to be inactive from %2 - %3.</source>
-        <translation>Your heart rate rose above %1 bpm while you appeared to be inactive from %2 - %3.</translation>
+        <translation>Your heart rate rose above %1 bpm while you appeared to be inactive from %2–%3.&quot;</translation>
     </message>
     <message id="id-hralert-low-detail">
         <location filename="../src/qml/system/HrAlert.qml"/>
         <source>Your heart rate fell below %1 bpm while you appeared to be inactive from %2 - %3.</source>
-        <translation>Your heart rate fell below %1 bpm while you appeared to be inactive from %2 - %3.</translation>
+        <translation>Your heart rate fell below %1 bpm while you appeared to be inactive from %2–%3.</translation>
     </message>
     <message id="id-hralert-dismiss">
         <location filename="../src/qml/system/HrAlert.qml"/>
@@ -3456,7 +3456,7 @@ for %1 seconds to</translation>
     <message id="id-comp-favorite-contact">
         <location filename="../src/qml/complications/ComplicationSources.qml"/>
         <source>Favorite contact</source>
-        <translation>Favorite contact</translation>
+        <translation>Favourite contact</translation>
     </message>
     <message id="id-face-app-maps">
         <location filename="../src/qml/complications/FaceEditor.qml"/>
@@ -3480,7 +3480,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-tile-focus-metrics">
         <source>Focus Metrics</source>
-        <translation>Focus Metrics</translation>
+        <translation>Focus metrics</translation>
     </message>
     <message id="id-tile-plus">
         <source>+%1</source>

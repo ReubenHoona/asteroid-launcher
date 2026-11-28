@@ -113,7 +113,7 @@
     <message id="id-gps-unavailable">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="299"/>
         <source>Not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Não disponível</translation>
     </message>
     <message id="id-gps-fix" numerus="yes">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="302"/>
@@ -145,7 +145,7 @@
     <message id="id-gps">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="506"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>GPS</translation>
     </message>
     <message id="id-country-selection">
         <location filename="../src/qml/firstrun/FirstRunConfig.qml" line="523"/>
@@ -269,9 +269,9 @@
     </message>
     <message id="id-brightness">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="461"/>
-        <source></source>
+        <source>Brightness</source>
         <oldsource>Brightness</oldsource>
-        <translation type="unfinished">Brilho</translation>
+        <translation>Brilho</translation>
     </message>
     <message id="id-volume">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="468"/>
@@ -281,8 +281,8 @@
     </message>
     <message id="id-power-off">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="814"/>
-        <source>Powering off in</source>
-        <translation>Desligar em</translation>
+        <source>Power off</source>
+        <translation>Desligar</translation>
     </message>
     <message id="id-tap-to-cancel">
         <location filename="../src/qml/quickpanel/QuickPanel.qml" line="541"/>
@@ -347,9 +347,9 @@
     <message id="qtn_ener_lowbatt">
         <location filename="../lipstick/src/notifications/batterynotifier.cpp" line="240"/>
         <location filename="../lipstick/tests/ut_batterynotifier/ut_batterynotifier.cpp" line="101"/>
-        <source>Low battery level</source>
+        <source>Low battery</source>
         <oldsource>Low battery</oldsource>
-        <translation>Nível de bateria baixo</translation>
+        <translation>Bateria fraca</translation>
     </message>
     <message id="qtn_ener_nopowcharge">
         <location filename="../lipstick/src/notifications/batterynotifier.cpp" line="244"/>
@@ -472,6 +472,2398 @@
         <location filename="../lipstick/tests/ut_usbmodeselector/ut_usbmodeselector.cpp" line="237"/>
         <source></source>
         <translation type="unfinished"></translation>
+    </message>
+    <message id="id-apps-header">
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+    <message id="id-grid-view">
+        <source>Grid view</source>
+        <translation>Vista de grelha</translation>
+    </message>
+    <message id="id-list-view">
+        <source>List view</source>
+        <translation>Vista de lista</translation>
+    </message>
+    <message id="id-recents-header">
+        <source>Recents</source>
+        <translation>Recentes</translation>
+    </message>
+    <message id="id-recents-empty">
+        <source>Recently used apps will appear here</source>
+        <translation>As apps usadas recentemente aparecem aqui</translation>
+    </message>
+    <message id="id-all-apps">
+        <source>All apps</source>
+        <translation>Todas as apps</translation>
+    </message>
+    <message id="id-call-volume-up-a11y">
+        <source>Increase volume</source>
+        <translation>Aumentar volume</translation>
+    </message>
+    <message id="id-call-volume">
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message id="id-call-volume-down-a11y">
+        <source>Decrease volume</source>
+        <translation>Diminuir volume</translation>
+    </message>
+    <message id="id-call-reject-a11y">
+        <source>Reject incoming call</source>
+        <translation>Rejeitar chamada recebida</translation>
+    </message>
+    <message id="id-call-mute-a11y">
+        <source>Mute</source>
+        <translation>Desativar som</translation>
+    </message>
+    <message id="id-call-more-a11y">
+        <source>More options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message id="id-call-end-a11y">
+        <source>End call</source>
+        <translation>Terminar chamada</translation>
+    </message>
+    <message id="id-call-answer-a11y">
+        <source>Answer incoming call</source>
+        <translation>Atender chamada recebida</translation>
+    </message>
+    <message id="id-call-keypad">
+        <source>Keypad</source>
+        <translation>Teclado</translation>
+    </message>
+    <message id="id-call-audio">
+        <source>Audio</source>
+        <translation>Áudio</translation>
+    </message>
+    <message id="id-call-audio-speaker">
+        <source>Speaker</source>
+        <translation>Altifalante</translation>
+    </message>
+    <message id="id-call-audio-phone">
+        <source>Phone</source>
+        <translation>Telemóvel</translation>
+    </message>
+    <message id="id-call-pull-audio">
+        <source>Pull call audio to watch</source>
+        <translation>Mudar áudio para relógio</translation>
+    </message>
+    <message id="id-call-reply-1">
+        <source>On my way!</source>
+        <translation>Estou a caminho!</translation>
+    </message>
+    <message id="id-call-reply-2">
+        <source>I&apos;ll call you back</source>
+        <translation>Ligo-lhe de volta</translation>
+    </message>
+    <message id="id-call-reply-3">
+        <source>Running late</source>
+        <translation>Atrasado</translation>
+    </message>
+    <message id="id-call-answer-phone">
+        <source>Answer on phone</source>
+        <translation>Atender no telemóvel</translation>
+    </message>
+    <message id="id-call-send-message">
+        <source>Send a message</source>
+        <translation>Enviar mensagem</translation>
+    </message>
+    <message id="id-charging-problem-misaligned">
+        <source>Check if charger is aligned and has power</source>
+        <translation>Verifique se o carregador está alinhado e tem energia</translation>
+    </message>
+    <message id="id-charging-problem-moisture">
+        <source>Dry watch and charger, wait 1 min for charging to resume</source>
+        <translation>Seque o relógio e o carregador. Aguarde 1 min para retomar o carregamento</translation>
+    </message>
+    <message id="id-charging-problem-unsupported">
+        <source>Unsupported charger</source>
+        <translation>Carregador incompatível</translation>
+    </message>
+    <message id="id-status-charging">
+        <source>Charging</source>
+        <translation>A carregar</translation>
+    </message>
+    <message id="id-charging-percent">
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message id="id-comp-empty">
+        <source>Empty</source>
+        <translation>Vazio</translation>
+    </message>
+    <message id="id-comp-date">
+        <source>Day and date</source>
+        <translation>Dia da semana e do mês</translation>
+    </message>
+    <message id="id-comp-day-month">
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message id="id-comp-date-month">
+        <source>Date and month</source>
+        <translation>Data e mês</translation>
+    </message>
+    <message id="id-comp-weekday">
+        <source>Day of the week</source>
+        <translation>Dia da semana</translation>
+    </message>
+    <message id="id-comp-time-date">
+        <source>Time and date</source>
+        <translation>Hora e data</translation>
+    </message>
+    <message id="id-tile-steps">
+        <source>Steps</source>
+        <translation>Passos</translation>
+    </message>
+    <message id="id-tile-heart-rate">
+        <source>Heart rate</source>
+        <translation>Frequência cardíaca</translation>
+    </message>
+    <message id="id-comp-distance">
+        <source>Distance</source>
+        <translation>Distância</translation>
+    </message>
+    <message id="id-comp-calories">
+        <source>Calories</source>
+        <translation>Calorias</translation>
+    </message>
+    <message id="id-comp-floors">
+        <source>Floors</source>
+        <translation>Andares</translation>
+    </message>
+    <message id="id-comp-azm">
+        <source>Active Zone Minutes</source>
+        <translation>Minutos em zona de atividade</translation>
+    </message>
+    <message id="id-comp-exercise-days">
+        <source>Exercise days</source>
+        <translation>Dias de exercício</translation>
+    </message>
+    <message id="id-comp-cardio-load">
+        <source>Cardio load</source>
+        <translation>Carga cárdio</translation>
+    </message>
+    <message id="id-comp-battery">
+        <source>Battery</source>
+        <translation>Bateria</translation>
+    </message>
+    <message id="id-comp-notifications">
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message id="id-comp-health">
+        <source>Health</source>
+        <translation>Saúde</translation>
+    </message>
+    <message id="id-comp-exercise">
+        <source>Exercise</source>
+        <translation>Exercício</translation>
+    </message>
+    <message id="id-tile-weather">
+        <source>Weather</source>
+        <translation>Meteorologia</translation>
+    </message>
+    <message id="id-comp-uv">
+        <source>UV Index</source>
+        <translation>Índice UV</translation>
+    </message>
+    <message id="id-comp-precipitation">
+        <source>Precipitation</source>
+        <translation>Precipitação</translation>
+    </message>
+    <message id="id-comp-aqi">
+        <source>Air quality index</source>
+        <translation>Índice de qualidade do ar</translation>
+    </message>
+    <message id="id-comp-sun">
+        <source>Sunrise and sunset</source>
+        <translation>Nascer e pôr do sol</translation>
+    </message>
+    <message id="id-comp-moon">
+        <source>Moon phase</source>
+        <translation>Fase da lua</translation>
+    </message>
+    <message id="id-comp-next-event">
+        <source>Next event</source>
+        <translation>Próximo evento</translation>
+    </message>
+    <message id="id-tile-alarm">
+        <source>Alarm</source>
+        <translation>Alarme</translation>
+    </message>
+    <message id="id-tile-timer">
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message id="id-comp-stopwatch">
+        <source>Stopwatch</source>
+        <translation>Cronómetro</translation>
+    </message>
+    <message id="id-comp-media">
+        <source>Media controls</source>
+        <translation>Controlos de multimédia</translation>
+    </message>
+    <message id="id-comp-assistant">
+        <source>Assistant</source>
+        <translation>Assistente</translation>
+    </message>
+    <message id="id-comp-world-clock">
+        <source>World clock</source>
+        <translation>Relógio mundial</translation>
+    </message>
+    <message id="id-comp-countdown">
+        <source>Countdown to date</source>
+        <translation>Contagem decrescente para data</translation>
+    </message>
+    <message id="id-comp-app-shortcut">
+        <source>App shortcut</source>
+        <translation>Atalho de aplicação</translation>
+    </message>
+    <message id="id-comp-show-map">
+        <source>Show map</source>
+        <translation>Mostrar mapa</translation>
+    </message>
+    <message id="id-comp-favorite-contact">
+        <source>Favorite contact</source>
+        <translation>Contacto favorito</translation>
+    </message>
+    <message id="id-comp-none">
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message id="id-comp-no-events-today">
+        <source>No events today</source>
+        <translation>Sem eventos hoje</translation>
+    </message>
+    <message id="id-comp-now">
+        <source>Now</source>
+        <translation>Agora</translation>
+    </message>
+    <message id="id-comp-today">
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message id="id-comp-tomorrow">
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message id="id-comp-sunrise">
+        <source>Sunrise</source>
+        <translation>Nascer do sol</translation>
+    </message>
+    <message id="id-comp-sunset">
+        <source>Sunset</source>
+        <translation>Pôr do sol</translation>
+    </message>
+    <message id="id-comp-nothing-playing">
+        <source>Nothing playing</source>
+        <translation>Nada em reprodução</translation>
+    </message>
+    <message id="id-comp-wx-thunderstorm">
+        <source>Thunderstorm</source>
+        <translation>Trovoada</translation>
+    </message>
+    <message id="id-comp-wx-drizzle">
+        <source>Drizzle</source>
+        <translation>Chuviscos</translation>
+    </message>
+    <message id="id-comp-wx-rain">
+        <source>Rain</source>
+        <translation>Chuva</translation>
+    </message>
+    <message id="id-comp-wx-snow">
+        <source>Snow</source>
+        <translation>Neve</translation>
+    </message>
+    <message id="id-comp-wx-fog">
+        <source>Fog</source>
+        <translation>Nevoeiro</translation>
+    </message>
+    <message id="id-comp-wx-clear">
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message id="id-comp-wx-partly-cloudy">
+        <source>Partly cloudy</source>
+        <translation>Céu parcialmente nublado</translation>
+    </message>
+    <message id="id-comp-wx-cloudy">
+        <source>Cloudy</source>
+        <translation>Nublado</translation>
+    </message>
+    <message id="id-comp-low">
+        <source>Low</source>
+        <translation>Baixa</translation>
+    </message>
+    <message id="id-comp-mod">
+        <source>Mod.</source>
+        <translation>Mod.</translation>
+    </message>
+    <message id="id-comp-high">
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message id="id-comp-extreme">
+        <source>Extreme</source>
+        <translation>Extremo</translation>
+    </message>
+    <message id="id-comp-slight">
+        <source>Slight</source>
+        <translation>Ligeira</translation>
+    </message>
+    <message id="id-comp-chance">
+        <source>Chance</source>
+        <translation>Possibil.</translation>
+    </message>
+    <message id="id-comp-likely">
+        <source>Likely</source>
+        <translation>Provável</translation>
+    </message>
+    <message id="id-comp-aqi-good">
+        <source>Good</source>
+        <translation>Bom</translation>
+    </message>
+    <message id="id-comp-aqi-unhealthy">
+        <source>Unhealthy</source>
+        <translation>Prejudicial</translation>
+    </message>
+    <message id="id-comp-aqi-very-unhealthy">
+        <source>V. Unhealthy</source>
+        <translation>Muito prejudicial</translation>
+    </message>
+    <message id="id-comp-aqi-hazardous">
+        <source>Hazardous</source>
+        <translation>Perigosa</translation>
+    </message>
+    <message id="id-comp-moon-new">
+        <source>New moon</source>
+        <translation>Lua nova</translation>
+    </message>
+    <message id="id-comp-moon-waxing-crescent">
+        <source>Waxing crescent</source>
+        <translation>Lua crescente</translation>
+    </message>
+    <message id="id-comp-moon-first-quarter">
+        <source>First quarter</source>
+        <translation>Quarto crescente</translation>
+    </message>
+    <message id="id-comp-moon-waxing-gibbous">
+        <source>Waxing gibbous</source>
+        <translation>Lua crescente convexa</translation>
+    </message>
+    <message id="id-comp-moon-full">
+        <source>Full moon</source>
+        <translation>Lua cheia</translation>
+    </message>
+    <message id="id-comp-moon-waning-gibbous">
+        <source>Waning gibbous</source>
+        <translation>Minguante</translation>
+    </message>
+    <message id="id-comp-moon-last-quarter">
+        <source>Last quarter</source>
+        <translation>Quarto minguante</translation>
+    </message>
+    <message id="id-comp-moon-waning-crescent">
+        <source>Waning crescent</source>
+        <translation>Quarto minguante</translation>
+    </message>
+    <message id="id-face-toggle-on">
+        <source>%1 On</source>
+        <translation>%1 ativado</translation>
+    </message>
+    <message id="id-face-toggle-off">
+        <source>%1 Off</source>
+        <translation>%1 desativado</translation>
+    </message>
+    <message id="id-face-add-complication">
+        <source>Add complication</source>
+        <translation>Adicione uma complicação</translation>
+    </message>
+    <message id="id-face-show-date">
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message id="id-face-show-seconds">
+        <source>Seconds</source>
+        <translation>Segundos</translation>
+    </message>
+    <message id="id-face-opt-color">
+        <source>Color</source>
+        <translation>Cor</translation>
+    </message>
+    <message id="id-face-opt-layout">
+        <source>Layout</source>
+        <translation>Esquema</translation>
+    </message>
+    <message id="id-face-opt-styles">
+        <source>Styles</source>
+        <translation>Estilos</translation>
+    </message>
+    <message id="id-face-opt-fonts">
+        <source>Fonts</source>
+        <translation>Tipos de letra</translation>
+    </message>
+    <message id="id-face-opt-bold-time">
+        <source>Bold Time</source>
+        <translation>Hora a negrito</translation>
+    </message>
+    <message id="id-face-opt-photo">
+        <source>Photo</source>
+        <translation>Foto</translation>
+    </message>
+    <message id="id-face-complications">
+        <source>Complications</source>
+        <translation>Complicações</translation>
+    </message>
+    <message id="id-face-other-options">
+        <source>Other options</source>
+        <translation>Outras opções</translation>
+    </message>
+    <message id="id-face-app-settings">
+        <source>Settings</source>
+        <translation>Definições</translation>
+    </message>
+    <message id="id-face-app-health">
+        <source>Health</source>
+        <translation>Saúde</translation>
+    </message>
+    <message id="id-face-app-weather">
+        <source>Weather</source>
+        <translation>Meteorologia</translation>
+    </message>
+    <message id="id-face-app-calendar">
+        <source>Calendar</source>
+        <translation>Calendário</translation>
+    </message>
+    <message id="id-face-app-clock">
+        <source>Clock</source>
+        <translation>Clock</translation>
+    </message>
+    <message id="id-face-app-media">
+        <source>Media controls</source>
+        <translation>Controlos de multimédia</translation>
+    </message>
+    <message id="id-face-app-assistant">
+        <source>Assistant</source>
+        <translation>Assistente</translation>
+    </message>
+    <message id="id-face-app-maps">
+        <source>Maps</source>
+        <translation>Mapas</translation>
+    </message>
+    <message id="id-face-app-contacts">
+        <source>Contacts</source>
+        <translation>Contactos</translation>
+    </message>
+    <message id="id-comp-region-africa">
+        <source>Africa</source>
+        <translation>África</translation>
+    </message>
+    <message id="id-comp-region-asia">
+        <source>Asia</source>
+        <translation>Ásia</translation>
+    </message>
+    <message id="id-comp-region-atlantic">
+        <source>Atlantic</source>
+        <translation>Atlântico</translation>
+    </message>
+    <message id="id-comp-region-australia">
+        <source>Australia</source>
+        <translation>Austrália</translation>
+    </message>
+    <message id="id-comp-region-europe">
+        <source>Europe</source>
+        <translation>Europa</translation>
+    </message>
+    <message id="id-comp-region-indian">
+        <source>Indian Ocean</source>
+        <translation>Oceano Índico</translation>
+    </message>
+    <message id="id-comp-region-north-america">
+        <source>North America</source>
+        <translation>América do Norte</translation>
+    </message>
+    <message id="id-comp-region-pacific">
+        <source>Pacific</source>
+        <translation>Pacífico</translation>
+    </message>
+    <message id="id-comp-region-south-america">
+        <source>South America</source>
+        <translation>América do Sul</translation>
+    </message>
+    <message id="id-comp-region-universal">
+        <source>Universal</source>
+        <translation>Universal</translation>
+    </message>
+    <message id="id-setup-your-language">
+        <source>Choose your language</source>
+        <translation>Escolher o seu idioma</translation>
+    </message>
+    <message id="id-setup-charge-to">
+        <source>Charge to %1% to get started</source>
+        <translation>Carregue até %1% para começar</translation>
+    </message>
+    <message id="id-setup-code-legacy">
+        <source>Legacy</source>
+        <translation>Antigo</translation>
+    </message>
+    <message id="id-setup-code-secure">
+        <source>Secure</source>
+        <translation>Segura</translation>
+    </message>
+    <message id="id-setup-complete">
+        <source>Setup complete</source>
+        <translation>Configuração concluída</translation>
+    </message>
+    <message id="id-setup-pairing-success">
+        <source>Pairing success</source>
+        <translation>Sincronização concluída com êxito</translation>
+    </message>
+    <message id="id-setup-keep-close">
+        <source>Keep the watch &amp; phone close</source>
+        <translation>Mantenha o relógio e o telemóvel próximos</translation>
+    </message>
+    <message id="id-setup-choose-language">
+        <source>Choose watch language</source>
+        <translation>Escolha o idioma do relógio</translation>
+    </message>
+    <message id="id-setup-help-title">
+        <source>On your phone</source>
+        <translation>No telemóvel</translation>
+    </message>
+    <message id="id-setup-help-tip-open">
+        <source>2. Open the %1 app and connect to your watch</source>
+        <translation>2. Abra a app %1 e estabeleça ligação ao relógio</translation>
+    </message>
+    <message id="id-setup-help-tip-internet">
+        <source>3. Make sure your phone is connected to the internet and Bluetooth is turned on</source>
+        <translation>3. Certifique-se de que o telemóvel está ligado à Internet e o Bluetooth ativado</translation>
+    </message>
+    <message id="id-setup-help-more">
+        <source>For more help, go to this URL on your phone:</source>
+        <translation>Para obter mais ajuda, aceda a este URL no telemóvel:</translation>
+    </message>
+    <message id="id-setup-download-open">
+        <source>On your phone, download &amp; open:</source>
+        <translation>No telemóvel, transfira e abra:</translation>
+    </message>
+    <message id="id-setup-connect-to">
+        <source>In the app, connect to</source>
+        <translation>Na app, ligue-se a</translation>
+    </message>
+    <message id="id-setup-need-help">
+        <source>Need help?</source>
+        <translation>Precisa de ajuda?</translation>
+    </message>
+    <message id="id-tutorial-example-title">
+        <source>Welcome to your watch.</source>
+        <translation>Bem-vindo ao seu relógio.</translation>
+    </message>
+    <message id="id-tutorial-explore-app">
+        <source>Tips</source>
+        <translation>Sugestões</translation>
+    </message>
+    <message id="id-tutorial-explore-title">
+        <source>Explore your new watch</source>
+        <translation>Explore o seu novo relógio</translation>
+    </message>
+    <message id="id-tutorial-explore-body">
+        <source>Try the tutorial on watch</source>
+        <translation>Experimente o tutorial no relógio</translation>
+    </message>
+    <message id="id-tutorial-hi-there">
+        <source>Hi there</source>
+        <translation>Olá</translation>
+    </message>
+    <message id="id-tutorial-start">
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message id="id-tutorial-splash-title">
+        <source>Let&apos;s review some navigation basics!</source>
+        <translation>Vamos rever algumas noções básicas de navegação!</translation>
+    </message>
+    <message id="id-tutorial-skip">
+        <source>Skip</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message id="id-tutorial-continue">
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message id="id-tutorial-tiles-intro">
+        <source>Widgets are accessed from the watch face &amp; show helpful info from your apps</source>
+        <translation>Aceda aos widgets no mostrador e veja informações úteis das apps</translation>
+    </message>
+    <message id="id-tutorial-next">
+        <source>Next</source>
+        <translation>Seguinte</translation>
+    </message>
+    <message id="id-tutorial-all-set">
+        <source>All set</source>
+        <translation>Tudo pronto</translation>
+    </message>
+    <message id="id-tutorial-explore">
+        <source>Time to explore your watch!</source>
+        <translation>Está na hora de explorar o seu relógio!</translation>
+    </message>
+    <message id="id-tutorial-done">
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message id="id-tutorial-swipe-up">
+        <source>Swipe up for notifications</source>
+        <translation>Deslize rap. p/ cima p/ notif.</translation>
+    </message>
+    <message id="id-tutorial-swipe-down">
+        <source>Swipe down for Quick Settings</source>
+        <translation>Deslize para baixo para aceder às Definições rápidas</translation>
+    </message>
+    <message id="id-tutorial-tiles-swipe">
+        <source>Swipe left or right to cycle through widgets</source>
+        <translation>Deslize rapidamente para a esquerda ou direita para percorrer os widgets</translation>
+    </message>
+    <message id="id-tutorial-keep-left">
+        <source>Keep swiping left for more widgets</source>
+        <translation>Continue a deslizar rapidamente para a esquerda para ver mais widgets</translation>
+    </message>
+    <message id="id-tutorial-keep-right">
+        <source>Keep swiping right for more widgets</source>
+        <translation>Continue a deslizar rapidamente para a direita para ver mais widgets</translation>
+    </message>
+    <message id="id-tutorial-tiles-info">
+        <source>Widgets provide quick access to helpful info</source>
+        <translation>Os widgets oferecem acesso rápido a informações úteis</translation>
+    </message>
+    <message id="id-tutorial-crown-face">
+        <source>Press the crown to return to the watch face</source>
+        <translation>Prima a coroa para voltar ao mostrador</translation>
+    </message>
+    <message id="id-tutorial-crown-apps">
+        <source>From the watch face, press the crown to see apps</source>
+        <translation>No mostrador, prima a coroa para ver as apps</translation>
+    </message>
+    <message id="id-tutorial-side-recents">
+        <source>Press side button for recent apps</source>
+        <translation>Prima o botão lateral para ver as apps recentes</translation>
+    </message>
+    <message id="id-whatsnew-splash">
+        <source>Your watch just got better!</source>
+        <translation>Melhorámos o seu relógio!</translation>
+    </message>
+    <message id="id-whatsnew-next">
+        <source>Next</source>
+        <translation>Seguinte</translation>
+    </message>
+    <message id="id-whatsnew-done">
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message id="id-whatsnew-back">
+        <source>Back</source>
+        <translation>Anterior</translation>
+    </message>
+    <message id="id-face-watchface">
+        <source>Watch face</source>
+        <translation>Mostrador</translation>
+    </message>
+    <message id="id-face-edit">
+        <source>Edit watch face</source>
+        <translation>Editar mostrador</translation>
+    </message>
+    <message id="id-status-thermal">
+        <source>Watch is warm</source>
+        <translation>O relógio está quente</translation>
+    </message>
+    <message id="id-status-water-lock">
+        <source>Water lock on</source>
+        <translation>Bloqueio de água ativado</translation>
+    </message>
+    <message id="id-touch-lock-on">
+        <source>Touch lock on</source>
+        <translation>Bloqueio ao toque ativado</translation>
+    </message>
+    <message id="id-status-mic">
+        <source>Microphone on</source>
+        <translation>Microfone ativado</translation>
+    </message>
+    <message id="id-status-location">
+        <source>Location on</source>
+        <translation>Localização ativada</translation>
+    </message>
+    <message id="id-status-safety">
+        <source>Safety signal is active</source>
+        <translation>O sinal de segurança está ativo</translation>
+    </message>
+    <message id="id-status-screen-lock">
+        <source>Device is locked</source>
+        <translation>O dispositivo está bloqueado</translation>
+    </message>
+    <message id="id-status-airplane">
+        <source>Airplane mode on</source>
+        <translation>Modo de avião ativado</translation>
+    </message>
+    <message id="id-status-bt-off">
+        <source>Bluetooth off</source>
+        <translation>Bluetooth desativado</translation>
+    </message>
+    <message id="id-status-lte">
+        <source>LTE Disconnected</source>
+        <translation>LTE desligado</translation>
+    </message>
+    <message id="id-status-phone">
+        <source>Disconnected from phone</source>
+        <translation>Desligado do telemóvel</translation>
+    </message>
+    <message id="id-status-bedtime">
+        <source>Bedtime mode on</source>
+        <translation>Modo de hora de dormir ativado</translation>
+    </message>
+    <message id="id-status-theater">
+        <source>Theater mode on</source>
+        <translation>Modo de cinema ativado</translation>
+    </message>
+    <message id="id-status-dnd">
+        <source>Do Not Disturb Mode on</source>
+        <translation>Modo Não incomodar ativado</translation>
+    </message>
+    <message id="id-status-saver">
+        <source>Power Save mode on</source>
+        <translation>Modo de poupança de energia ativado</translation>
+    </message>
+    <message id="id-status-battery-low">
+        <source>Battery Low</source>
+        <translation>Bateria fraca</translation>
+    </message>
+    <message id="id-live-menu-show-on-watch">
+        <source>Show on watch face</source>
+        <translation>Mostrar no mostrador</translation>
+    </message>
+    <message id="id-live-menu-icon-and-text">
+        <source>Icon and text</source>
+        <translation>Ícone e texto</translation>
+    </message>
+    <message id="id-live-menu-icon-only">
+        <source>Icon only</source>
+        <translation>Apenas ícone</translation>
+    </message>
+    <message id="id-live-menu-mute-title">
+        <source>%1 live updates</source>
+        <translation>Atualizações em direto da app %1</translation>
+    </message>
+    <message id="id-live-menu-turn-off">
+        <source>Turn off</source>
+        <translation>Desativar</translation>
+    </message>
+    <message id="id-live-menu-mute-description">
+        <source>Ongoing notifications from %1 won’t appear on your watch face</source>
+        <translation>As notificações em curso da app %1 não aparecem no mostrador</translation>
+    </message>
+    <message id="id-ongoing-description">
+        <source>Ongoing %1 running in the background</source>
+        <translation>App %1 contínua em execução em segundo plano</translation>
+    </message>
+    <message id="id-live-turn-off-title">
+        <source>Turn off %1 live updates?</source>
+        <translation>Desativar as atualizações em direto da app %1?</translation>
+    </message>
+    <message id="id-live-turn-off-text">
+        <source>You can still manage settings in the %1 app on your phone</source>
+        <translation>Continua a poder gerir as definições na app %1 no telemóvel</translation>
+    </message>
+    <message id="id-tile-label-heart-rate">
+        <source>Daily heart rate</source>
+        <translation>Ritmo cardíaco diário</translation>
+    </message>
+    <message id="id-tile-label-steps">
+        <source>Main goal</source>
+        <translation>Objetivo principal</translation>
+    </message>
+    <message id="id-tile-label-weather">
+        <source>Forecast</source>
+        <translation>Previsão</translation>
+    </message>
+    <message id="id-tile-label-agenda">
+        <source>Next event</source>
+        <translation>Próximo evento</translation>
+    </message>
+    <message id="id-tile-media">
+        <source>Media</source>
+        <translation>Multimédia</translation>
+    </message>
+    <message id="id-tile-assistant">
+        <source>Assistant</source>
+        <translation>Assistente</translation>
+    </message>
+    <message id="id-tile-label-alarm">
+        <source>Next Alarm</source>
+        <translation>Alarme seguinte</translation>
+    </message>
+    <message id="id-tile-battery">
+        <source>Battery</source>
+        <translation>Bateria</translation>
+    </message>
+    <message id="id-tile-sleep">
+        <source>Sleep</source>
+        <translation>Sono</translation>
+    </message>
+    <message id="id-tile-quick-start">
+        <source>Quick start</source>
+        <translation>Início rápido</translation>
+    </message>
+    <message id="id-tile-last-activity">
+        <source>Last activity</source>
+        <translation>Última atividade</translation>
+    </message>
+    <message id="id-tile-focus-metrics">
+        <source>Focus Metrics</source>
+        <translation>Métricas de concentração</translation>
+    </message>
+    <message id="id-tile-maps">
+        <source>Maps</source>
+        <translation>Mapas</translation>
+    </message>
+    <message id="id-tile-solar">
+        <source>Solar</source>
+        <translation>Solar</translation>
+    </message>
+    <message id="id-tile-uv-title">
+        <source>UV Index</source>
+        <translation>Índice UV</translation>
+    </message>
+    <message id="id-tile-favorites">
+        <source>Favorites</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message id="id-tile-contact">
+        <source>Contact</source>
+        <translation>Contacto</translation>
+    </message>
+    <message id="id-tile-quick-add">
+        <source>Quick Add</source>
+        <translation>Adição rápida</translation>
+    </message>
+    <message id="id-lock-icon">
+        <source>Lock icon</source>
+        <translation>Ícone de cadeado</translation>
+    </message>
+    <message id="id-lock-unlock">
+        <source>Unlock</source>
+        <translation>Desbloqueie</translation>
+    </message>
+    <message id="id-lock-unlock-to-use">
+        <source>Unlock the watch to use %1</source>
+        <translation>Desbloqueie o relógio para utilizar a app %1</translation>
+    </message>
+    <message id="id-lock-screen-locked">
+        <source>Screen locked</source>
+        <translation>Ecrã bloqueado</translation>
+    </message>
+    <message id="id-lock-try-seconds">
+        <source>Try again in %1 sec</source>
+        <translation>Tente novamente dentro &amp;nbsp;de %1 s.</translation>
+    </message>
+    <message id="id-lock-try-minutes">
+        <source>Try again in %1 min %2 sec</source>
+        <translation>Tente novamente dentro de&amp;nbsp; %1 min %2 s.</translation>
+    </message>
+    <message id="id-lock-try-hours">
+        <source>Try again in %1 hr %2 min</source>
+        <translation>Tente novamente dentro de %1 h %2 min.</translation>
+    </message>
+    <message id="id-lock-try-day">
+        <source>Try again in 24 hr</source>
+        <translation>Tente novamente dentro de 24 horas</translation>
+    </message>
+    <message id="id-lock-too-many">
+        <source>Too many attempts</source>
+        <translation>Demasiadas tentativas</translation>
+    </message>
+    <message id="id-lock-ok">
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message id="id-lock-draw-pattern">
+        <source>Draw pattern</source>
+        <translation>Desenhe o padrão</translation>
+    </message>
+    <message id="id-lock-delete">
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message id="id-lock-enter">
+        <source>Enter</source>
+        <translation>Entrar</translation>
+    </message>
+    <message id="id-lock-pin-area">
+        <source>PIN area</source>
+        <translation>Área do PIN</translation>
+    </message>
+    <message id="id-btagent-device">
+        <source>device</source>
+        <translation>dispositivo</translation>
+    </message>
+    <message id="id-btagent-legacy-pair-with">
+        <source>Legacy pair with %1</source>
+        <translation>Sincron. antiga com %1</translation>
+    </message>
+    <message id="id-btagent-secure-pair-with">
+        <source>Secure pair with %1</source>
+        <translation>Sincron. segura com %1</translation>
+    </message>
+    <message id="id-btagent-legacy-pair">
+        <source>Legacy pair %1</source>
+        <translation>Sincr. antiga: %1</translation>
+    </message>
+    <message id="id-btagent-secure-pair">
+        <source>Secure pair %1</source>
+        <translation>Sincr. segura: %1</translation>
+    </message>
+    <message id="id-btagent-enter-pin">
+        <source>Enter PIN:</source>
+        <translation>Introduzir PIN</translation>
+    </message>
+    <message id="id-btagent-codes-match">
+        <source>Do codes match?</source>
+        <translation>Os códigos correspondem?</translation>
+    </message>
+    <message id="id-btagent-code-on-phone">
+        <source>Enter this code on phone</source>
+        <translation>Introduza o código no tel.</translation>
+    </message>
+    <message id="id-btagent-code-on-other">
+        <source>Enter code on other device</source>
+        <translation>Introd. cód. noutro disp.</translation>
+    </message>
+    <message id="id-face-add-new">
+        <source>Add new</source>
+        <translation>Adicionar novo</translation>
+    </message>
+    <message id="id-face-delete">
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message id="id-face-add-more">
+        <source>Add watch face</source>
+        <translation>Adicionar mostrador</translation>
+    </message>
+    <message id="id-face-move-left">
+        <source>Move watchface position left in the list</source>
+        <translation>Mover a posição do mostrador para a esquerda na lista</translation>
+    </message>
+    <message id="id-face-move-right">
+        <source>Move watchface position right in the list</source>
+        <translation>Mover a posição do mostrador para a direita na lista</translation>
+    </message>
+    <message id="id-bedtime-ending">
+        <source>Turning off Bedtime mode…</source>
+        <translation>A desativar o modo de hora de dormir…</translation>
+    </message>
+    <message id="id-bedtime-starting">
+        <source>Starting Bedtime mode…</source>
+        <translation>A iniciar o modo de hora de dormir…</translation>
+    </message>
+    <message id="id-recents-clear">
+        <source>Clear from Recents</source>
+        <translation>Limpar dos Recentes</translation>
+    </message>
+    <message id="id-recents-app-info">
+        <source>App Info</source>
+        <translation>Informações da app</translation>
+    </message>
+    <message id="id-restarting">
+        <source>Restarting...</source>
+        <translation>A reiniciar…</translation>
+    </message>
+    <message id="id-bye">
+        <source>Bye</source>
+        <translation>Adeus</translation>
+    </message>
+    <message id="id-card-start">
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message id="id-card-end">
+        <source>End</source>
+        <translation>Terminar</translation>
+    </message>
+    <message id="id-card-open">
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message id="id-card-start-tutorial">
+        <source>Start tutorial</source>
+        <translation>Iniciar tutorial</translation>
+    </message>
+    <message id="id-card-open-app">
+        <source>Open app</source>
+        <translation>Abrir app</translation>
+    </message>
+    <message id="id-findwatch-ringing">
+        <source>Playing sound…</source>
+        <translation>A reproduzir som…</translation>
+    </message>
+    <message id="id-stop-sound">
+        <source>Stop sound</source>
+        <translation>Parar som</translation>
+    </message>
+    <message id="id-call-unknown">
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message id="id-call-hanging-up">
+        <source>Hanging up</source>
+        <translation>A desligar</translation>
+    </message>
+    <message id="id-call-ended">
+        <source>Call ended</source>
+        <translation>Chamada terminada</translation>
+    </message>
+    <message id="id-call-calling">
+        <source>Calling...</source>
+        <translation>A ligar…</translation>
+    </message>
+    <message id="id-call-second-title">
+        <source>End current call?</source>
+        <translation>Terminar chamada atual?</translation>
+    </message>
+    <message id="id-call-second-message">
+        <source>Answering new call will end current call</source>
+        <translation>Atender a nova chamada vai terminar a chamada atual</translation>
+    </message>
+    <message id="id-call-decline">
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message id="id-call-answer">
+        <source>Answer</source>
+        <translation>Atender</translation>
+    </message>
+    <message id="id-call-end">
+        <source>End call</source>
+        <translation>Terminar chamada</translation>
+    </message>
+    <message id="id-reply-ok">
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message id="id-reply-yes">
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message id="id-reply-no">
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message id="id-reply-on-my-way">
+        <source>On my way</source>
+        <translation>Estou a caminho</translation>
+    </message>
+    <message id="id-reply-thanks">
+        <source>Thanks!</source>
+        <translation>Obrigado!</translation>
+    </message>
+    <message id="id-input-emoji">
+        <source>Emoji input</source>
+        <translation>Entrada de emoji</translation>
+    </message>
+    <message id="id-input-voice">
+        <source>Voice input</source>
+        <translation>Entrada de texto por voz</translation>
+    </message>
+    <message id="id-input-keyboard">
+        <source>Keyboard input</source>
+        <translation>Entrada do teclado</translation>
+    </message>
+    <message id="id-more">
+        <source>More</source>
+        <translation>Mais</translation>
+    </message>
+    <message id="id-open-on-phone">
+        <source>Open on phone</source>
+        <translation>Abrir no telemóvel</translation>
+    </message>
+    <message id="id-notifications-menu-title">
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message id="id-blocking-text">
+        <source>Notifications from %1 won’t appear on your watch.</source>
+        <translation>As notificações da app %1 não aparecem no relógio.</translation>
+    </message>
+    <message id="id-blocking-immutable">
+        <source>Notifications from %1 can’t be turned off</source>
+        <translation>Não é possível desativar as notificações da app %1</translation>
+    </message>
+    <message id="id-blocking-turn-off">
+        <source>Turn off</source>
+        <translation>Desativar</translation>
+    </message>
+    <message id="id-blocking-confirm-title">
+        <source>Turn off %1 notifications?</source>
+        <translation>Desativar as notificações da app %1?</translation>
+    </message>
+    <message id="id-blocking-confirm-text">
+        <source>You can still manage settings in the %1 app on your phone</source>
+        <translation>Continua a poder gerir as definições na app %1 no telemóvel</translation>
+    </message>
+    <message id="id-conversation-minutes-ago">
+        <source>%1m ago</source>
+        <translation>Há %1 min</translation>
+    </message>
+    <message id="id-picture-error">
+        <source>Can&apos;t display image</source>
+        <translation>Não é possível apresentar a imagem</translation>
+    </message>
+    <message id="id-action-failed-title">
+        <source>Can’t finish action</source>
+        <translation>Não é possível terminar a ação</translation>
+    </message>
+    <message id="id-send-reconnect">
+        <source>To send, reconnect to your phone</source>
+        <translation>Para enviar, volte a ligar ao seu telemóvel</translation>
+    </message>
+    <message id="id-action-success">
+        <source>Success</source>
+        <translation>Êxito</translation>
+    </message>
+    <message id="id-action-failed-text">
+        <source>Please check your connection</source>
+        <translation>Verifique a sua ligação</translation>
+    </message>
+    <message id="id-action-slow-title">
+        <source>Slow connection</source>
+        <translation>Ligação lenta</translation>
+    </message>
+    <message id="id-action-slow-text">
+        <source>Check back soon</source>
+        <translation>Verifique novamente em breve</translation>
+    </message>
+    <message id="id-action-gone-title">
+        <source>Action not completed</source>
+        <translation>Ação não concluída</translation>
+    </message>
+    <message id="id-action-gone-text">
+        <source>Notification is no longer active</source>
+        <translation>A notificação já não está ativa</translation>
+    </message>
+    <message id="id-voice-unavailable">
+        <source>Voice input not available</source>
+        <translation>Entrada de texto por voz não disponível.</translation>
+    </message>
+    <message id="id-clear-all">
+        <source>Clear all</source>
+        <translation>Limpar tudo</translation>
+    </message>
+    <message id="id-all-caught-up">
+        <source>You&apos;re all caught up</source>
+        <translation>Não existem notificações novas</translation>
+    </message>
+    <message id="id-phonealarm-title">
+        <source>Alarm</source>
+        <translation>Alarme</translation>
+    </message>
+    <message id="id-alarm-snooze">
+        <source>Snooze</source>
+        <translation>Suspender</translation>
+    </message>
+    <message id="id-alarm-stop">
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message id="id-dont-show-again">
+        <source>Don&apos;t show again</source>
+        <translation>Não mostrar novamente</translation>
+    </message>
+    <message id="id-qs-a11y-charging">
+        <source>Charging.</source>
+        <translation>A carregar.</translation>
+    </message>
+    <message id="id-qs-a11y-saver-on">
+        <source>Battery saver on.</source>
+        <translation>Poupança de bateria ativada.</translation>
+    </message>
+    <message id="id-saver-confirm-title">
+        <source>Turn on Battery Saver mode?</source>
+        <translation>Ativar o modo Poupança de bateria?</translation>
+    </message>
+    <message id="id-saver-confirm-auto">
+        <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone. Automatically turns on at %1%.</source>
+        <translation>Limita a atividade em segundo plano e desativa a funcionalidade ecrã sempre ligado. Quando necessário, o GPS é usado a partir do telemóvel. É ativada automaticamente quando a bateria estiver a %1%.</translation>
+    </message>
+    <message id="id-saver-confirm">
+        <source>Limits background activity and turns off always-on-screen. When needed, GPS will be used from the phone.</source>
+        <translation>Limita a atividade em segundo plano e desativa a funcionalidade ecrã sempre ligado. Quando necessário, o GPS é usado a partir do telemóvel.</translation>
+    </message>
+    <message id="id-qs-settings">
+        <source>Settings</source>
+        <translation>Definições</translation>
+    </message>
+    <message id="id-qs-sound">
+        <source>Notifications and ring</source>
+        <translation>Notificações e toque</translation>
+    </message>
+    <message id="id-qs-sound-off">
+        <source>Ring &amp; notifications off</source>
+        <translation>Toque e notificações desativadas</translation>
+    </message>
+    <message id="id-qs-sound-on">
+        <source>Ring &amp; notifications on</source>
+        <translation>Toque e notificações ativadas</translation>
+    </message>
+    <message id="id-qs-bedtime">
+        <source>Bedtime mode</source>
+        <translation>Modo de hora de dormir</translation>
+    </message>
+    <message id="id-bedtime-confirm-title">
+        <source>Turn on Bedtime mode?</source>
+        <translation>Ativar o modo de hora de dormir?</translation>
+    </message>
+    <message id="id-bedtime-confirm">
+        <source>Wind down for sleep.
+
+Only selected sources such as alarms will reach you. Turns off watch screen wake gestures, and reduces brightness.</source>
+        <translation>Descontraia para adormecer.
+
+Só vai ouvir as origens selecionadas, como os alarmes. Desativa os gestos de ativação do ecrã do relógio e reduz o brilho.</translation>
+    </message>
+    <message id="id-qs-theater">
+        <source>Theater mode</source>
+        <translation>Modo de cinema</translation>
+    </message>
+    <message id="id-qs-theater-off">
+        <source>Theater mode off</source>
+        <translation>Modo de cinema desativado</translation>
+    </message>
+    <message id="id-theater-confirm-title">
+        <source>Turn on Theater mode?</source>
+        <translation>Ativar o Modo de cinema?</translation>
+    </message>
+    <message id="id-theater-confirm">
+        <source>Silences everything including alarms.
+
+Turns off screen and wake gestures completely.</source>
+        <translation>Silencia tudo, incluindo os alarmes.
+
+Desliga completamente o ecrã e os gestos de ativação.</translation>
+    </message>
+    <message id="id-qs-theater-on">
+        <source>Theater mode on</source>
+        <translation>Modo de cinema ativado</translation>
+    </message>
+    <message id="id-qs-dnd">
+        <source>Do Not Disturb</source>
+        <translation>Não incomodar</translation>
+    </message>
+    <message id="id-qs-dnd-off">
+        <source>Do Not Disturb off</source>
+        <translation>Não incomodar desativado</translation>
+    </message>
+    <message id="id-dnd-confirm-title">
+        <source>Turn on Do Not Disturb?</source>
+        <translation>Ativar o modo Não incomodar?</translation>
+    </message>
+    <message id="id-dnd-confirm">
+        <source>Silences watch to minimize interruptions.
+
+Only selected people and apps can reach you.</source>
+        <translation>Silencia o relógio para minimizar as interrupções.
+
+Só vai receber notificações de pessoas e apps selecionadas.</translation>
+    </message>
+    <message id="id-qs-dnd-on">
+        <source>Do Not Disturb on</source>
+        <translation>Não incomodar ativado</translation>
+    </message>
+    <message id="id-qs-airplane">
+        <source>Airplane mode</source>
+        <translation>Modo de avião</translation>
+    </message>
+    <message id="id-qs-airplane-off">
+        <source>Airplane mode off</source>
+        <translation>Modo de avião desativado</translation>
+    </message>
+    <message id="id-qs-airplane-title">
+        <source>Turn on Airplane mode?</source>
+        <translation>Ativar o modo de avião?</translation>
+    </message>
+    <message id="id-qs-airplane-message">
+        <source>When airplane mode is on, Wi-Fi and mobile networks are turned off</source>
+        <translation>Quando o modo de avião está ativado, o Wi-Fi e as redes móveis ficam desativados</translation>
+    </message>
+    <message id="id-qs-airplane-bt-toast">
+        <source>Bluetooth will stay on during airplane mode</source>
+        <translation>O Bluetooth continuará ativado durante o modo de avião.</translation>
+    </message>
+    <message id="id-qs-airplane-on">
+        <source>Airplane mode on</source>
+        <translation>Modo de avião ativado</translation>
+    </message>
+    <message id="id-qs-flashlight">
+        <source>Flashlight</source>
+        <translation>Lanterna</translation>
+    </message>
+    <message id="id-qs-flashlight-info">
+        <source>Lights up your watch screen</source>
+        <translation>Aumenta o luminosidade do ecrã do relógio</translation>
+    </message>
+    <message id="id-qs-touch-lock">
+        <source>Touch lock</source>
+        <translation>Bloqueio ao toque</translation>
+    </message>
+    <message id="id-touch-lock-confirm-title">
+        <source>Turn on Touch lock?</source>
+        <translation>Ativar o bloqueio ao toque?</translation>
+    </message>
+    <message id="id-touch-lock-confirm">
+        <source>Turns off touch screen. Press &amp; hold crown for 2 sec. to turn it back on.</source>
+        <translation>Desativa o ecrã tátil. Prima sem soltar a coroa durante 2 s para o ativar novamente.</translation>
+    </message>
+    <message id="id-qs-mobile">
+        <source>Mobile</source>
+        <translation>Ligações móveis</translation>
+    </message>
+    <message id="id-qs-mobile-on">
+        <source>Mobile auto</source>
+        <translation>Dados móveis automáticos</translation>
+    </message>
+    <message id="id-qs-mobile-title">
+        <source>Turn off mobile networks?</source>
+        <translation>Desativar as redes móveis?</translation>
+    </message>
+    <message id="id-qs-mobile-message">
+        <source>Calls, messages, and mobile data will not be available when watch is disconnected from phone.</source>
+        <translation>As chamadas, as mensagens e os dados móveis não vão estar disponíveis quando o relógio estiver desassociado do telemóvel.</translation>
+    </message>
+    <message id="id-qs-mobile-off">
+        <source>Mobile off</source>
+        <translation>Lig. móveis desat.</translation>
+    </message>
+    <message id="id-voice-no-phone">
+        <source>Phone not connected</source>
+        <translation>Telemóvel não ligado</translation>
+    </message>
+    <message id="id-qs-find-phone">
+        <source>Find My Phone</source>
+        <translation>Localizar o meu telemóvel</translation>
+    </message>
+    <message id="id-qs-find-phone-info">
+        <source>Rings your phone even when the phone is muted or on vibrate</source>
+        <translation>Faz o seu dispositivo tocar mesmo que o telemóvel esteja com o som desativado ou no modo de vibração</translation>
+    </message>
+    <message id="id-qs-are-you-sure">
+        <source>Are you sure?</source>
+        <translation>Tem a certeza?</translation>
+    </message>
+    <message id="id-qs-restart-title">
+        <source>Restart device?</source>
+        <translation>Reiniciar o dispositivo?</translation>
+    </message>
+    <message id="id-qs-connected-to">
+        <source>Connected to</source>
+        <translation>Com ligação a</translation>
+    </message>
+    <message id="id-qs-disconnected-phone">
+        <source>Disconnected from phone</source>
+        <translation>Desligado do telemóvel</translation>
+    </message>
+    <message id="id-qs-bluetooth-off">
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth desativado</translation>
+    </message>
+    <message id="id-qs-upcoming-alarm">
+        <source>Upcoming alarm</source>
+        <translation>Próximo alarme</translation>
+    </message>
+    <message id="id-qs-phone">
+        <source>Phone</source>
+        <translation>Telemóvel</translation>
+    </message>
+    <message id="id-qs-phone-nearby">
+        <source>Make sure your phone is nearby and Bluetooth is turned on</source>
+        <translation>Confirme que o telemóvel está próximo e o Bluetooth está ativado</translation>
+    </message>
+    <message id="id-qs-wifi">
+        <source>wi-fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message id="id-qs-disambig-phone">
+        <source>Connected to phone</source>
+        <translation>Ligado ao telemóvel</translation>
+    </message>
+    <message id="id-qs-disambig-wifi">
+        <source>Connected to Wifi</source>
+        <translation>Ligado ao Wi-Fi</translation>
+    </message>
+    <message id="id-qs-bluetooth-settings">
+        <source>Bluetooth Settings</source>
+        <translation>Definições de Bluetooth</translation>
+    </message>
+    <message id="id-qs-close">
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message id="id-app-not-responding">
+        <source>%1 isn&apos;t responding</source>
+        <translation>%1 não está a responder</translation>
+    </message>
+    <message id="id-app-keeps-stopping">
+        <source>%1 keeps stopping</source>
+        <translation>%1 continua a falhar</translation>
+    </message>
+    <message id="id-app-info-button">
+        <source>App info</source>
+        <translation>Informação das apps</translation>
+    </message>
+    <message id="id-app-wait">
+        <source>Wait</source>
+        <translation>Aguardar</translation>
+    </message>
+    <message id="id-app-close">
+        <source>Close app</source>
+        <translation>Fechar app</translation>
+    </message>
+    <message id="id-find-phone-title">
+        <source>Find my phone</source>
+        <translation>Localiza o meu telemóvel</translation>
+    </message>
+    <message id="id-sos-no-phone">
+        <source>Your watch is not connected to your phone</source>
+        <translation>O relógio não está associado ao telemóvel</translation>
+    </message>
+    <message id="id-find-phone-stop">
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message id="id-goal-complete">
+        <source>Goal complete!</source>
+        <translation>Objetivo concluído!</translation>
+    </message>
+    <message id="id-reminder-to-move">
+        <source>Reminder to move</source>
+        <translation>Lembrete de movimento</translation>
+    </message>
+    <message id="id-goal-steps">
+        <source>Steps</source>
+        <translation>Passos</translation>
+    </message>
+    <message id="id-goal-calories">
+        <source>Calories</source>
+        <translation>Calorias</translation>
+    </message>
+    <message id="id-goal-distance">
+        <source>Distance</source>
+        <translation>Distância</translation>
+    </message>
+    <message id="id-goal-floors">
+        <source>Floors</source>
+        <translation>Andares</translation>
+    </message>
+    <message id="id-goal-azm">
+        <source>Active Zone Min</source>
+        <translation>Min na zona de atividade</translation>
+    </message>
+    <message id="id-goal-hourly">
+        <source>Hourly Activity</source>
+        <translation>Atividade por hora</translation>
+    </message>
+    <message id="id-goal-cal-value">
+        <source>%1 cal</source>
+        <translation>%1 cal</translation>
+    </message>
+    <message id="id-goal-floors-value">
+        <source>%1 floors</source>
+        <translation>%1 andares</translation>
+    </message>
+    <message id="id-goal-azm-value">
+        <source>%1 Zone Mins</source>
+        <translation>%1 Mins de Zona</translation>
+    </message>
+    <message id="id-goal-hours-value">
+        <source>%1 hr</source>
+        <translation>%1 h</translation>
+    </message>
+    <message id="id-goal-km-value">
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message id="id-goal-mi-value">
+        <source>%1 mi</source>
+        <translation>%1 mi</translation>
+    </message>
+    <message id="id-rtm-steps-left" numerus="yes">
+        <source>%n step(s) left
+this hour</source>
+        <translation>
+            <numerusform>%n passo restante
+nesta hora</numerusform>
+            <numerusform>%n passos restantes
+nesta hora</numerusform>
+        </translation>
+    </message>
+    <message id="id-hralert-high">
+        <source>High heart rate</source>
+        <translation>Ritmo cardíaco alto</translation>
+    </message>
+    <message id="id-hralert-low">
+        <source>Low heart rate</source>
+        <translation>Ritmo cardíaco baixo</translation>
+    </message>
+    <message id="id-hralert-bpm">
+        <source>%1 bpm</source>
+        <translation>%1 bpm</translation>
+    </message>
+    <message id="id-hralert-high-detail">
+        <source>Your heart rate rose above %1 bpm while you appeared to be inactive from %2 - %3.</source>
+        <translation>O seu ritmo cardíaco atingiu mais de %1 durante o que pareceu ser um período de inatividade, de %2 a %3.&quot;</translation>
+    </message>
+    <message id="id-hralert-low-detail">
+        <source>Your heart rate fell below %1 bpm while you appeared to be inactive from %2 - %3.</source>
+        <translation>O seu ritmo cardíaco ficou abaixo de %1 durante o que pareceu ser um período de inatividade, de %2 a %3.&quot;</translation>
+    </message>
+    <message id="id-hralert-dismiss">
+        <source>Dismiss</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message id="id-live-in-hours">
+        <source>in %1h</source>
+        <translation>em %1 h</translation>
+    </message>
+    <message id="id-live-in-minutes">
+        <source>in %1m</source>
+        <translation>em %1 min</translation>
+    </message>
+    <message id="id-live-now">
+        <source>Now</source>
+        <translation>Agora</translation>
+    </message>
+    <message id="id-phone-away-title">
+        <source>Phone away</source>
+        <translation>Telemóvel longe</translation>
+    </message>
+    <message id="id-phone-away-text">
+        <source>Phone is not nearby or Bluetooth is off</source>
+        <translation>O telemóvel não está próximo ou o Bluetooth está desativado</translation>
+    </message>
+    <message id="id-restart">
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message id="id-smartlink-sent">
+        <source>Message sent</source>
+        <translation>Mensagem enviada</translation>
+    </message>
+    <message id="id-smartlink-not-sent">
+        <source>Not sent.</source>
+        <translation>Não foi enviada.</translation>
+    </message>
+    <message id="id-smartlink-message">
+        <source>Message</source>
+        <translation>Enviar mensagem</translation>
+    </message>
+    <message id="id-smartlink-call">
+        <source>Call</source>
+        <translation>Ligar</translation>
+    </message>
+    <message id="id-sos-calling-number">
+        <source>Calling %1...</source>
+        <translation>A ligar para o %1…</translation>
+    </message>
+    <message id="id-sos-hold-for">
+        <source>Hold for %1 seconds</source>
+        <translation>Mantenha premido durante %1 segundos</translation>
+    </message>
+    <message id="id-sos-touch-for">
+        <source>Touch screen
+for %1 seconds to</source>
+        <translation>Toque no ecrã
+durante %1 segundos para</translation>
+    </message>
+    <message id="id-sos-calling">
+        <source>Calling</source>
+        <translation>Chamadas</translation>
+    </message>
+    <message id="id-sos-touch-call">
+        <source>call %1</source>
+        <translation>ligar para o %1</translation>
+    </message>
+    <message id="id-sos-cancel">
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message id="id-thermal-end-title">
+        <source>Watch was too warm</source>
+        <translation>O relógio estava muito quente</translation>
+    </message>
+    <message id="id-thermal-end-text">
+        <source>It is now running normally</source>
+        <translation>Já está a funcionar normalmente</translation>
+    </message>
+    <message id="id-thermal-boot-text">
+        <source>It turned off to cool down and is now running normally</source>
+        <translation>Desligou-se para arrefecer e, agora, está a funcionar normalmente</translation>
+    </message>
+    <message id="id-thermal-warm-title">
+        <source>Watch is getting warm</source>
+        <translation>O relógio está a aquecer</translation>
+    </message>
+    <message id="id-thermal-ok">
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message id="id-thermal-cooling">
+        <source>Cooling down…</source>
+        <translation>A arrefecer…</translation>
+    </message>
+    <message id="id-thermal-hot-title">
+        <source>Your watch has overheated</source>
+        <translation>O relógio sobreaqueceu</translation>
+    </message>
+    <message id="id-thermal-hot-text">
+        <source>Move your watch to a cooler place</source>
+        <translation>Coloque o relógio num local mais fresco</translation>
+    </message>
+    <message id="id-touch-lock-exit">
+        <source>Press &amp; hold crown 2 sec to exit touch lock</source>
+        <translation>Prima sem soltar a coroa durante 2 s para sair do bloqueio ao toque</translation>
+    </message>
+    <message id="id-volume-call">
+        <source>In-call volume</source>
+        <translation>Volume da chamada recebida</translation>
+    </message>
+    <message id="id-volume-media">
+        <source>Media volume</source>
+        <translation>Volume de multimédia</translation>
+    </message>
+    <message id="id-tile-calendar">
+        <source>Calendar</source>
+        <translation>Calendário</translation>
+    </message>
+    <message id="id-tile-now">
+        <source>Now</source>
+        <translation>Agora</translation>
+    </message>
+    <message id="id-tile-today">
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message id="id-tile-tomorrow">
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message id="id-tile-today-date">
+        <source>Today • %1 %2</source>
+        <translation>Hoje • %1 %2</translation>
+    </message>
+    <message id="id-tile-all-day">
+        <source>All day</source>
+        <translation>Todo o dia</translation>
+    </message>
+    <message id="id-tile-day-clear">
+        <source>Your day is clear</source>
+        <translation>O seu dia está livre</translation>
+    </message>
+    <message id="id-tile-open">
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message id="id-tile-alarm-one-time">
+        <source>One time</source>
+        <translation>Uma vez</translation>
+    </message>
+    <message id="id-tile-alarm-every-day">
+        <source>Every day</source>
+        <translation>Todos os dias</translation>
+    </message>
+    <message id="id-tile-alarm-togo-d">
+        <source>%1d</source>
+        <translation>%1 d</translation>
+    </message>
+    <message id="id-tile-alarm-togo-hm">
+        <source>%1h %2m</source>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message id="id-tile-alarm-togo-h">
+        <source>%1h</source>
+        <translation>%1 h</translation>
+    </message>
+    <message id="id-tile-alarm-togo-m">
+        <source>%1m</source>
+        <translation>%1 min</translation>
+    </message>
+    <message id="id-tile-no-alarms">
+        <source>No alarms</source>
+        <translation>Nenhum alarme</translation>
+    </message>
+    <message id="id-tile-add-alarm">
+        <source>Add alarm</source>
+        <translation>Adicionar alarme</translation>
+    </message>
+    <message id="id-tile-set-new">
+        <source>Set new</source>
+        <translation>Definir novo</translation>
+    </message>
+    <message id="id-tile-snoozed">
+        <source>Snoozed</source>
+        <translation>Suspenso</translation>
+    </message>
+    <message id="id-tile-offer-timer">
+        <source>Set a 5 minute timer</source>
+        <translation>Definir um temporizador de 5 minutos</translation>
+    </message>
+    <message id="id-tile-offer-alarm">
+        <source>Set an alarm for 7 am</source>
+        <translation>Definir um alarme para as 7 da manhã</translation>
+    </message>
+    <message id="id-tile-offer-message">
+        <source>Send a message</source>
+        <translation>Enviar mensagem</translation>
+    </message>
+    <message id="id-tile-offer-calendar">
+        <source>What’s on my calendar?</source>
+        <translation>O que está no meu calendário?</translation>
+    </message>
+    <message id="id-tile-asst-add">
+        <source>Tap to add new Assistant actions</source>
+        <translation>Toque para adicionar novas ações do Assistente</translation>
+    </message>
+    <message id="id-tile-asst-added">
+        <source>Added</source>
+        <translation>Adicionado</translation>
+    </message>
+    <message id="id-tile-asst-exists">
+        <source>Chip already exists</source>
+        <translation>O chip já existe</translation>
+    </message>
+    <message id="id-tile-asst-create">
+        <source>Create your own</source>
+        <translation>Crie o seu</translation>
+    </message>
+    <message id="id-tile-asst-choose">
+        <source>Or choose an action below</source>
+        <translation>Ou escolha uma ação abaixo</translation>
+    </message>
+    <message id="id-tile-asst-done">
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message id="id-tile-phone">
+        <source>Phone</source>
+        <translation>Telemóvel</translation>
+    </message>
+    <message id="id-tile-phone-disconnected">
+        <source>Phone not connected</source>
+        <translation>Telemóvel não ligado</translation>
+    </message>
+    <message id="id-tile-charging">
+        <source>Charging</source>
+        <translation>A carregar</translation>
+    </message>
+    <message id="id-tile-watch">
+        <source>Watch</source>
+        <translation>Watch</translation>
+    </message>
+    <message id="id-tile-select">
+        <source>Select</source>
+        <translation>Selecionar</translation>
+    </message>
+    <message id="id-tile-call">
+        <source>Call</source>
+        <translation>Ligar</translation>
+    </message>
+    <message id="id-tile-text">
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message id="id-tile-contact-setup">
+        <source>Select who you want to quickly reach out to</source>
+        <translation>Selecione quem quer contactar rapidamente</translation>
+    </message>
+    <message id="id-tiles-empty-title">
+        <source>Add a widget</source>
+        <translation>Adicione um widget</translation>
+    </message>
+    <message id="id-tiles-empty-message">
+        <source>Long press any widget to edit your carousel</source>
+        <translation>Mantenha pressionado qualquer widget para editar o seu carrossel</translation>
+    </message>
+    <message id="id-tile-exercise">
+        <source>Exercise</source>
+        <translation>Exercício</translation>
+    </message>
+    <message id="id-tile-more">
+        <source>More</source>
+        <translation>Mais</translation>
+    </message>
+    <message id="id-tile-start-exercise">
+        <source>Start %1</source>
+        <translation>Iniciar %1</translation>
+    </message>
+    <message id="id-tile-in-progress">
+        <source>In progress</source>
+        <translation>Em curso</translation>
+    </message>
+    <message id="id-tile-contacts">
+        <source>Contacts</source>
+        <translation>Contactos</translation>
+    </message>
+    <message id="id-tile-add">
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message id="id-tile-refresh">
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message id="id-tile-fav-add-text">
+        <source>Add contacts to your Favorites to see them here</source>
+        <translation>Adicione contactos aos seus Favoritos para os ver aqui</translation>
+    </message>
+    <message id="id-tile-fav-setup-text">
+        <source>To see favorites here, add them on your phone</source>
+        <translation>Para ver os favoritos aqui, adicione-os no telemóvel</translation>
+    </message>
+    <message id="id-tile-sleep-excellent">
+        <source>Excellent</source>
+        <translation>Excelente</translation>
+    </message>
+    <message id="id-tile-sleep-good">
+        <source>Good</source>
+        <translation>Bom</translation>
+    </message>
+    <message id="id-tile-sleep-fair">
+        <source>Fair</source>
+        <translation>Aceitável</translation>
+    </message>
+    <message id="id-tile-sleep-poor">
+        <source>Poor</source>
+        <translation>Fraco</translation>
+    </message>
+    <message id="id-tile-percent">
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message id="id-tile-plus">
+        <source>+%1</source>
+        <translation>+%1</translation>
+    </message>
+    <message id="id-tile-no-data">
+        <source>No data</source>
+        <translation>Sem dados</translation>
+    </message>
+    <message id="id-tile-current-bpm">
+        <source>Current bpm</source>
+        <translation>Bpm atual</translation>
+    </message>
+    <message id="id-tile-hr-description">
+        <source>Heart rate in past 2 hours, highest %1 bpm, lowest %2 bpm</source>
+        <translation>Ritmo cardíaco nas últimas 2 horas: máximo de %1 bpm, mínimo de %2 bpm</translation>
+    </message>
+    <message id="id-tile-hr-empty">
+        <source>No heart rate data has been collected in the last 2 hrs.</source>
+        <translation>Não foram recolhidos dados de rit. card. nas últim. 2 horas.</translation>
+    </message>
+    <message id="id-tile-start">
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message id="id-tile-yesterday">
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+    <message id="id-tile-last-activity-empty">
+        <source>Track an exercise to see your achievements!</source>
+        <translation>Monitorize um exercício para ver as suas conquistas!</translation>
+    </message>
+    <message id="id-tile-maps-title">
+        <source>Search &amp; go</source>
+        <translation>Navegue</translation>
+    </message>
+    <message id="id-tile-map">
+        <source>Map</source>
+        <translation>Mapa</translation>
+    </message>
+    <message id="id-tile-home">
+        <source>Home</source>
+        <translation>Casa</translation>
+    </message>
+    <message id="id-tile-work">
+        <source>Work</source>
+        <translation>Emprego</translation>
+    </message>
+    <message id="id-tile-music">
+        <source>Music</source>
+        <translation>Music</translation>
+    </message>
+    <message id="id-tile-nothing-playing">
+        <source>Nothing playing</source>
+        <translation>Nada em reprodução</translation>
+    </message>
+    <message id="id-tile-add-new-widget">
+        <source>Add new widget</source>
+        <translation>Adicionar novo widget</translation>
+    </message>
+    <message id="id-tile-add-new">
+        <source>Add new</source>
+        <translation>Adicionar novo</translation>
+    </message>
+    <message id="id-tile-sleep-score">
+        <source>Sleep score</source>
+        <translation>Pontuação de sono</translation>
+    </message>
+    <message id="id-tile-sleep-times">
+        <source>%1x</source>
+        <translation>%1x</translation>
+    </message>
+    <message id="id-tile-sleep-empty">
+        <source>No recent data. Wear your watch to sleep.</source>
+        <translation>Sem dados recentes. Durma com o relógio.</translation>
+    </message>
+    <message id="id-tile-sunset">
+        <source>Sunset</source>
+        <translation>Pôr do sol</translation>
+    </message>
+    <message id="id-tile-sunrise">
+        <source>Sunrise</source>
+        <translation>Nascer do sol</translation>
+    </message>
+    <message id="id-tile-no-sun">
+        <source>No sunrise/sunset data</source>
+        <translation>Nascer/pôr do sol: sem dados</translation>
+    </message>
+    <message id="id-tile-daily-goal">
+        <source>Daily Goal</source>
+        <translation>Objetivo diário</translation>
+    </message>
+    <message id="id-tile-goal-met">
+        <source>Goal met</source>
+        <translation>Objetivo alcançado</translation>
+    </message>
+    <message id="id-tile-goal-over">
+        <source>%1 over goal</source>
+        <translation>%1 para além do objetivo</translation>
+    </message>
+    <message id="id-tile-goal-left">
+        <source>%1 left</source>
+        <translation>Falta(m) %1</translation>
+    </message>
+    <message id="id-tiles-preview-unavailable">
+        <source>Preview unavailable</source>
+        <translation>Pré-visualização indisponível</translation>
+    </message>
+    <message id="id-tiles-add-title">
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message id="id-tiles-management">
+        <source>Widget Management</source>
+        <translation>Gestão de widgets</translation>
+    </message>
+    <message id="id-tiles-add-new">
+        <source>Add new</source>
+        <translation>Adicionar novo</translation>
+    </message>
+    <message id="id-tiles-add-widgets">
+        <source>Add widgets</source>
+        <translation>Adicionar widgets</translation>
+    </message>
+    <message id="id-tiles-delete">
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message id="id-tiles-move-left">
+        <source>Move widget left</source>
+        <translation>Mover widget para a esquerda</translation>
+    </message>
+    <message id="id-tiles-edit-widget">
+        <source>Edit widget</source>
+        <translation>Editar widget</translation>
+    </message>
+    <message id="id-tiles-move-right">
+        <source>Move widget right</source>
+        <translation>Mover widget para a direita</translation>
+    </message>
+    <message id="id-tiles-none-title">
+        <source>All widgets in use</source>
+        <translation>Todos os widgets em utilização</translation>
+    </message>
+    <message id="id-tiles-none">
+        <source>All available widgets are in your carousel.</source>
+        <translation>Todos os widgets disponíveis estão no carrossel.</translation>
+    </message>
+    <message id="id-tiles-full-title">
+        <source>Carousel is full</source>
+        <translation>Carrossel cheio</translation>
+    </message>
+    <message id="id-tiles-full">
+        <source>To add a widget, please remove an existing one first.</source>
+        <translation>Para adicionar um widget, remova primeiro um existente.</translation>
+    </message>
+    <message id="id-tile-new">
+        <source>New</source>
+        <translation>Nova</translation>
+    </message>
+    <message id="id-tile-hr">
+        <source>Hr</source>
+        <translation>H</translation>
+    </message>
+    <message id="id-tile-min-short">
+        <source>Min</source>
+        <translation>Min</translation>
+    </message>
+    <message id="id-tile-sec">
+        <source>Sec</source>
+        <translation>S</translation>
+    </message>
+    <message id="id-tile-max-uv">
+        <source>Max UV</source>
+        <translation>UV máx.</translation>
+    </message>
+    <message id="id-tile-uv-index">
+        <source>UV %1</source>
+        <translation>UV: %1</translation>
+    </message>
+    <message id="id-tile-forecast">
+        <source>Forecast</source>
+        <translation>Previsão</translation>
+    </message>
+    <message id="id-tile-feels-like">
+        <source>Feels %1</source>
+        <translation>Sensação: %1</translation>
+    </message>
+    <message id="id-tile-high-low">
+        <source>High of %1 and low of %2</source>
+        <translation>Máxima de %1 e mínima de %2</translation>
+    </message>
+    <message id="id-ex-type-aerobics">
+        <source>Aerobics</source>
+        <translation>Aeróbica</translation>
+    </message>
+    <message id="id-ex-type-badminton">
+        <source>Badminton</source>
+        <translation>Badminton</translation>
+    </message>
+    <message id="id-ex-type-baseball">
+        <source>Baseball</source>
+        <translation>Beisebol</translation>
+    </message>
+    <message id="id-ex-type-basketball">
+        <source>Basketball</source>
+        <translation>Basquetebol</translation>
+    </message>
+    <message id="id-ex-type-bike">
+        <source>Bike</source>
+        <translation>Bicicleta</translation>
+    </message>
+    <message id="id-ex-type-bootcamp">
+        <source>Bootcamp</source>
+        <translation>Treino militar</translation>
+    </message>
+    <message id="id-ex-type-canoeing">
+        <source>Canoeing</source>
+        <translation>Canoagem</translation>
+    </message>
+    <message id="id-ex-type-circuittraining">
+        <source>Circuit training</source>
+        <translation>Treino de circuito</translation>
+    </message>
+    <message id="id-ex-type-coretraining">
+        <source>Core training</source>
+        <translation>Treino do core</translation>
+    </message>
+    <message id="id-ex-type-cricket">
+        <source>Cricket</source>
+        <translation>Críquete</translation>
+    </message>
+    <message id="id-ex-type-crosscountryski">
+        <source>Cross-country skiing</source>
+        <translation>Esqui de fundo</translation>
+    </message>
+    <message id="id-ex-type-crossfit">
+        <source>CrossFit</source>
+        <translation>CrossFit</translation>
+    </message>
+    <message id="id-ex-type-dance">
+        <source>Dancing</source>
+        <translation>Dança</translation>
+    </message>
+    <message id="id-ex-type-elliptical">
+        <source>Elliptical</source>
+        <translation>Elíptica</translation>
+    </message>
+    <message id="id-ex-type-fieldhockey">
+        <source>Field hockey</source>
+        <translation>Hóquei em campo</translation>
+    </message>
+    <message id="id-ex-type-football">
+        <source>Football</source>
+        <translation>Futebol americano</translation>
+    </message>
+    <message id="id-ex-type-golf">
+        <source>Golf</source>
+        <translation>Golfe</translation>
+    </message>
+    <message id="id-ex-type-hiit">
+        <source>HIIT</source>
+        <translation>Treino intervalado de alta intensidade</translation>
+    </message>
+    <message id="id-ex-type-hike">
+        <source>Hike</source>
+        <translation>Caminhar</translation>
+    </message>
+    <message id="id-ex-type-indoorclimbing">
+        <source>Indoor climbing</source>
+        <translation>Escalada interior</translation>
+    </message>
+    <message id="id-ex-type-intervalworkout">
+        <source>Interval workout</source>
+        <translation>Treino intervalado</translation>
+    </message>
+    <message id="id-ex-type-kayaking">
+        <source>Kayaking</source>
+        <translation>Caiaque</translation>
+    </message>
+    <message id="id-ex-type-kickboxing">
+        <source>Kickboxing</source>
+        <translation>Kickboxing</translation>
+    </message>
+    <message id="id-ex-type-martialarts">
+        <source>Martial arts</source>
+        <translation>Artes marciais</translation>
+    </message>
+    <message id="id-ex-type-mountainbiking">
+        <source>Mountain Biking</source>
+        <translation>BTT</translation>
+    </message>
+    <message id="id-ex-type-outdoorworkout">
+        <source>Outdoor workout</source>
+        <translation>Treino ao ar livre</translation>
+    </message>
+    <message id="id-ex-type-openwaterswim">
+        <source>Swim - Open</source>
+        <translation>Natação – Águas abertas</translation>
+    </message>
+    <message id="id-ex-type-pickleball">
+        <source>Pickleball</source>
+        <translation>Pickleball</translation>
+    </message>
+    <message id="id-ex-type-padel">
+        <source>Padel</source>
+        <translation>Padel</translation>
+    </message>
+    <message id="id-ex-type-pilates">
+        <source>Pilates</source>
+        <translation>Pilates</translation>
+    </message>
+    <message id="id-ex-type-poolswim">
+        <source>Swim - Pool</source>
+        <translation>Natação – Piscina</translation>
+    </message>
+    <message id="id-ex-type-powerlifting">
+        <source>Powerlifting</source>
+        <translation>Halterofilismo</translation>
+    </message>
+    <message id="id-ex-type-rollerblading">
+        <source>Rollerblading</source>
+        <translation>Patins em linha</translation>
+    </message>
+    <message id="id-ex-type-rowingmachine">
+        <source>Rowing machine</source>
+        <translation>Máquina de remo</translation>
+    </message>
+    <message id="id-ex-type-rugby">
+        <source>Rugby</source>
+        <translation>Râguebi</translation>
+    </message>
+    <message id="id-ex-type-run">
+        <source>Run</source>
+        <translation>Corrida</translation>
+    </message>
+    <message id="id-ex-type-skating">
+        <source>Skating</source>
+        <translation>Patinagem</translation>
+    </message>
+    <message id="id-ex-type-skiing">
+        <source>Skiing</source>
+        <translation>Esqui</translation>
+    </message>
+    <message id="id-ex-type-snowboarding">
+        <source>Snowboarding</source>
+        <translation>Snowboard</translation>
+    </message>
+    <message id="id-ex-type-soccer">
+        <source>Soccer</source>
+        <translation>Futebol</translation>
+    </message>
+    <message id="id-ex-type-spinning">
+        <source>Spinning</source>
+        <translation>Spinning</translation>
+    </message>
+    <message id="id-ex-type-sport">
+        <source>Sport</source>
+        <translation>Desporto</translation>
+    </message>
+    <message id="id-ex-type-stairclimber">
+        <source>Stair climber</source>
+        <translation>Simulador de escada</translation>
+    </message>
+    <message id="id-ex-type-strengthtraining">
+        <source>Strength training</source>
+        <translation>Treino de força</translation>
+    </message>
+    <message id="id-ex-type-sup">
+        <source>Paddleboarding</source>
+        <translation>SUP</translation>
+    </message>
+    <message id="id-ex-type-surfing">
+        <source>Surfing</source>
+        <translation>Surf</translation>
+    </message>
+    <message id="id-ex-type-swim">
+        <source>Swim</source>
+        <translation>Natação</translation>
+    </message>
+    <message id="id-ex-type-tennis">
+        <source>Tennis</source>
+        <translation>Ténis</translation>
+    </message>
+    <message id="id-ex-type-treadmill">
+        <source>Treadmill</source>
+        <translation>Passadeira</translation>
+    </message>
+    <message id="id-ex-type-walk">
+        <source>Walk</source>
+        <translation>Andar</translation>
+    </message>
+    <message id="id-ex-type-weightlifting">
+        <source>Weightlifting</source>
+        <translation>Musculação</translation>
+    </message>
+    <message id="id-ex-type-weights">
+        <source>Weights</source>
+        <translation>Pesos</translation>
+    </message>
+    <message id="id-ex-type-workout">
+        <source>Workout</source>
+        <translation>Treino</translation>
+    </message>
+    <message id="id-ex-type-yoga">
+        <source>Yoga</source>
+        <translation>Ioga</translation>
+    </message>
+    <message id="id-tile-uv-low">
+        <source>Low</source>
+        <translation>Baixa</translation>
+    </message>
+    <message id="id-tile-uv-moderate">
+        <source>Moderate</source>
+        <translation>Moderado</translation>
+    </message>
+    <message id="id-tile-uv-high">
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message id="id-tile-uv-very-high">
+        <source>Very High</source>
+        <translation>Muito alto</translation>
+    </message>
+    <message id="id-tile-uv-extreme">
+        <source>Extreme</source>
+        <translation>Extremo</translation>
+    </message>
+    <message id="id-tile-uv-no-protection">
+        <source>No protection needed</source>
+        <translation>Não precisa de proteção</translation>
+    </message>
+    <message id="id-tile-uv-protection">
+        <source>Protection needed</source>
+        <translation>Precisa de proteção</translation>
+    </message>
+    <message id="id-tile-uv-extra-protection">
+        <source>Extra protection needed</source>
+        <translation>Precisa de proteção adicional</translation>
+    </message>
+    <message id="id-tile-wx-no-internet">
+        <source>Couldn’t connect to internet. Please check network connectivity.</source>
+        <translation>Impossível ligar à Internet. Verifique a conetividade de rede.</translation>
+    </message>
+    <message id="id-tile-wx-no-location">
+        <source>Couldn’t retrieve your location</source>
+        <translation>Impossível aceder à localização</translation>
+    </message>
+    <message id="id-tile-wx-download-failed">
+        <source>Can’t download weather data</source>
+        <translation>Impossível transferir dados meteorológicos</translation>
+    </message>
+    <message id="id-tile-wx-loading">
+        <source>Loading Weather…</source>
+        <translation>A carregar Tempo…</translation>
+    </message>
+    <message id="id-tile-wx-settings">
+        <source>Settings</source>
+        <translation>Definições</translation>
+    </message>
+    <message id="id-tile-wx-retry">
+        <source>Retry</source>
+        <translation>Tentar novamente</translation>
+    </message>
+    <message id="id-tile-solar-now">
+        <source>Now</source>
+        <translation>Agora</translation>
+    </message>
+    <message id="id-tile-solar-hm">
+        <source>%1h %2m</source>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message id="id-tile-solar-h">
+        <source>%1h</source>
+        <translation>%1 h</translation>
+    </message>
+    <message id="id-tile-solar-m">
+        <source>%1m</source>
+        <translation>%1 min</translation>
+    </message>
+    <message id="id-storage-low-title">
+        <source>Storage space running out</source>
+        <translation>Está quase sem espaço de armazenamento</translation>
+    </message>
+    <message id="id-storage-low-text">
+        <source>Some system functions may not work</source>
+        <translation>Algumas funções do sistema poderão não funcionar</translation>
+    </message>
+    <message id="id-saver-auto-off">
+        <source>Battery Saver turned off</source>
+        <translation>A Poupança de bateria está desativada</translation>
+    </message>
+    <message id="id-saver-auto-off-body">
+        <source>Your watch is above %1%. Battery Saver is turned off.</source>
+        <translation>O relógio tem mais de %1% de bateria. A Poupança de bateria está desativada.</translation>
+    </message>
+    <message id="id-saver-auto-on">
+        <source>Low battery</source>
+        <translation>Bateria fraca</translation>
+    </message>
+    <message id="id-saver-auto-on-body">
+        <source>Battery Saver was automatically turned on at %1%. Connect watch to charger.</source>
+        <translation>A Poupança de bateria foi ativada automaticamente com %1%. Ligue o relógio ao carregador.</translation>
+    </message>
+    <message id="id-theater-expired">
+        <source>Theater mode off</source>
+        <translation>Modo de cinema desativado</translation>
+    </message>
+    <message id="id-theater-expired-body">
+        <source>Theater mode is turned off after 24 hours</source>
+        <translation>O Modo de cinema é desativado após 24 horas</translation>
+    </message>
+    <message id="id-morning-brief">
+        <source>Start your day</source>
+        <translation>Comece o seu dia</translation>
+    </message>
+    <message id="id-morning-brief-body">
+        <source>Good morning! Here’s how your day is shaping up.</source>
+        <translation>Bom dia! Veja como está a correr o seu dia.</translation>
     </message>
 </context>
 </TS>
