@@ -31,6 +31,12 @@ Item {
     property real maxHeight: width * 2
     // the open card's corners: 22 dp (grw.java:7870-7905, full_view_message_image_corner_radius)
     property real radius: Theme.dp(22)
+    // R8 B-04: stock's pill instead of the rounded corners (the one person's picture of a conversation's header,
+    // NotificationMessageHeader; SysUI kjy with 28 / 64 of the bound): a stadium 2 x 0.4375 of the square
+    // thick, as long as the square's diagonal leaves room for, turned -45 degrees
+    property bool pill: false
+    readonly property real pillThickness: 2 * 0.4375 * Math.min(width, height)
+    readonly property real pillLength: (Math.min(width, height) - pillThickness) * Math.SQRT2 + pillThickness
     property bool showError: false
     // 0 on its way, 1 shown, 2 will not come
     property int pictureState: 0
@@ -117,9 +123,12 @@ Item {
     // size the phone said (stock kmy.java:52), no icon
     Rectangle {
         objectName: "picturePlaceholder"
-        anchors.fill: parent
+        anchors.centerIn: parent
+        width: pic.pill ? pic.pillLength : parent.width
+        height: pic.pill ? pic.pillThickness : parent.height
+        rotation: pic.pill ? -45 : 0
         visible: pic.wanted && pic.pictureState === 0 && !pic.ambient
-        radius: pic.radius
+        radius: pic.pill ? height / 2 : pic.radius
         color: Theme.color.surfaceContainer
     }
 
@@ -131,10 +140,23 @@ Item {
         // screenshots) draws no shader: the picture square there
         layer.enabled: visible && frame.GraphicsInfo.api !== GraphicsInfo.Software
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
-                width: frame.width
-                height: frame.height
-                radius: pic.radius
+            maskSource: pic.pill ? frame.pillMask : frame.roundMask
+        }
+        // the masks (outside the scene, as the effect's source; the pill's stadium turned inside its square)
+        property Item roundMask: Rectangle {
+            width: frame.width
+            height: frame.height
+            radius: pic.radius
+        }
+        property Item pillMask: Item {
+            width: frame.width
+            height: frame.height
+            Rectangle {
+                anchors.centerIn: parent
+                width: pic.pillLength
+                height: pic.pillThickness
+                radius: height / 2
+                rotation: -45
             }
         }
 
