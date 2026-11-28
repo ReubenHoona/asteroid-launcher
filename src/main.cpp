@@ -66,6 +66,7 @@
 #include "eosquietpolicy.h"
 #include "wristorientation.h"
 #include "worldzones.h"
+#include "locationtimezone.h"
 #include <eoswrist.h>
 
 int main(int argc, char **argv)
@@ -154,6 +155,25 @@ int main(int argc, char **argv)
     // the World clock complication's time zones (A-13): offsets with summer time, the zone chooser's list
     WorldZones *worldZones = new WorldZones(&app);
     app.engine()->rootContext()->setContextProperty("worldZones", worldZones);
+    // R8 C-12: Settings > Date & time > Use location: the time zone from a fix another program makes (it never
+    // starts one); listening only while Use location, Automatic time zone and Location are on
+    {
+        LocationTimeZone *locationZone = new LocationTimeZone(&app);
+        MDConfItem *useLocation = new MDConfItem(QStringLiteral("/org/asteroidos/settings/location-time-zone"), &app);
+        MDConfItem *autoZone = new MDConfItem(QStringLiteral("/org/asteroidos/settings/auto-time-zone"), &app);
+        MDConfItem *locationOn = new MDConfItem(QStringLiteral("/org/asteroidos/settings/location-enabled"), &app);
+        const auto apply = [locationZone, useLocation, autoZone, locationOn] {
+            locationZone->setConditions(useLocation->value(false).toBool(), autoZone->value(true).toBool(),
+                                        locationOn->value(true).toBool());
+        };
+        for (MDConfItem *item : {useLocation, autoZone, locationOn})
+            QObject::connect(item, &MDConfItem::valueChanged, locationZone, apply);
+        apply();
+        // Settings shows Use location and its caption from now on
+        MDConfItem supported(QStringLiteral("/org/asteroidos/settings/location-time-zone-supported"));
+        if (!supported.value(false).toBool())
+            supported.set(true);
+    }
 
     qmlRegisterType<AppLauncherBackground>("org.asteroid.launcher", 1, 0, "AppLauncherBackground");
     qmlRegisterType<GestureFilterArea>("org.asteroid.launcher", 1, 0, "GestureFilterArea");

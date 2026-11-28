@@ -24,6 +24,7 @@ set(SRC
 	facepreviews.cpp
 	wristorientation.cpp
 	worldzones.cpp
+	locationtimezone.cpp
 	eoslayout.c)
 set(HEADERS
 	applauncherbackground.h
@@ -54,6 +55,7 @@ set(HEADERS
 	facepreviews.h
 	wristorientation.h
 	worldzones.h
+	locationtimezone.h
 	eoshubdigits.h
 	eoslayout.h)
 

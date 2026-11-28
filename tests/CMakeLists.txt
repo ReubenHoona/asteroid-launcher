@@ -265,6 +265,14 @@ set_target_properties(tst_worldzones PROPERTIES AUTOMOC ON)
 target_include_directories(tst_worldzones PRIVATE ../src)
 target_link_libraries(tst_worldzones PRIVATE Qt6::Core)
 
+# R8 C-12: the time zone from a location fix another program makes (src/locationtimezone.h), against a fake GeoClue
+# provider and a fake timedate1 on a private bus:
+#   dbus-run-session -- ./tst_locationtimezone
+add_executable(tst_locationtimezone tst_locationtimezone.cpp ../src/locationtimezone.cpp ../src/locationtimezone.h)
+set_target_properties(tst_locationtimezone PROPERTIES AUTOMOC ON)
+target_include_directories(tst_locationtimezone PRIVATE ../src)
+target_link_libraries(tst_locationtimezone PRIVATE Qt6::Core Qt6::DBus)
+
 # X-Eos-Own-Icon on temporary files; Qt Core and Gui, no display
 add_executable(tst_launchericons tst_launchericons.cpp ../src/applauncherbackground.cpp ../src/applauncherbackground.h)
 set_target_properties(tst_launchericons PROPERTIES AUTOMOC ON)
