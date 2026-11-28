@@ -48,6 +48,9 @@ class LipstickCompositorWindow : public QWaylandQuickItem
     Q_PROPERTY(bool keyboardOpen READ keyboardOpen NOTIFY keyboardOpenChanged)
 
     Q_PROPERTY(bool focusOnTouch READ focusOnTouch WRITE setFocusOnTouch NOTIFY focusOnTouchChanged)
+    /* eos (R7 B-05): when closing() came, the item kept a frame to animate (its view still held a buffer with
+     * content as it locked it) */
+    Q_PROPERTY(bool lastFrameKept READ lastFrameKept NOTIFY closing)
 
 public:
     LipstickCompositorWindow(int windowId, const QString &, QWaylandSurface *surface, QQuickItem *parent = 0);
@@ -58,6 +61,7 @@ public:
 
     int windowId() const;
     qint64 processId() const;
+    bool lastFrameKept() const { return m_lastFrameKept; }
 
     bool delayRemove() const;
     void setDelayRemove(bool);
@@ -126,6 +130,7 @@ private slots:
     void handleTouchCancel();
     void killProcess();
     void handleSurfaceDestroyed();
+    void lockLastFrame();
 
 private:
     friend class LipstickCompositor;
@@ -154,6 +159,7 @@ private:
     bool m_focusOnTouch : 1;
     bool m_overridesSystemGestures : 1;
     bool m_backFromAnywhere = false;
+    bool m_lastFrameKept = false;
     EosKeyboard::State m_keyboard;
     // the gesture surface that said the keyboard is open (close_keyboard goes there)
     AsteroidGestureSurface *m_keyboardSurface = nullptr;

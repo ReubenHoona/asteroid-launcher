@@ -261,7 +261,8 @@ Item {
     Item {
         property bool ready: false
         id: appLayer
-        visible: comp ? comp.appActive || transitions.backActive : false
+        // R7 B-05: also while a window that closed itself plays its exit over the face (AppLifecycle.exitShowing)
+        visible: comp ? comp.appActive || transitions.backActive || comp.exitShowing : false
         z: 2
 
         /* An application leaving (WindowTransitions): the crown shrinks it to

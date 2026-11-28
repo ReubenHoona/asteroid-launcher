@@ -16,6 +16,7 @@
 #include <QCoreApplication>
 #include <QWaylandCompositor>
 #include <QWaylandSeat>
+#include <QWaylandView>
 #include <QTimer>
 #include <QEvent>
 #include <sys/types.h>
@@ -44,6 +45,10 @@ LipstickCompositorWindow::LipstickCompositorWindow(int windowId, const QString &
 
     if(surface) {
         connect(surface, SIGNAL(surfaceDestroyed()), this, SLOT(handleSurfaceDestroyed()));
+        /* eos (R7 B-05): the item's own surfaceDestroyed (its view's) comes first, before the view drops its front
+         * buffer (QWaylandViewPrivate::markSurfaceAsDestroyed: clearFrontBuffer() unless bufferLocked) and before
+         * the surface's surfaceDestroyed above: the place Qt documents for bufferLocked and a close animation */
+        connect(this, &QWaylandQuickItem::surfaceDestroyed, this, &LipstickCompositorWindow::lockLastFrame);
         connect(surface, &QWaylandSurface::configure, this, &LipstickCompositorWindow::committed);
 
         m_processId = surface->client()->processId();
@@ -116,9 +121,20 @@ void LipstickCompositorWindow::handleSurfaceDestroyed()
         deleteLater();
         return;
     }
-    setBufferLocked(true);
+    // (already locked by the item's own surfaceDestroyed: lockLastFrame)
+    lockLastFrame();
     emit closing();
     QTimer::singleShot(1000, this, [this]() { setDelayRemove(false); });
+}
+
+/* eos (R7 B-05): keep the last frame of a window whose removal is delayed: locked while the view still holds its
+ * buffer, the frame stays for the exit (the paint node and the buffer both); lastFrameKept says if there was one */
+void LipstickCompositorWindow::lockLastFrame()
+{
+    if (!m_delayRemove || isBufferLocked())
+        return;
+    setBufferLocked(true);
+    m_lastFrameKept = view() && view()->currentBuffer().hasContent();
 }
 
 QString LipstickCompositorWindow::category() const
