@@ -56,6 +56,31 @@ int main(int argc, char **argv)
     CHECK_STR(EosCatalogues::nearest(name, dir.filePath(QStringLiteral("missing")), QLocale(QStringLiteral("de_AT"))),
               QString());
 
+    // R6 K-05: an English region of CLDR's en_001 reads en_GB's catalogue (stock's values-en-rGB); the US and its
+    // territories none from here (QTranslator finds the code's English, <name>.en); nearest() leaves English alone
+    auto english = [&](const char *locale) {
+        return EosCatalogues::english(name, dir.path(), QLocale(QString::fromLatin1(locale)));
+    };
+    const QString gb = dir.filePath(QStringLiteral("tst-app.en_GB.qm"));
+    CHECK_STR(english("en_NZ"), gb);
+    CHECK_STR(english("en_AU"), gb);
+    CHECK_STR(english("en_IE"), gb);
+    CHECK_STR(english("en_IN"), gb);
+    CHECK_STR(english("en_CA"), gb);
+    CHECK_STR(english("en_001"), gb);
+    CHECK_STR(english("en_GB"), gb);
+    CHECK_STR(english("en_US"), QString());
+    CHECK_STR(english("en_PR"), QString());
+    CHECK_STR(english("en_US_POSIX"), QString());
+    CHECK_STR(english("en"), QString());
+    CHECK_STR(english("de_AT"), QString());
+    CHECK_STR(nearest("en_NZ"), QString());
+    CHECK_STR(nearest("en_US"), QString());
+    CHECK(EosCatalogues::britishEnglish(QLocale(QStringLiteral("en_NZ"))));
+    CHECK(!EosCatalogues::britishEnglish(QLocale(QStringLiteral("en_GU"))));
+    // an app without an en_GB catalogue: none from here
+    CHECK_STR(EosCatalogues::english(QStringLiteral("other"), dir.path(), QLocale(QStringLiteral("en_NZ"))), QString());
+
     printf("tst_catalogues: %d checks, %d failures\n", checks, failures);
     return failures ? 1 : 0;
 }

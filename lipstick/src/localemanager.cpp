@@ -42,13 +42,11 @@ LocaleManager::LocaleManager(HomeApplication *app) : QDBusAbstractAdaptor(app)
 
 void LocaleManager::loadLocaleCatalog()
 {
-    if (!m_translator->load(QLocale(), "asteroid-launcher", ".", "/usr/share/translations", ".qm")) {
-        // a region the image has no catalogue for (the phone's de-AT, R5 C-04): the language's own (de_DE)
-        const QString nearest = EosCatalogues::nearest(QStringLiteral("asteroid-launcher"),
-                                                       QStringLiteral("/usr/share/translations"), QLocale());
-        if (nearest.isEmpty() || !m_translator->load(nearest))
-            qDebug() << "asteroid-launcher: Failed to load" << QLocale().name() << "translations";
-    }
+    // the locale's catalogue as every program of the image chooses it (eoscatalogues.h): an English region of
+    // en_001 (the phone's en-NZ) reads en_GB's (R6 K-05), a region without one the language's (de_AT: de_DE, R5 C-04)
+    if (!EosCatalogues::load(m_translator, QStringLiteral("asteroid-launcher"), QStringLiteral("/usr/share/translations"),
+                             QLocale()))
+        qDebug() << "asteroid-launcher: Failed to load" << QLocale().name() << "translations";
     m_app->installTranslator(m_translator);
 }
 

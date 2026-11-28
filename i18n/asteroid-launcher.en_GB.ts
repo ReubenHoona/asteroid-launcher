@@ -3366,7 +3366,7 @@ for %1 seconds to</translation>
     <message id="id-hralert-high-detail">
         <location filename="../src/qml/system/HrAlert.qml"/>
         <source>Your heart rate rose above %1 bpm while you appeared to be inactive from %2 - %3.</source>
-        <translation>Your heart rate rose above %1 bpm while you appeared to be inactive from %2–%3.&quot;</translation>
+        <translation>Your heart rate rose above %1 bpm while you appeared to be inactive from %2–%3.</translation>
     </message>
     <message id="id-hralert-low-detail">
         <location filename="../src/qml/system/HrAlert.qml"/>
