@@ -162,7 +162,7 @@ Item {
             stepsLoader.active = true
             var t = stepsTile
             verify(t)
-            compare(t.bottomLabel, "Daily Goal")
+            compare(t.bottomLabel, qsTrId("id-tile-daily-goal"))
             // en's grouping (the test runs in the C locale, which has none)
             t.bottomValue = "10,000"
             waitForRendering(t)
@@ -715,7 +715,7 @@ Item {
             var img = grabImage(t)
             // the time to go at the top, labelSmall, white (S14-d ink y 72-87)
             var until = findChild(t, "alarmUntil")
-            compare(until.text, "22h 58m")
+            compare(until.text, qsTrId("id-tile-alarm-togo-hm").arg("22").arg("58"))
             compare(until.font.pixelSize, 26)
             var u = inkRows(img, 120, 264, 50, 110, 0.5)
             fuzzyCompare(u.first, 71, 2)
@@ -800,7 +800,7 @@ Item {
             compare(t.m3Layout, false)
             verify(!t.chip.visible)
             // the title (S14-c: 'Favorites' ink y 71-94)
-            compare(t.title, "Favorites")
+            compare(t.title, qsTrId("id-tile-favorites"))
             var img = grabImage(t)
             var r = inkRows(img, 100, 284, 40, 110, 0.5)
             fuzzyCompare(r.first, 71, 1.5)
