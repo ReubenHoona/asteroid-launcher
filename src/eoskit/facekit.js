@@ -703,6 +703,250 @@ var PILOT_BOLD = {
               hourWidth: 5.6 }
 }
 
+/* Stock's dial numerals digit by digit (A-10). Stock draws them in instances of a wide Google Sans
+ * (gwvariablebeta, RWF assets; Google's, not shipped), centred on their advances (Paint.Align.CENTER) with letter
+ * spacing (Android adds half of it before and half after each glyph). The eos faces draw each digit in Roboto with its
+ * ink's middle where stock's is (digitOffsets), a 1 by its stem (stock's 1 is a plain bar, Roboto's has a flag: the
+ * stem's middle is ONE_STEM em right of the ink's), the others widened to stock's ink width (digitInk; Roboto's digits
+ * are narrower). The metrics (em: advance, ink left, ink right) are read from the stock instances with fontTools, for
+ * the layout only; one digit alone is centred on its ink (stock's single digits differ from that by 0.005 em at most);
+ * their digits are 0.712 em tall, Roboto's 0.73 (DIGIT_HEIGHT), so a face sizes Roboto to the same digit height. */
+var ONE_STEM = 0.087
+var GS_DIGITS = {
+    // Pilot's large numerals (goj f: gwvariablebeta_vf at wght 350, wdth 125, ROUN 100; letter spacing 0.01)
+    pilotLarge: { ls: 0.01, d: {
+        "0": [0.7705, 0.0374, 0.7330], "1": [0.2385, 0.0744, 0.1640], "2": [0.6840, 0.0432, 0.6379],
+        "3": [0.6745, 0.0312, 0.6348], "4": [0.7075, 0.0174, 0.6942], "5": [0.6735, 0.0474, 0.6363],
+        "6": [0.6980, 0.0374, 0.6704], "7": [0.5923, 0.0136, 0.5786], "8": [0.7115, 0.0394, 0.6722],
+        "9": [0.6980, 0.0276, 0.6606] } },
+    // Pilot's small numerals (goj g: wght 600, wdth 110, ROUN 100; letter spacing 0.01)
+    pilotSmall: { ls: 0.01, d: {
+        "0": [0.7117, 0.0375, 0.6743], "1": [0.2590, 0.0623, 0.1967], "2": [0.6232, 0.0336, 0.5866],
+        "3": [0.6212, 0.0351, 0.5846], "4": [0.6560, 0.0134, 0.6459], "5": [0.6202, 0.0456, 0.5890],
+        "6": [0.6478, 0.0377, 0.6208], "7": [0.5435, 0.0110, 0.5325], "8": [0.6570, 0.0351, 0.6219],
+        "9": [0.6478, 0.0267, 0.6100] } },
+    // the date of Pilot and Pacific (StandardDateElement: ..._spac_0.025_wght_600_wdth_125_ROUN_0, the spacing in the
+    // advances, none added)
+    date: { ls: 0, d: {
+        "0": [0.8075, 0.0470, 0.7605], "1": [0.2955, 0.0790, 0.2165], "2": [0.7147, 0.0505, 0.6603],
+        "3": [0.7075, 0.0310, 0.6562], "4": [0.7405, 0.0270, 0.7177], "5": [0.7010, 0.0457, 0.6552],
+        "6": [0.7280, 0.0470, 0.6900], "7": [0.6232, 0.0240, 0.5990], "8": [0.7445, 0.0490, 0.6957],
+        "9": [0.7280, 0.0380, 0.6810] } },
+    // Pacific's medium numerals 12 and 6 (..._spac_0.015625_wght_450_wdth_120_ROUN_100)
+    pacificMedium: { ls: 0, d: {
+        "0": [0.7670, 0.0452, 0.7218], "1": [0.2632, 0.0775, 0.1857], "2": [0.6793, 0.0475, 0.6290],
+        "3": [0.6730, 0.0416, 0.6262], "4": [0.7063, 0.0238, 0.6865], "5": [0.6717, 0.0551, 0.6288],
+        "6": [0.6970, 0.0452, 0.6617], "7": [0.5917, 0.0203, 0.5713], "8": [0.7090, 0.0457, 0.6635],
+        "9": [0.6970, 0.0352, 0.6518] } },
+    // Pacific's small numerals (..._spac_0.015625_wght_600_wdth_125_ROUN_100)
+    pacificSmall: { ls: 0, d: {
+        "0": [0.7980, 0.0423, 0.7558], "1": [0.2860, 0.0742, 0.2117], "2": [0.7045, 0.0470, 0.6552],
+        "3": [0.6980, 0.0483, 0.6515], "4": [0.7310, 0.0222, 0.7130], "5": [0.6915, 0.0568, 0.6505],
+        "6": [0.7185, 0.0423, 0.6853], "7": [0.6138, 0.0192, 0.5942], "8": [0.7350, 0.0442, 0.6910],
+        "9": [0.7185, 0.0333, 0.6763] } }
+}
+// the width of a digit's ink in a stock instance (em), or 0
+function digitInk(metrics, d) {
+    var m = metrics && metrics.d ? metrics.d[d] : null
+    return m ? m[2] - m[1] : 0
+}
+// the digits of `text` and each one's ink middle from the middle of the string (em), as stock lays them out
+function digitOffsets(text, metrics) {
+    var s = String(text)
+    if (s.length < 2 || !metrics)
+        return s.split("").map(function (c) { return { d: c, dx: 0 } })
+    var total = 0
+    var i
+    for (i = 0; i < s.length; i++)
+        total += metrics.d[s[i]][0] + metrics.ls
+    var out = []
+    var pos = 0
+    for (i = 0; i < s.length; i++) {
+        var m = metrics.d[s[i]]
+        out.push({ d: s[i], dx: pos + metrics.ls / 2 + (m[1] + m[2]) / 2 - total / 2 })
+        pos += m[0] + metrics.ls
+    }
+    return out
+}
+
+/* Pilot (A-10; watch_face_pilot.xml, PilotWatchFaceService; RWF goa 5-7, gnz 6-17, PilotTextElement with gof, goj,
+ * gog and goe, goi the boxes, glx 8, 16 and 17 the hollow hour hand, glq v and w the styles; preview_pilot.png): the
+ * twelve numerals on two ellipses (the layout's set large and wide upright, the others small and turned along the dial),
+ * a date window at 3, a ring of ticks in the colour (Dots or Dashes), a hollow hour hand in the colour, Analog's white
+ * minute hand and the second hand in the colour's dark tone. Color: the 35, default Sage (index 24); Styles Dots
+ * (default), Dashes; Layout Date (default), Numerals, Info I (bulbs left and right), Info II (four bulbs); Seconds on. */
+var PILOT_LAYOUTS = ["date", "numerals", "info1", "info2"]
+var PILOT_LAYOUT_NAMES = ["Date", "Numerals", "Info I", "Info II"]
+var PILOT_STYLES = ["dots", "dashes"]
+var PILOT_STYLE_NAMES = ["Dots", "Dashes"]
+function pilot(layout) {
+    var l = PILOT_LAYOUTS.indexOf(layout) >= 0 ? layout : "date"
+    // gog.b: the numerals drawn large (12 is 0 there); PilotTextElement leaves out 3 in Date (the window) and 12, 3, 6, 9
+    // in Info II (the bulbs); Info I draws 3 and 9 small. The small ones sit further out in the Info layouts (goj c, d)
+    var large = l === "date" ? [12, 6, 9] : l === "numerals" ? [12, 3, 6, 9] : l === "info1" ? [12, 6] : []
+    var skip = l === "date" ? [3] : l === "info2" ? [12, 3, 6, 9] : []
+    var numerals = []
+    for (var n = 1; n <= 12; n++)
+        if (skip.indexOf(n) < 0)
+            numerals.push({ n: n, large: large.indexOf(n) >= 0 })
+    // the bulbs (the layouts' bounds x 2): Info I left 31,75 and right 119,75 units; Info II also top 75,31 and bottom
+    // 75,121 units
+    var bulbs = null
+    if (l === "info1")
+        bulbs = { left: bulbAt(62, 150), right: bulbAt(238, 150) }
+    else if (l === "info2")
+        bulbs = { left: bulbAt(62, 150), right: bulbAt(238, 150), top: bulbAt(150, 62), bottom: bulbAt(150, 242) }
+    return {
+        numerals: numerals,
+        far: l === "info1" || l === "info2",
+        window: l === "date" ? box(291.66, 175, 52, 35) : null,
+        bulbs: bulbs
+    }
+}
+// PilotTextElement: 1 and 2 turn along the radius, 4, 5, 7 and 8 have their tops to the middle, 10 and 11 along the
+// radius again; 12, 3, 6 and 9 stay upright (degrees, clockwise)
+function pilotTurn(n) {
+    if (n === 1 || n === 2)
+        return n * 30
+    if (n === 4 || n === 5 || n === 7 || n === 8)
+        return (n - 6) * 30
+    if (n === 10 || n === 11)
+        return n * 30 - 360
+    return 0
+}
+var PILOT = {
+    // the large numerals (goj f: 33 units of a wide Google Sans, wght 350, wdth 240 (the axis stops at 125), centred on
+    // an ellipse of 63 by 62 units): the preview's digits are 47 px tall with 6 px stems, "2" 39 px wide. Roboto Regular
+    // 65 px (46.8 px digits, 6 px stems), digit by digit to stock's places and widths (EosNumeral, GS_DIGITS.pilotLarge)
+    large: { size: 65, rx: 126, ry: 124 },
+    // the small ones (goj g: 20 units, wght 600, wdth 110, on a circle of 66 units; Info: an ellipse of 75 by 74 units):
+    // 28.5 px digits with 5 px stems; Roboto Medium 40 px (28.8 px digits, GS_DIGITS.pilotSmall)
+    small: { size: 40, rx: 132, ry: 132, farRx: 150, farRy: 148 },
+    // the date (goi.b 145.83,87.5-171.83,105 units, StandardDateElement): a 3 px outline in the colour on the box's edge
+    // (the preview: outer corners 6 px), the day in two white digits 17 px tall (12 units, wght 600, wdth 125): Roboto
+    // Bold 24 px (GS_DIGITS.date)
+    window: { stroke: 3, radius: 6, size: 24 },
+    // the hour hand (glx 16, 17): a capsule 30 px wide from 15 px behind the middle to 115 px, a 3 px outline in the
+    // colour, the inside black at 40 % (the preview)
+    hour: { length: 100, width: 30, stroke: 3, inside: 0.4 },
+    // Dots (tickstyle_dots, tinted with the colour, measured): a 2 px tick each minute (r 180.5-188.2), a 4 px bar with
+    // round ends at the eight hours between the quarters (r 172.7-188.5), a 14 px dot at the quarters (on r 181.3)
+    dots: { minute: [180.5, 188.2], minuteWidth: 2, hour: [172.7, 188.5], hourWidth: 4, dot: 14, dotRadius: 181.3 },
+    // Dashes (tickstyle_dashes): the same ticks, a 4 px bar at every hour (r 168.7-188.4)
+    dashes: { minute: [180.5, 188.2], minuteWidth: 2, hour: [168.7, 188.4], hourWidth: 4 }
+}
+
+/* Pacific (A-10; watch_face_pacific.xml, PacificWatchFaceService; RWF gmq 13-20, goa 0-4, gns, gnv to gny (the
+ * elements each layout enables and their states), gob the boxes; pacific_indices.png and the vector drawables
+ * pacific_indices_*.xml, measured; preview_pacific.png): a diver's analog face. A ring of ticks in the colour (the
+ * minutes at half), the hour indices in the colour (a rounded triangle at 12, capsules at 3, 6, 9, round markers at the
+ * other hours at 30 %), Analog's hands. Color: the 35, default Ocean (index 28); Layout Markers (default), Date,
+ * Numerals I (12 and 6 as numerals), Numerals II (small numerals where the markers were), Info (bulbs left and right,
+ * larger markers, 12 and 6 numerals); Seconds on; no Styles. */
+var PACIFIC_LAYOUTS = ["markers", "date", "numerals1", "numerals2", "info"]
+var PACIFIC_LAYOUT_NAMES = ["Markers", "Date", "Numerals I", "Numerals II", "Info"]
+function pacific(layout) {
+    var l = PACIFIC_LAYOUTS.indexOf(layout) >= 0 ? layout : "markers"
+    // what each layout enables (gnv 12, gnx 12, gny 12, gnw 5, gnv 6): the triangle and the bar at 6 (rect-tb), the
+    // bars at 3 and 9 (rect-lr; Date: 9 alone, rect-left), the small or the large round markers, the numerals 12 and 6
+    // (text-medium), the small numerals (text-small), the date (date-digits)
+    var tb = l === "markers" || l === "date" || l === "numerals2"
+    var bars = []
+    if (l === "markers" || l === "numerals1" || l === "numerals2")
+        bars = [3, 9]
+    else if (l === "date")
+        bars = [9]
+    if (tb)
+        bars = bars.concat([6])
+    return {
+        triangle: tb,
+        bars: bars,
+        markers: l === "info" ? "large" : l === "numerals2" ? "" : "small",
+        medium: l === "numerals1" || l === "info",
+        small: l === "numerals2",
+        window: l === "date" ? box(291.66, 175, 52, 35) : null,
+        // Info: Left 24,77 and Right 126,77 units (Weather, Date and month)
+        bulbs: l === "info" ? { left: bulbAt(48, 154), right: bulbAt(252, 154) } : null
+    }
+}
+// the round markers' hours
+var PACIFIC_MARKER_HOURS = [1, 2, 4, 5, 7, 8, 10, 11]
+var PACIFIC = {
+    // pacific_indices.png (tinted with the colour): a 3.3 px tick at the hours (r 173-191) and, at half alpha, at the
+    // minutes (r 182-191)
+    ticks: { hour: [173, 191], minute: [182, 191], width: 3.3, minuteAlpha: 0.5 },
+    // the vector indices (193 units drawn on the 192-unit face: 1.99 px a unit), about the art's middle: the capsules
+    // 12.8 units across from 49.1 to 74.1 units out (25.5 px, r 97.7-147.4); the triangle at 12, its corners rounded
+    // by 3.43 units: the top edge 72.4 units above the middle, 30.1 units wide, the point 49.3 units above it
+    bar: { inner: 97.7, outer: 147.4, width: 25.5 },
+    triangle: { top: 144.05, tip: 98.03, half: 30.1, radius: 6.82 },
+    // the round markers at 30 % (fillAlpha 0.3): small, r 14.1 px on r 133.3 (Markers, Date, Numerals I); large,
+    // r 16.4 px on r 153.6 (Info)
+    markers: { small: { r: 14.13, at: 133.27 }, large: { r: 16.41, at: 153.6 }, alpha: 0.3 },
+    // always-on (the *_ambient drawables): the triangle and the capsules as a 1.5-unit outline (3 px) with the inside at
+    // 30 %, their outer edge where the shapes' was
+    outline: { stroke: 2.98, alpha: 0.3 },
+    // Numerals I and Info: 12 and 6 (text-medium, 32 units of wght 450, wdth 120, centred in gob.a and gob.b: 45.6 px
+    // digits, 7 px stems): Roboto Medium 63 px
+    medium: { size: 63, at: { "12": [191.84, 48.0], "6": [192.38, 313.0] } },
+    // Numerals II: the others (text-small, 26 units of wght 600, wdth 125, centred in gob.c to gob.j: 37 px digits,
+    // 7 px stems): Roboto Bold 51 px
+    small: { size: 51, at: { "1": [273.84, 61.82], "2": [324.34, 119.82], "4": [323.34, 263.82], "5": [273.84, 319.82],
+                             "7": [113.84, 319.82], "8": [59.84, 263.82], "10": [70.84, 119.82], "11": [113.84, 61.82] } },
+    // Date: Pilot's window (gob.k = goi.b; StandardDateElement)
+    window: { stroke: 3, radius: 6, size: 24 },
+    // always-on the hour hand is its outline (gly 11: 1.5 units; the fill at opacity 0, gla 17)
+    hourOutline: 3
+}
+// the rounded triangle at 12, `inset` px inside its edge: the path's points about the face's middle (px) and its
+// corners' radius. Corners A (top left), B (top right), C (the point); each corner is an arc of the radius between the
+// points where it meets the edges (Shape: start at a, line to b, arc to c, line to d, arc to e, line to f, arc to a)
+function pacificTriangle(inset) {
+    var g = PACIFIC.triangle
+    var A = [-g.half, -g.top], B = [g.half, -g.top], C = [0, -g.tip]
+    // the incentre and inradius: an inset triangle is this one scaled about it
+    var a = Math.hypot(C[0] - B[0], C[1] - B[1]), b = Math.hypot(A[0] - C[0], A[1] - C[1]), c = B[0] - A[0]
+    var I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)]
+    var rho = I[1] - A[1]
+    var d = inset || 0
+    var s = (rho - d) / rho
+    function sc(p) { return [I[0] + (p[0] - I[0]) * s, I[1] + (p[1] - I[1]) * s] }
+    A = sc(A); B = sc(B); C = sc(C)
+    var r = Math.max(0.1, g.radius - d)
+    function unit(p, q) { var l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l] }
+    function along(p, u, t) { return [p[0] + u[0] * t, p[1] + u[1] * t] }
+    // half the interior angles (at the point, at the top corners) and the arcs' tangent points' distances from the corners
+    var hc = Math.atan2(B[0] - C[0], C[1] - B[1])
+    var ht = (Math.PI / 2 - hc) / 2
+    var dc = r / Math.tan(hc), dt = r / Math.tan(ht)
+    var uAB = unit(A, B), uBC = unit(B, C), uCA = unit(C, A)
+    return {
+        r: r,
+        pts: [along(A, uAB, dt), along(B, uAB, -dt), along(B, uBC, dt), along(C, uBC, -dc), along(C, uCA, dc), along(A, uCA, -dt)]
+    }
+}
+
+/* Abstract (A-10; watch_face_abstract.xml, AbstractWatchFaceService; RWF gik 0-2, the hands gma c, d, g and j (glx 5,
+ * 11, 12, 15, 20), fua 16-17 (the styles: glq a, l); preview_abstract.png): the time as three shapes. Analog's bar in
+ * the colour for the hour, a short white capsule floating near the rim for the minute, a dot going round near the rim in
+ * the colour's dark tone for the seconds; no hands' middle. Color: the long list of 51, default Charcoal (index 50);
+ * Styles None (default), Numerals (tickstyle_numerals_iv, untinted); one bulb (Center, empty by default); Seconds on. */
+var ABSTRACT_STYLES = ["none", "numerals"]
+var ABSTRACT_STYLE_NAMES = ["None", "Numerals"]
+var ABSTRACT = {
+    // the slot (Center 74.5,120-117.5,163 units), no source by default (stock: no primary or secondary)
+    bulb: box(149, 240, 86, 86),
+    // the minute (glx 11, 20: 6.11 units across, from 59 to 81.57 units out, round ends; the preview: 12.2 px, r 118-163)
+    minute: { from: 118, to: 163.14, width: 12.22 },
+    // the seconds (glx 15: at 88.25 units; the preview: a 23 px dot on r 176.4)
+    second: { at: 176.5, d: 23 },
+    // Numerals (tickstyle_numerals_iv, measured): 1 ... 12 upright in #BDC1C6, 16.5 px digits (Roboto Medium 23 px), the
+    // middles of their ink (1 first)
+    numerals: { size: 23, color: "#bdc1c6",
+                at: [[279.5, 40], [343.5, 104.5], [367.5, 191], [343.5, 281], [279.5, 341.5], [192.5, 369.5],
+                     [105.5, 341.5], [41, 281], [17, 190.5], [48, 105], [106, 40], [193, 16.5]] }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 
