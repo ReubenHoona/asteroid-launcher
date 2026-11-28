@@ -2319,10 +2319,6 @@ trong %1 giây để</translation>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
-    </message>
     <message id="id-tile-no-data">
         <source>No data</source>
         <translation>Không có dữ liệu</translation>

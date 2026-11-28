@@ -2344,10 +2344,6 @@ durante %1 segundos para</translation>
         <source>%1%</source>
         <translation>%1 %</translation>
     </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
-    </message>
     <message id="id-tile-no-data">
         <source>No data</source>
         <translation>Sin datos</translation>

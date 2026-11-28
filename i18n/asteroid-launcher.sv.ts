@@ -1939,10 +1939,6 @@ Endast utvalda personer och appar kan nå dig.</translation>
         <source>Floors</source>
         <translation>Våningar</translation>
     </message>
-    <message id="id-goal-azm">
-        <source>Active Zone Min</source>
-        <translation>Active Zone Min</translation>
-    </message>
     <message id="id-goal-hourly">
         <source>Hourly Activity</source>
         <translation>Timaktivitet</translation>
@@ -2322,10 +2318,6 @@ i %1 sekunder för att</translation>
     <message id="id-tile-percent">
         <source>%1%</source>
         <translation>%1 %</translation>
-    </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
     </message>
     <message id="id-tile-no-data">
         <source>No data</source>

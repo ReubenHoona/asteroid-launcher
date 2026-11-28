@@ -2177,10 +2177,6 @@ tässä tunnissa</numerusform>
         <source>Set a 5 minute timer</source>
         <translation>Aseta viiden minuutin ajastin</translation>
     </message>
-    <message id="id-tile-offer-alarm">
-        <source>Set an alarm for 7 am</source>
-        <translation>Set an alarm for 7 am</translation>
-    </message>
     <message id="id-tile-offer-message">
         <source>Send a message</source>
         <translation>Lähetä viesti</translation>
@@ -2308,10 +2304,6 @@ tässä tunnissa</numerusform>
     <message id="id-tile-percent">
         <source>%1%</source>
         <translation>%1 %</translation>
-    </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
     </message>
     <message id="id-tile-no-data">
         <source>No data</source>

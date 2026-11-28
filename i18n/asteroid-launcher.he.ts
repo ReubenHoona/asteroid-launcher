@@ -2189,11 +2189,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-tile-offer-timer">
         <source>Set a 5 minute timer</source>
-        <translation>Set a 5 minute timer</translation>
-    </message>
-    <message id="id-tile-offer-alarm">
-        <source>Set an alarm for 7 am</source>
-        <translation>Set an alarm for 7 am</translation>
+        <translation>הגדרת טיימר ל-5 דקות</translation>
     </message>
     <message id="id-tile-offer-message">
         <source>Send a message</source>
@@ -2322,10 +2318,6 @@ for %1 seconds to</source>
     <message id="id-tile-percent">
         <source>%1%</source>
         <translation>‎%1%‎‎</translation>
-    </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
     </message>
     <message id="id-tile-no-data">
         <source>No data</source>

@@ -2330,10 +2330,6 @@ for %1 seconds to</source>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>%1명 이상</translation>
-    </message>
     <message id="id-tile-no-data">
         <source>No data</source>
         <translation>데이터 없음</translation>

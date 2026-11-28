@@ -2331,10 +2331,6 @@ for %1 seconds to</source>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
-    <message id="id-tile-plus">
-        <source>+%1</source>
-        <translation>+%1</translation>
-    </message>
     <message id="id-tile-no-data">
         <source>No data</source>
         <translation>沒有數據連線</translation>
