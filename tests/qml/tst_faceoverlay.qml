@@ -324,7 +324,7 @@ Item {
             tryCompare(icon.replaceAnim, "running", false, 2000)
             compare(icon.crossIcon.visible, false)
             compare(icon.mainIcon.opacity, 1)
-            compare(icon.description, "Airplane mode on")
+            compare(icon.description, qsTrId("id-status-airplane"))
             // the slot goes: the glyph stays while it shrinks
             row.statusKey = ""
             compare(icon.shownKey, "airplane")

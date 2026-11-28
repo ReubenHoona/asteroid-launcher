@@ -136,8 +136,8 @@ Item {
             tryCompare(hr.dialog, "alpha", 1)
             compare(find(hr, "hrAlertTitle").text, "High heart rate")
             compare(find(hr, "hrAlertBpm").text, "128 bpm")
-            compare(find(hr, "hrAlertDetail").text, "Your heart rate rose above 120 bpm while you appeared to be inactive from "
-                    + TimeFormat.time(new Date(2026, 10, 25, 9, 40)) + " - " + TimeFormat.time(new Date(2026, 10, 25, 9, 50)) + ".")
+            compare(find(hr, "hrAlertDetail").text, qsTrId("id-hralert-high-detail").arg(120)
+                    .arg(TimeFormat.time(new Date(2026, 10, 25, 9, 40))).arg(TimeFormat.time(new Date(2026, 10, 25, 9, 50))))
             verify(find(hr, "hrAlertPlus").visible)
             verify(find(hr, "hrAlertIcon").visible)
             // the order of stock's list: icon, title, bpm, detail, top to bottom, centred

@@ -230,7 +230,7 @@ Item {
         function test_03_dont_show_again() {
             var t = tile("cinemaToggle")
             tap(t)
-            compare(alert().title, "Turn on Theater mode?")
+            compare(alert().title, qsTrId("id-theater-confirm-title"))
             var cb = find(alert(), "modeDialogDontShow")
             wait(250)
             cb.clicked(null)
