@@ -24,6 +24,7 @@ set(SRC
 	facepreviews.cpp
 	wristorientation.cpp
 	worldzones.cpp
+	locationtimezone.cpp
 	eoslayout.c)
 set(HEADERS
 	applauncherbackground.h
@@ -54,6 +55,7 @@ set(HEADERS
 	facepreviews.h
 	wristorientation.h
 	worldzones.h
+	locationtimezone.h
 	eoshubdigits.h
 	eoslayout.h)
 
@@ -110,6 +112,7 @@ set(QML_FILES
 	qml/notifications/NotificationText.qml
 	qml/notifications/NotificationPicture.qml
 	qml/notifications/NotificationConversation.qml
+	qml/notifications/NotificationMessageHeader.qml
 	qml/notifications/NotificationBlockingMenu.qml
 	qml/tiles/TileBase.qml
 	qml/tiles/TileCard.qml
@@ -353,6 +356,7 @@ set_source_files_properties(qml/notifications/NotificationCard.qml      PROPERTI
 set_source_files_properties(qml/notifications/NotificationText.qml      PROPERTIES QT_RESOURCE_ALIAS NotificationText.qml)
 set_source_files_properties(qml/notifications/NotificationPicture.qml   PROPERTIES QT_RESOURCE_ALIAS NotificationPicture.qml)
 set_source_files_properties(qml/notifications/NotificationConversation.qml PROPERTIES QT_RESOURCE_ALIAS NotificationConversation.qml)
+set_source_files_properties(qml/notifications/NotificationMessageHeader.qml PROPERTIES QT_RESOURCE_ALIAS NotificationMessageHeader.qml)
 set_source_files_properties(qml/notifications/NotificationBlockingMenu.qml PROPERTIES QT_RESOURCE_ALIAS NotificationBlockingMenu.qml)
 set_source_files_properties(qml/tiles/TileBase.qml                   PROPERTIES QT_RESOURCE_ALIAS tiles/TileBase.qml)
 set_source_files_properties(qml/tiles/TileCard.qml                        PROPERTIES QT_RESOURCE_ALIAS tiles/TileCard.qml)
