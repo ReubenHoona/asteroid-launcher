@@ -1050,15 +1050,24 @@ bool HubOffload::build(QQuickItem *face, QQuickItem *hour, QQuickItem *minute, b
             const QString h = QStringLiteral(EL_EXPR_HOUR12);
             const QString one = QString("(%1 > 9)").arg(h), two = QString("(%1 < 10)").arg(h);
             const int len = text.size();
-            const QPointF other = probe(it, (3 - len) * step + padL + padR, others, &hourWidthMoves);
+            bool moves = false;
+            const QPointF other = probe(it, (3 - len) * step + padL + padR, others, &moves);
+            hourWidthMoves |= moves;
             if (it->mapToScene(QPointF(0, 0)) != here || it->width() != it->implicitWidth()) {
                 *why = "the hour did not go back to its place";
                 return false;
             }
-            variants << Variant{ 1, len == 1 ? here : other, { { h, 1, 9, one } } };
-            variants << Variant{ 2, len == 2 ? here : other,
-                                 { { QStringLiteral("1"), 1, 1, two },
-                                   { QString("(%1%10)").arg(h), 0, 2, two } } };
+            // When other items move with the hour's width (a centred "h:mm" row: Utility, Large Scale, Adventure,
+            // whose colon is in the background), the layout ends at the next change of the digit count
+            // (validUntil) and the hub never shows the other hour string: only the one on screen. Its cells would
+            // lie on the colon where the face has it now, which the background keeps, and the layout was refused
+            // for every one-digit hour (1:00 to 9:59 in 12 h drawn by the AP).
+            if (!moves || len == 1)
+                variants << Variant{ 1, len == 1 ? here : other, { { h, 1, 9, one } } };
+            if (!moves || len == 2)
+                variants << Variant{ 2, len == 2 ? here : other,
+                                     { { QStringLiteral("1"), 1, 1, two },
+                                       { QString("(%1%10)").arg(h), 0, 2, two } } };
         }
         for (const Variant &v : variants) {
             Line l;

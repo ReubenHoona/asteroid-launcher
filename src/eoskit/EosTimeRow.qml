@@ -38,10 +38,15 @@ Item {
     readonly property Item hourItem: hours
     readonly property Item minuteItem: minutes
 
-    Row {
+    // the three in a group centred in the box, joined by anchors (not a Row: a Row places its children at the next
+    // polish, and the sensor hub's probe of a one-digit hour (huboffload.cpp probe) must see the colon and the
+    // minutes move with the hour's width at once)
+    Item {
         id: group
         anchors.horizontalCenter: parent.horizontalCenter
         y: Kit.digitTop(row.height / 2, row.px)
+        width: hours.width + colon.width + minutes.width
+        height: hours.height
         EosNumber {
             id: hours
             text: row.owner ? row.owner.hourStr : "10"
@@ -56,6 +61,7 @@ Item {
         }
         EosNumber {
             id: colon
+            anchors.left: hours.right
             text: ":"
             pixelSize: row.px
             bold: row.bold
@@ -67,6 +73,7 @@ Item {
         }
         EosNumber {
             id: minutes
+            anchors.left: colon.right
             text: row.owner ? row.owner.minuteStr : "08"
             hubName: row.hub ? "eosHubMinute" : ""
             pixelSize: row.px

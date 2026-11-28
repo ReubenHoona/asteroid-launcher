@@ -10,7 +10,9 @@
  *  - Large Scale on its Spring default (022-large) and Everyday Big (020-stacked, 172 px) as the faces with the
  *    biggest digits before it;
  *  - Adventure (R6 A-08, 030-adventure.qml): its digital layouts in 12 h and 24 h and two colourways; its analog
- *    layouts make no layout (the AP draws them).
+ *    layouts make no layout (the AP draws them);
+ *  - a one-digit hour in 12 h on the centred "h:mm" rows (Adventure, Utility, Large Scale): a layout of the hour on
+ *    screen (R6; it was refused, so the AP drew 1:00 to 9:59).
  * Software Qt Quick in an offscreen window; the compositor is a stand-in (tests/stubs/lipstickcompositor.h).
  *   QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software ./tst_huboffload_faces
  */
@@ -186,15 +188,25 @@ int main(int argc, char **argv)
     Built g = build(&engine, adv, 10, 9, true);
     CHECK(g.ok && g.layouts == 1);
     CHECK(g.hourText == QStringLiteral("10") && g.minuteText == QStringLiteral("09"));
-    CHECK(g.sprites == 5);
+    // the row is centred, so the colon moves with the hour's digit count: only the hour shown now (the layout ends
+    // at the next count change), two hour sprites and two minute ones
+    CHECK(g.sprites == 4);
     CHECK(g.atlasKb > 0 && g.atlasKb <= 384);
     CHECK(g.hourColor == QColor(QStringLiteral("#ff7572")) && g.minuteColor == QColor(QStringLiteral("#ff7572")));
     Built h = build(&engine, adv, 18, 33, false, QStringLiteral("({ layout: \"digital\" })"));
     CHECK(h.ok && h.layouts == 1);
     CHECK(h.hourText == QStringLiteral("18") && h.sprites == 4);
-    Built i = build(&engine, adv, 10, 9, true, QStringLiteral("({ color: \"lime\" })"));
+    // a one-digit hour in 12 h: its own layout (before R6 every centred "h:mm" row was refused there: the two-digit
+    // hour's cells lay on the moved colon), one hour sprite
+    Built i = build(&engine, adv, 6, 33, true, QStringLiteral("({ color: \"lime\" })"));
     CHECK(i.ok && i.layouts == 1);
+    CHECK(i.hourText == QStringLiteral("6") && i.sprites == 3);
     CHECK(i.hourColor == QColor(QStringLiteral("#e6ff7b")));
+    // the same for Utility (Modular I) and Large Scale, the other centred rows
+    Built u = build(&engine, QStringLiteral("018-modular.qml"), 6, 33, true);
+    CHECK(u.ok && u.layouts == 1 && u.sprites == 3);
+    Built v = build(&engine, QStringLiteral("022-large.qml"), 6, 33, true);
+    CHECK(v.ok && v.layouts == 1 && v.sprites == 3);
     Built j = build(&engine, adv, 10, 9, true, QStringLiteral("({ layout: \"analog-max\" })"));
     CHECK(!j.ok && j.layouts == 0 && j.hourText.isEmpty());
 

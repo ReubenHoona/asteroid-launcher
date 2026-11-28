@@ -32,7 +32,9 @@ Item {
     property string family: Kit.FONT
     property int horizontalAlignment: Text.AlignHCenter
 
-    implicitWidth: ambientText.implicitWidth
+    // the always-on text's width (its implicit width, unless the sensor hub's probe sets another: huboffload.cpp
+    // probe, so a row of these moves as the hub's one-digit hour would move it)
+    implicitWidth: ambientText.width
     implicitHeight: ambientText.implicitHeight
     width: implicitWidth
     height: implicitHeight
