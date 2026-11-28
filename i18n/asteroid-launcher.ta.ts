@@ -2440,5 +2440,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>24 மணிநேரத்திற்குப் பிறகு அரங்குப் பயன்முறை முடக்கப்பட்டது</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>பட்டன்</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>மாற்றுதல்</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>செக்பாக்ஸ்</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>ரேடியோ பட்டன்</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>ஸ்லைடர்</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>தலைப்பு</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>படம்</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>திருத்துதல் பெட்டி</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>இணைப்பு</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>பிரிவு</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>செயல்நிலைப் பட்டி</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>கீழ் தோன்றுதல் பட்டி</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>ஆன்</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>ஆஃப்</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>தேர்வுசெய்யப்பட்டுள்ளது</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>தேர்வுசெய்யப்படவில்லை</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>தேர்ந்தெடுக்கப்பட்டது</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>முடக்கப்பட்டது</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>லேபிளிடப்படாதது</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 சதவீதம்</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>வரைபடத்தில் தேடு</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>பிழை அறிக்கை</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
 </context>
 </TS>

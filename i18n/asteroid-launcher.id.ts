@@ -2847,5 +2847,119 @@ selama %1 detik untuk</translation>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>Selamat pagi! Berikut rangkuman aktivitas Anda hari ini.</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Tombol</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Alihkan</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Kotak centang</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Tombol pilihan</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Penggeser</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Judul</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Gambar</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Kotak edit</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Tab</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Bilah kemajuan</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Daftar drop-down</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>aktif</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>nonaktif</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>dicentang</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>tidak dicentang</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>dipilih</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>dinonaktifkan</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Tak berlabel</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 persen</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Telusuri di Maps</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>Beban Kardio</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Laporan bug</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>Kardio mingguan</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+%1 Hari ini</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>Melakukan kalibrasi</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>Lihat beban target setelah %n hari</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 dari %2</translation>
+    </message>
 </context>
 </TS>

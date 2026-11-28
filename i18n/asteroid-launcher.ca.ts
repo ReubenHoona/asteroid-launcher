@@ -2287,5 +2287,97 @@ durant %1 segons per</translation>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>El mode de cinema es desactiva després de 24 hores</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Botó</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Interruptor</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Casella de selecció</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Botó d&apos;opció</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Control lliscant</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Encapçalament</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Imatge</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Quadre d&apos;edició</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Enllaç</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Pestanya</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Barra de progrés</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Llista desplegable</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>activat</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>desactivat</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>marcat</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>no marcat</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>seleccionat</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>desactivat</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Sense etiquetar</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 per cent</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Cerca mapes</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Informe d&apos;error</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
 </context>
 </TS>

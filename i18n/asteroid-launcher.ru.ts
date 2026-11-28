@@ -2832,5 +2832,121 @@ for %1 seconds to</source>
         <source>Start your day</source>
         <translation>Начните день с пользой!</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Кнопка</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Переключатель</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Флажок</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Переключатель</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Ползунок</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Заголовок.</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Изображение</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Окно редактирования</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Ссылка</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Вкладка</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Индикатор выполнения</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Раскрывающееся меню</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>включено</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>отключено</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>выбрано</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>не выбрано</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>выбрано</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>отключено.</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Без ярлыка</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 %</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Поиск на Картах</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>Кардионагрузка</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Отчет об ошибке</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>Кардио за неделю</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+%1 сегодня</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>Калибровка…</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>Вы узнаете цель по нагрузке через %n день.</numerusform>
+            <numerusform>Вы узнаете цель по нагрузке через %n дня.</numerusform>
+            <numerusform>Вы узнаете цель по нагрузке через %n дней.</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 из %2</translation>
+    </message>
 </context>
 </TS>

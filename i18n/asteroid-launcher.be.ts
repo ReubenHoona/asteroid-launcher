@@ -2445,5 +2445,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>Рэжым тэатра выключаецца праз 24 гадзіны</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Кнопка</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Пераключальнік</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Поле для птушкі</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Кнопка-пераключальнік</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Паўзунок</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Загаловак</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Відарыс</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Поле рэдагавання</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Звязаць</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Укладка</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Індыкатар стану</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Выпадны спіс</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>уключаны</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>адключаны</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>выбрана</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>не выбрана</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>выбраны</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>адключана</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Без меткі</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>Працэнтаў: %1</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Шукаць на картах</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Справаздача</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 з %2</translation>
+    </message>
 </context>
 </TS>

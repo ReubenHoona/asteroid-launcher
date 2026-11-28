@@ -2853,5 +2853,121 @@ po dobu %1 sekund</translation>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>Dobré ráno! Tady je přehled toho, co vás dnes čeká.</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Tlačítko</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Přepnout</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Zaškrtávací políčko</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Přepínací políčko</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Posuvník</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Nadpis</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Obrázek</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Textové pole</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Odkaz</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Karta</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Ukazatel postupu</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Rozbalovací seznam</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>zapnuto</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>vypnuto</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>zaškrtnuto</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>nezaškrtnuto</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>vybráno</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>deaktivováno</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Bez popisku</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 procent</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Hledat v Mapách</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>Kardio zátěž</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Hlášení chyb</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>Týdenní kardio</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+%1 dnes</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>Probíhá kalibrace</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>Cílová zátěž bude k dispozici za %n den</numerusform>
+            <numerusform>Cílová zátěž bude k dispozici za %n dny</numerusform>
+            <numerusform>Cílová zátěž bude k dispozici za %n dní</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 z %2</translation>
+    </message>
 </context>
 </TS>

@@ -2847,5 +2847,119 @@ for %1 seconds to</source>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>早安！以下是今日狀態概況</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>按鈕</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>切換鈕</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>核取方塊</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>圓形按鈕</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>滑桿</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>標題</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>圖片</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>編輯方塊</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>連結</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Tab 鍵</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>進度列</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>下拉式選單</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>開啟</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>關閉</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>已勾選</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>未勾選</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>已選取</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>已停用</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>沒有名稱</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>百分之 %1</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>搜尋地圖</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>心肺負荷</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>錯誤報告</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>每週有氧訓練</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>本日進度 +%1</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>校準中</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>%n 天後才能查看心肺負荷目標</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>第 %1，共 %2</translation>
+    </message>
 </context>
 </TS>

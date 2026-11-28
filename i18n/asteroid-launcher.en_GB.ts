@@ -3509,7 +3509,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-tile-label-cardio-load">
         <source>Cardio Load</source>
-        <translation>Cardio Load</translation>
+        <translation>Cardio load</translation>
     </message>
     <message id="id-tile-weekly-cardio">
         <source>Weekly cardio</source>
@@ -3517,7 +3517,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-tile-cardio-today">
         <source>+%1 Today</source>
-        <translation>+%1 Today</translation>
+        <translation>+%1 today</translation>
     </message>
     <message id="id-tile-cardio-calibrating">
         <source>Calibrating</source>
@@ -3552,7 +3552,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-sr-role-checkbox">
         <source>Check box</source>
-        <translation>Check box</translation>
+        <translation>Tick box</translation>
     </message>
     <message id="id-sr-role-radio">
         <source>Radio button</source>
@@ -3588,7 +3588,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-sr-role-dropdown">
         <source>Drop down list</source>
-        <translation>Drop down list</translation>
+        <translation>Drop-down menu</translation>
     </message>
     <message id="id-sr-state-on">
         <source>on</source>
@@ -3600,11 +3600,11 @@ for %1 seconds to</translation>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>checked</translation>
+        <translation>ticked</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>not checked</translation>
+        <translation>not ticked</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -3620,7 +3620,7 @@ for %1 seconds to</translation>
     </message>
     <message id="id-sr-percent">
         <source>%1 percent</source>
-        <translation>%1 percent</translation>
+        <translation>%1 per cent</translation>
     </message>
     <message id="id-sr-on">
         <source>Screen reader on</source>

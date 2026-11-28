@@ -2852,5 +2852,120 @@ pendant %1 secondes pour</translation>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>Bonjour ! Voici le programme de votre journée.</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>Bouton</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Changer</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>Case à cocher</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>Case d&apos;option</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>Curseur</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>Titre</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>Zone d&apos;édition</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>Lien</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>Onglet</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>Barre de progression</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>Liste déroulante</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>activé</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>désactivé</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>coché</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>non coché</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>sélectionné</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>désactivé</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>Sans libellé</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 pour cent</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Rechercher sur la carte</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>Charge cardiaque</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>Rapport de bug</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>Cardio hebdomadaire</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+ %1 aujourd&apos;hui</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>Calibrage…</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>Voir la charge cible dans %n jour</numerusform>
+            <numerusform>Voir la charge cible dans %n jours</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 sur %2</translation>
+    </message>
 </context>
 </TS>

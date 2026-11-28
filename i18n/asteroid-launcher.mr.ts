@@ -2446,5 +2446,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>थिएटर मोड २४ तासांनंतर बंद होतो</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>बटण</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>स्विच</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>चेक बॉक्स</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>रेडिओ बटण</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>स्लायडर</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>शीर्षक</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>इमेज</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>संपादन बॉक्स</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>लिंक</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>टॅब</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>प्रगती बार</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>ड्रॉप डाउन सूची</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>सुरू</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>बंद</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>खूण केली आहे</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>खूण केली नाही</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>निवडला</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>अक्षम केलेले</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>लेबल न केलेला</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 टक्के</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>नकाशे शोधा</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>बग रिपोर्ट</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%2 पैकी %1</translation>
+    </message>
 </context>
 </TS>

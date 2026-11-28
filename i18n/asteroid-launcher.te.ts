@@ -2288,5 +2288,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>థియేటర్ మోడ్ 24 గంటల తర్వాత ఆఫ్ చేయబడుతుంది</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>బటన్</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>Switch</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>చెక్ బాక్స్‌</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>రేడియో బటన్</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>స్లయిడర్</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>ముఖ్య శీర్షిక</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>ఇమేజ్</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>ఎడిట్ బాక్స్</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>లింక్</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>ట్యాబ్</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>ప్రోగ్రెస్ బార్</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>డ్రాప్ డౌన్ లిస్ట్‌</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>ఆన్‌లో ఉంది</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>ఆఫ్</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>ఎంచుకోబడింది</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>ఎంచుకోబడలేదు</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>ఎంచుకోబడింది</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>నిలిపివేయబడింది</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>లేబుల్ చేయబడలేదు</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 శాతం</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Mapsలో వెతకండి</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>బగ్ రిపోర్ట్‌</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%2లో %1</translation>
+    </message>
 </context>
 </TS>

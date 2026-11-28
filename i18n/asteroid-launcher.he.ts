@@ -2835,5 +2835,120 @@ for %1 seconds to</source>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>בוקר טוב! כך נראה היום שלך עד עכשיו.</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>כפתור</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>מתג</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>תיבת סימון</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>כפתור בחירה</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>פס הזזה</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>כותרת</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>תמונה</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>תיבת עריכה</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>קישור</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>כרטיסייה</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>סרגל התקדמות</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>רשימה נפתחת</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>פועל</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>כבוי</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>התיבה מסומנת</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>התיבה לא מסומנת</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>נבחר</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>מושבת</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>ללא תווית</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>‫%1 אחוזים</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>חיפוש במפות</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>עומס אירובי</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>דוח איתור באגים</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>פעילות אירובית שבועית</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>‫+%1 היום</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>מתבצע כיול</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>יעד העומס האירובי צפוי בעוד %n ימים</numerusform>
+            <numerusform>יעד העומס האירובי צפוי בעוד %n ימים</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 מתוך %2</translation>
+    </message>
 </context>
 </TS>

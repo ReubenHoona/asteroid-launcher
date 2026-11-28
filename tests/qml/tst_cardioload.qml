@@ -144,7 +144,7 @@ Item {
             compare(t.title, "Weekly cardio")
             compare(find(t, "cardioValue").text, "69%")
             compare(find(t, "cardioSubtitle").text, "250 of 364")
-            compare(t.bottomLabel, "+45 Today")
+            compare(t.bottomLabel, qsTrId("id-tile-cardio-today").arg("45"))
             compare(t.bottomValue, "")
             compare(t.chipText, "", "no edge button")
             verify(find(t, "cardioRing").visible)
@@ -162,7 +162,7 @@ Item {
             cardio([30, -1, 45, 60, 20, 50, 70], 52)
             SensorlogdFixture.changed()
             tryCompare(find(t, "cardioSubtitle"), "text", "275 of 364")
-            compare(t.bottomLabel, "+70 Today")
+            compare(t.bottomLabel, qsTrId("id-tile-cardio-today").arg("70"))
         }
 
         function test_03_met_and_over() {

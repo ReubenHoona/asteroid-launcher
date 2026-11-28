@@ -2287,5 +2287,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>თეატრის რეჟიმი გამოირთვება 24 საათის შემდეგ</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>ღილაკი</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>გადართვა</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>მოსანიშნი ველი</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>რადიო ღილაკი</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>სლაიდერი</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>სათაური</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>სურათი</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>რედაქტირების ველი</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>მიბმა</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>ჩანართი</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>პროგრესის ზოლი</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>ჩამოსაშლელი სია</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>ჩართული</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>გამორთული</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>მონიშნული</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>არ არის მონიშნული</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>არჩეულია</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>გამორთულია</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>ულეიბლო</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 პროცენტი</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>Maps-ში ძიება</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>ხარვეზის ანგარიში</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%2-დან %1</translation>
+    </message>
 </context>
 </TS>

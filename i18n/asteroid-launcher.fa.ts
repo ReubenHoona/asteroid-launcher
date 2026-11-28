@@ -2442,5 +2442,97 @@ for %1 seconds to</source>
         <source>Theater mode is turned off after 24 hours</source>
         <translation>«حالت سینما» بعداز ۲۴ ساعت خاموش می‌شود</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>دکمه</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>کلید</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>چارگوش انتخاب</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>دکمه رادیویی</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>لغزنده</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>عنوان</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>تصویر</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>چارگوش ویرایش</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>پیوند</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>زبانه</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>نوار پیشرفت</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>فهرست کرکره‌ای</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>روشن</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>دارای علامت</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>بدون علامت</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>انتخاب شده</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>بدون برچسب</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>‫%1 درصد</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>جستجوی نقشه‌ها</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>گزارش اشکال</translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 از %2</translation>
+    </message>
 </context>
 </TS>

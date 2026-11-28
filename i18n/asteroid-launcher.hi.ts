@@ -2852,5 +2852,120 @@ for %1 seconds to</source>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>गुड मॉर्निंग! आपके दिन की शुरुआत इस तरह हो रही है.</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>बटन</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>स्विच करें</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>चेक बॉक्स</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>रेडियो बटन</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>स्लाइडर</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>टाइटल</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>इमेज</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>संपादन बॉक्स</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>लिंक</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>टैब</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>प्रगति बार</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>ड्रॉप डाउन सूची</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>चालू</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>बंद</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>सही का निशान लगाया गया</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>सही का निशान नहीं लगाया गया</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>चुना गया</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>अक्षम</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>लेबल नहीं किया गया</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 प्रतिशत</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>मैप पर खोजें</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>कार्डियो लोड</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>गड़बड़ी की रिपोर्ट</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>हर हफ़्ते की कार्डियो कसरत</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+%1 आज</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>कैलिब्रेट किया जा रहा है</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>कार्डियो लोड का टारगेट %n दिन में दिखेगा</numerusform>
+            <numerusform>कार्डियो लोड का टारगेट %n दिनों में दिखेगा</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%2 में से %1</translation>
+    </message>
 </context>
 </TS>

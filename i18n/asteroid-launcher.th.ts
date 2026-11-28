@@ -2835,5 +2835,119 @@ for %1 seconds to</source>
         <source>Good morning! Here’s how your day is shaping up.</source>
         <translation>สวัสดียามเช้า ภาพรวมประจำวันของคุณเป็นดังนี้</translation>
     </message>
+    <message id="id-sr-role-button">
+        <source>Button</source>
+        <translation>ปุ่ม</translation>
+    </message>
+    <message id="id-sr-role-switch">
+        <source>Switch</source>
+        <translation>เปลี่ยน</translation>
+    </message>
+    <message id="id-sr-role-checkbox">
+        <source>Check box</source>
+        <translation>ช่องทำเครื่องหมาย</translation>
+    </message>
+    <message id="id-sr-role-radio">
+        <source>Radio button</source>
+        <translation>ปุ่มตัวเลือก</translation>
+    </message>
+    <message id="id-sr-role-slider">
+        <source>Slider</source>
+        <translation>แถบเลื่อน</translation>
+    </message>
+    <message id="id-sr-role-heading">
+        <source>Heading</source>
+        <translation>ส่วนหัว</translation>
+    </message>
+    <message id="id-sr-role-image">
+        <source>Image</source>
+        <translation>รูปภาพ</translation>
+    </message>
+    <message id="id-sr-role-editbox">
+        <source>Edit box</source>
+        <translation>ช่องแก้ไข</translation>
+    </message>
+    <message id="id-sr-role-link">
+        <source>Link</source>
+        <translation>ลิงก์</translation>
+    </message>
+    <message id="id-sr-role-tab">
+        <source>Tab</source>
+        <translation>แท็บ</translation>
+    </message>
+    <message id="id-sr-role-progress">
+        <source>Progress bar</source>
+        <translation>แถบความคืบหน้า</translation>
+    </message>
+    <message id="id-sr-role-dropdown">
+        <source>Drop down list</source>
+        <translation>รายการแบบเลื่อนลง</translation>
+    </message>
+    <message id="id-sr-state-on">
+        <source>on</source>
+        <translation>เปิดอยู่</translation>
+    </message>
+    <message id="id-sr-state-off">
+        <source>off</source>
+        <translation>ปิดอยู่</translation>
+    </message>
+    <message id="id-sr-state-checked">
+        <source>checked</source>
+        <translation>เลือกแล้ว</translation>
+    </message>
+    <message id="id-sr-state-not-checked">
+        <source>not checked</source>
+        <translation>ยังไม่เลือก</translation>
+    </message>
+    <message id="id-sr-state-selected">
+        <source>selected</source>
+        <translation>เลือกไว้</translation>
+    </message>
+    <message id="id-sr-state-disabled">
+        <source>disabled</source>
+        <translation>ปิดอยู่</translation>
+    </message>
+    <message id="id-sr-unlabelled">
+        <source>Unlabelled</source>
+        <translation>ไม่มีป้ายกำกับ</translation>
+    </message>
+    <message id="id-sr-percent">
+        <source>%1 percent</source>
+        <translation>%1 เปอร์เซ็นต์</translation>
+    </message>
+    <message id="id-comp-search-maps">
+        <source>Search Maps</source>
+        <translation>ค้นหา Maps</translation>
+    </message>
+    <message id="id-tile-label-cardio-load">
+        <source>Cardio Load</source>
+        <translation>คาร์ดิโอโหลด</translation>
+    </message>
+    <message id="id-power-bug-report">
+        <source>Bug report</source>
+        <translation>รายงานข้อบกพร่อง</translation>
+    </message>
+    <message id="id-tile-weekly-cardio">
+        <source>Weekly cardio</source>
+        <translation>คาร์ดิโอรายสัปดาห์</translation>
+    </message>
+    <message id="id-tile-cardio-today">
+        <source>+%1 Today</source>
+        <translation>+%1 วันนี้</translation>
+    </message>
+    <message id="id-tile-cardio-calibrating">
+        <source>Calibrating</source>
+        <translation>กำลังปรับ</translation>
+    </message>
+    <message id="id-tile-cardio-target-in" numerus="yes">
+        <source>See target load in %n day(s)</source>
+        <translation>
+            <numerusform>รอดูโหลดเป้าหมายในอีก %n วัน</numerusform>
+        </translation>
+    </message>
+    <message id="id-tile-cardio-of">
+        <source>%1 of %2</source>
+        <translation>%1 จาก %2</translation>
+    </message>
 </context>
 </TS>
