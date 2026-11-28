@@ -571,8 +571,14 @@ Compositor {
         if (!w)
             return
         var moving = typeof transitions !== "undefined" && transitions !== null && transitions.windowMoving === true
-        if (Life.exitsWithMotion(topmostWindow === w, w.visible, displayIsOff || Lipstick.compositor.displayAmbient,
-                                 alertWindow === w, moving)) {
+        var why = Life.exitReason(topmostWindow === w, w.visible, displayIsOff || Lipstick.compositor.displayAmbient,
+                                  alertWindow === w, moving)
+        // R6 B-05 diagnostics: one journal line per window end (the on-watch check of a kill and a self close);
+        // the surface still exists while lipstick says closing(): did it keep a frame?
+        var surface = w.window ? w.window.surface : null
+        console.info(Life.windowEndLine(why, keyOf(w), surface ? surface.hasContent === true : undefined))
+        w.endLogged = true
+        if (why === "") {
             setCurrentWindow(null)
             w.playExit()
         } else {
@@ -729,6 +735,12 @@ Compositor {
     onWindowRemoved: (window) => {
         var w = window.userData;
         var id = window.windowId
+        // R6 B-05 diagnostics: a window that went without lipstick's closing() (no delayRemove, an alert, or a
+        // removal of its own) ends at once: its journal line here
+        if (w && !w.endLogged) {
+            w.endLogged = true
+            console.info(Life.windowEndLine(alertWindow == w ? "system alert" : "removed with no close signal", keyOf(w)))
+        }
         if (alertWindow == w) {
             alertWindow = null
             alertHidden = false

@@ -63,6 +63,8 @@ Item {
      * (lifecycle.js exitsWithMotion) and calls playExit() or finishExit(). */
     signal closedByApp()
     property bool exiting: false
+    // R6 B-05: its "app window end" journal line was written (AppLifecycle)
+    property bool endLogged: false
     property real exitScale: 1
     property real exitOpacity: 1
     readonly property alias exitAnimation: exitAnim

@@ -164,7 +164,30 @@ function evictions(hidden, max) {
  * display off or in ambient, not a system alert (its own end), not while a transition moves it (the user's close
  * is already animated). Else it goes at once. */
 function exitsWithMotion(isFront, visible, displayOff, alert, moving) {
-    return isFront === true && visible === true && displayOff !== true && alert !== true && moving !== true
+    return exitReason(isFront, visible, displayOff, alert, moving) === ""
+}
+
+/* R6 B-05 diagnostics: why a window that closed itself goes at once ("" when it leaves with the exit motion) */
+function exitReason(isFront, visible, displayOff, alert, moving) {
+    if (alert === true)
+        return "system alert"
+    if (isFront !== true)
+        return "not in front"
+    if (visible !== true)
+        return "hidden"
+    if (displayOff === true)
+        return "display off"
+    if (moving === true)
+        return "a transition moves it"
+    return ""
+}
+
+/* The launcher's journal line at the end of an application window (one per window): "app window end: exit motion"
+ * or "at once (<reason>)", the app's key ("?" unknown), and ", no last frame" when lipstick kept no frame to animate
+ * (the client unmapped its surface before destroying it) */
+function windowEndLine(reason, key, frame) {
+    return "app window end: " + (reason === "" ? "exit motion" : "at once (" + reason + ")")
+           + ", app " + (key ? key : "?") + (frame === false ? ", no last frame" : "")
 }
 
 var CLOSE_WHEN_HIDDEN = ["asteroid-hrm", "asteroid-compass", "asteroid-map"]
