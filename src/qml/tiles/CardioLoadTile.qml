@@ -6,7 +6,6 @@
 import QtQuick
 import Nemo.Configuration
 import org.asteroid.controls
-import org.asteroid.launcher
 import org.asteroid.sensorlogd
 import "tilecontent.js" as TC
 
