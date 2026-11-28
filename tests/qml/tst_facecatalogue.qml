@@ -169,7 +169,8 @@ Item {
         function test_a14_every_source_has_types() {
             var ids = sourceIds()
             verify(ids.all.length > 20)
-            compare(ids.parameterised, ["worldclock", "countdown", "app"])
+            // A-16 added the favourite contact (a contact of the module's list)
+            compare(ids.parameterised, ["worldclock", "countdown", "app", "contact"])
             var every = ids.all.concat(ids.parameterised)
             for (var i = 0; i < every.length; i++)
                 if (every[i] !== "empty")
