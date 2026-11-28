@@ -101,6 +101,15 @@ Item {
 
     visible: source !== "empty" && source !== "" && (previewing || !sources.nightstand) && (!ambient || info.ambient)
 
+    /* The screen reader (R9 C-08): on the face each complication is a node of its own after the face's time
+     * (stock: the watch face's ComplicationSlots are accessibility nodes with the complication's content
+     * description, androidx ComplicationData: its title and text), "Steps, 4321"; a double tap opens what a tap
+     * opens. Not in a picture of the face (the picker's preview). */
+    Accessible.role: Accessible.Button
+    Accessible.name: C.a11yName(view.info)
+    Accessible.ignored: view.previewing
+    Accessible.onPressAction: if (!view.ambient) view.sources.open(view.source, view)
+
     // a line slot has a larger touch area than it shows (24 dp, 5 dp)
     MouseArea {
         objectName: "eosTouch"

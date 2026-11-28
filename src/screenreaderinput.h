@@ -64,6 +64,8 @@ class ScreenReaderInput : public QObject
     Q_PROPERTY(bool crownToFocus READ crownToFocus WRITE setCrownToFocus NOTIFY crownToFocusChanged)
     Q_PROPERTY(bool flipped READ flipped WRITE setFlipped NOTIFY flippedChanged)
     Q_PROPERTY(bool passingThrough READ passingThrough NOTIFY passingThroughChanged)
+    // a finger is on the screen (R9: TalkBack's EventFilter reads no notification while the user touches it)
+    Q_PROPERTY(bool touching READ touching NOTIFY touchingChanged)
     // the tests: no timer, the test calls expire()
     Q_PROPERTY(bool manualClock READ manualClock WRITE setManualClock)
 
@@ -96,6 +98,7 @@ public:
     bool flipped() const { return m_flipped; }
     void setFlipped(bool on);
     bool passingThrough() const { return m_state == Dragging; }
+    bool touching() const { return m_touching; }
     bool manualClock() const { return m_manualClock; }
     void setManualClock(bool on);
 
@@ -112,6 +115,7 @@ signals:
     void crownToFocusChanged();
     void flippedChanged();
     void passingThroughChanged();
+    void touchingChanged();
     void swipe(int fingers, const QString &first, const QString &second);
     void tap(int fingers, int taps, bool held, double x, double y);
     void explore(double x, double y);
@@ -136,6 +140,8 @@ private:
 
     void reset();
     void setState(State s);
+    void updateTouching();
+    void feedPoint(int phase, int id, const QPointF &p, qint64 t);
     void arm(qint64 at);
     double px(double dp) const { return dp * m_density; }
     double cm(double d) const { return d / px(DP_PER_CM); }
@@ -152,6 +158,7 @@ private:
     bool m_crownToFocus = false;
     bool m_flipped = false;
     State m_state = Idle;
+    bool m_touching = false;
     QHash<int, Finger> m_fingers;
     int m_firstId = -1;
     int m_maxFingers = 0;
