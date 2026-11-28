@@ -18,6 +18,8 @@
 #include <QObject>
 #include <QDBusAbstractAdaptor>
 #include <QTranslator>
+#include <QStringList>
+#include <QVariantMap>
 
 #include <homeapplication.h>
 
@@ -42,6 +44,10 @@ signals:
     void localeChanged();
     void emptyStringChanged();
     void localeRevisionChanged();
+
+private slots:
+    // org.freedesktop.DBus.Properties.PropertiesChanged of /org/freedesktop/locale1 (not exported: private)
+    void localedChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated);
 
 private:
     void loadLocaleCatalog();

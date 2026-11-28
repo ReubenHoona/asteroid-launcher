@@ -16,8 +16,10 @@
 #include "eoscatalogues.h"
 
 #include <QLocale>
+#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDBusVariant>
 #include <QDBusPendingCall>
 #include <QDebug>
 #include <QQmlEngine>
@@ -38,6 +40,42 @@ LocaleManager::LocaleManager(HomeApplication *app) : QDBusAbstractAdaptor(app)
     loadLocaleCatalog();
 
     QDBusConnection::systemBus().registerObject("/org/nemomobile/lipstick/localemanager", this, QDBusConnection::ExportAllSlots);
+
+    // A language set through systemd-localed by any path (Settings and the phone's language also call
+    // selectLocale; setup, localectl and others only localed) is the launcher's at once, and with it the user
+    // manager's LANG and a restarted booster, so the apps and services started next have it too (R6 K-05, C-03;
+    // an app also takes the system's language when it starts: qml-asteroid LocaleFollower::adoptSystemLanguage).
+    // One D-Bus match rule, nothing runs until the language changes.
+    QDBusConnection::systemBus().connect(QString(), "/org/freedesktop/locale1", "org.freedesktop.DBus.Properties",
+                                         "PropertiesChanged", this,
+                                         SLOT(localedChanged(QString,QVariantMap,QStringList)));
+}
+
+static QStringList localeList(const QVariant &v)
+{
+    if (v.canConvert<QDBusArgument>())
+        return qdbus_cast<QStringList>(v.value<QDBusArgument>());
+    if (v.canConvert<QDBusVariant>())
+        return localeList(v.value<QDBusVariant>().variant());
+    return v.toStringList();
+}
+
+void LocaleManager::localedChanged(const QString &interface, const QVariantMap &changed, const QStringList &)
+{
+    if (interface != QLatin1String("org.freedesktop.locale1"))
+        return;
+    const auto it = changed.constFind(QStringLiteral("Locale"));
+    if (it == changed.constEnd())
+        return;
+    for (const QString &entry : localeList(it.value())) {
+        if (entry.startsWith(QLatin1String("LANG="))) {
+            const QString lang = entry.mid(5).trimmed();
+            // the same language (Settings' own selectLocale came first): nothing (selectLocale checks)
+            if (!lang.isEmpty())
+                selectLocale(lang);
+            return;
+        }
+    }
 }
 
 void LocaleManager::loadLocaleCatalog()
