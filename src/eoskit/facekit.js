@@ -926,6 +926,27 @@ function pacificTriangle(inset) {
     }
 }
 
+/* Abstract (A-10; watch_face_abstract.xml, AbstractWatchFaceService; RWF gik 0-2, the hands gma c, d, g and j (glx 5,
+ * 11, 12, 15, 20), fua 16-17 (the styles: glq a, l); preview_abstract.png): the time as three shapes. Analog's bar in
+ * the colour for the hour, a short white capsule floating near the rim for the minute, a dot going round near the rim in
+ * the colour's dark tone for the seconds; no hands' middle. Color: the long list of 51, default Charcoal (index 50);
+ * Styles None (default), Numerals (tickstyle_numerals_iv, untinted); one bulb (Center, empty by default); Seconds on. */
+var ABSTRACT_STYLES = ["none", "numerals"]
+var ABSTRACT_STYLE_NAMES = ["None", "Numerals"]
+var ABSTRACT = {
+    // the slot (Center 74.5,120-117.5,163 units), no source by default (stock: no primary or secondary)
+    bulb: box(149, 240, 86, 86),
+    // the minute (glx 11, 20: 6.11 units across, from 59 to 81.57 units out, round ends; the preview: 12.2 px, r 118-163)
+    minute: { from: 118, to: 163.14, width: 12.22 },
+    // the seconds (glx 15: at 88.25 units; the preview: a 23 px dot on r 176.4)
+    second: { at: 176.5, d: 23 },
+    // Numerals (tickstyle_numerals_iv, measured): 1 ... 12 upright in #BDC1C6, 16.5 px digits (Roboto Medium 23 px), the
+    // middles of their ink (1 first)
+    numerals: { size: 23, color: "#bdc1c6",
+                at: [[279.5, 40], [343.5, 104.5], [367.5, 191], [343.5, 281], [279.5, 341.5], [192.5, 369.5],
+                     [105.5, 341.5], [41, 281], [17, 190.5], [48, 105], [106, 40], [193, 16.5]] }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 

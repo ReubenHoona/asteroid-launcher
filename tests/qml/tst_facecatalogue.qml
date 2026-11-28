@@ -17,12 +17,14 @@
  *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots;
  *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), and the Radial
  *    face (the dial, its hands, the styles, the three bulbs, the outline always-on), and the Pilot Bold face (the
- *    numerals per layout, the date window, the dashes, the slots, always-on), screenshots.
+ *    numerals per layout, the date window, the dashes, the slots, always-on), screenshots;
  *  - A-10 (R7): the Pilot face (the numerals of each layout at stock's places, digit by digit with stock's widths,
  *    turned; the date window and its two digits; Dots and Dashes; the hollow hour hand; the slots; always-on),
- *    screenshots.
+ *    screenshots;
  *  - A-10 (R7): the Pacific face (the ring of ticks, the triangle, capsules and round markers of each layout, the
- *    numerals in stock's boxes, the window, the slots, the outlines always-on), screenshots.
+ *    numerals in stock's boxes, the window, the slots, the outlines always-on), screenshots;
+ *  - A-10 (R7): the Abstract face (the hour bar, the floating minute capsule, the seconds dot, the numerals style, the
+ *    empty bulb, always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -1079,6 +1081,76 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/035-pacific.qml"), "Pacific")
+        }
+
+        // ---- A-10 (R7): Abstract ----
+        function test_a10_abstract() {
+            at(10, 9, false)
+            top.wallClock = { time: new Date(2026, 10, 24, 10, 9, 36) }
+            var f = load("036-abstract")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the long list (51), Charcoal (index 50); Styles None (default), Numerals; Seconds on
+            compare(f.eosOptions[0].values.length, 51)
+            compare(f.opt("color"), "charcoal")
+            compare(f.eosOptions[1].labels, ["None", "Numerals"])
+            compare([f.opt("styles"), f.opt("seconds")], ["none", true])
+            // one bulb (Center 74.5,120 units), empty by default (stock gives it no source)
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            compare([c.x, c.y, c.width, c.defaultSource], [149, 240, 86, "empty"])
+            verify(FE.slotTypes(c.shape, c.supportedTypes) !== null)
+            // the hour: Analog's bar in the colour (#616161)
+            var h = findAll(f, "eosAbstractHourHand")[0]
+            compare([h.rotation, h.children[0].width, h.children[0].height, h.children[0].y], [304.5, 30, 130, -115])
+            compare(String(h.children[0].color), "#616161")
+            // the minute: a white capsule 12.2 px across from r 118 to 163.1, at the minute's angle
+            var m = findAll(f, "eosAbstractMinute")[0]
+            fuzzyCompare(m.rotation, 57.6, 1e-9)
+            var mc = m.children[0]
+            compare([mc.width, mc.radius, mc.y], [12.22, 6.11, -163.14])
+            verify(Math.abs(mc.height - 45.14) < 1e-9, mc.height)
+            compare(String(mc.color), "#ffffff")
+            // the seconds: a 23 px dot on r 176.5 in the second tone (#A0A3AB), no hand and no middle
+            var s = findAll(f, "eosAbstractSecond")[0]
+            verify(s.visible)
+            compare(s.rotation, 216)
+            compare([s.children[0].width, s.children[0].y], [23, -188])
+            compare(String(s.children[0].color), "#a0a3ab")
+            var p = s.children[0].mapToItem(top, 11.5, 11.5)
+            verify(Math.abs(p.x - (192 - 176.5 * Math.sin(Math.PI / 5))) < 0.01 && Math.abs(p.y - (192 + 176.5 * Math.cos(Math.PI / 5))) < 0.01,
+                   p.x + "," + p.y)
+            compare(findAll(f, "eosAbstractNumeral").length, 0)
+            shoot("abstract-1009.png")
+            // a one-tone colour: the dot in its dark tone (Mint d #50CD9D)
+            f.eosStyle = { color: "mint" }
+            compare(String(findAll(f, "eosAbstractSecond")[0].children[0].color), "#50cd9d")
+            // Numerals: 1 ... 12 upright in #BDC1C6 (Roboto Medium 23 px), their ink middles on the bitmap's
+            f.eosStyle = { styles: "numerals" }
+            var nums = findAll(f, "eosAbstractNumeral")
+            compare(nums.length, 12)
+            compare([nums[0].font.pixelSize, nums[0].font.weight, String(nums[0].color)], [23, Font.Medium, "#bdc1c6"])
+            bigProbe.font = nums[9].font
+            var r = bigProbe.tightBoundingRect("10")
+            var mid = nums[9].mapToItem(top, r.x + r.width / 2, Kit.DIGIT_CENTER * 23)
+            verify(Math.abs(mid.x - 48) < 0.6 && Math.abs(mid.y - 105) < 0.01, "10 at " + mid.x + "," + mid.y)
+            shoot("abstract-numerals-1009.png")
+            // always-on: the AP draws it; as stock the hour bar its 3 px outline, the minute capsule as wide, the
+            // numerals stay (dimmed), no seconds dot
+            at(10, 9, true)
+            f = load("036-abstract", { styles: "numerals" })
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            h = findAll(f, "eosAbstractHourHand")[0].children[0]
+            compare([h.border.width, String(h.color)], [3, "#00000000"])
+            compare(String(h.border.color), String(Kit.ambientColor("#616161")))
+            compare(findAll(f, "eosAbstractMinute")[0].w, 12.22)
+            verify(!findAll(f, "eosAbstractSecond")[0].visible)
+            compare(findAll(f, "eosAbstractNumeral").length, 12)
+            shoot("abstract-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/036-abstract.qml"), "Abstract")
         }
     }
 }
