@@ -21,6 +21,7 @@ set(SRC
 	lockservice.cpp
 	touchobserver.cpp
 	inputdebug.cpp
+	screenreaderinput.cpp
 	facepreviews.cpp
 	wristorientation.cpp
 	worldzones.cpp
@@ -51,6 +52,7 @@ set(HEADERS
 	eoslock.h
 	touchobserver.h
 	inputdebug.h
+	screenreaderinput.h
 	eostouch.h
 	facepreviews.h
 	wristorientation.h
@@ -285,6 +287,7 @@ set(QML_FILES
 	qml/a11y/ColorCorrection.qml
 	qml/a11y/VibrationWatch.qml
 	qml/a11y/ScreenReader.qml
+	qml/a11y/ScreenReaderTree.qml
 )
 
 set_source_files_properties(qml/MainScreen.qml                       PROPERTIES QT_RESOURCE_ALIAS MainScreen.qml)
@@ -510,6 +513,7 @@ set_source_files_properties(qml/a11y/Magnifier.qml PROPERTIES QT_RESOURCE_ALIAS 
 set_source_files_properties(qml/a11y/ColorCorrection.qml PROPERTIES QT_RESOURCE_ALIAS a11y/ColorCorrection.qml)
 set_source_files_properties(qml/a11y/VibrationWatch.qml PROPERTIES QT_RESOURCE_ALIAS a11y/VibrationWatch.qml)
 set_source_files_properties(qml/a11y/ScreenReader.qml PROPERTIES QT_RESOURCE_ALIAS a11y/ScreenReader.qml)
+set_source_files_properties(qml/a11y/ScreenReaderTree.qml PROPERTIES QT_RESOURCE_ALIAS a11y/ScreenReaderTree.qml)
 
 asteroid_app_qml_module(asteroid-launcher ${QML_FILES})
 

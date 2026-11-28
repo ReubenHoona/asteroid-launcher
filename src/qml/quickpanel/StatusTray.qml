@@ -178,6 +178,9 @@ Item {
         anchors.fill: parent
         radius: Theme.shape.full(height)
         color: Theme.color.surfaceContainerLow
+        // R8 C-08: the screen reader says the statuses the pill stands for (its list rows), a button
+        Accessible.role: Accessible.Button
+        Accessible.name: tray.icons.map(function (k) { return tray.rowOf(k) }).join(", ")
 
         Row {
             anchors.centerIn: parent

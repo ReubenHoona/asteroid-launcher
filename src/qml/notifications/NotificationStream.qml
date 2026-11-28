@@ -104,10 +104,10 @@ Item {
     property bool clearing: false
     property real clearProgress: 0
 
-    // Screen reader on: no swipe to reveal (kwb.java:114). The screen
-    // reader's own switch is a context object once it exists.
+    // Screen reader on: no swipe to reveal (kwb.java:114). (R8 C-08: the reader's touchExploring; its
+    // item's `enabled` is always true and kept swipe to reveal off with the reader off)
     readonly property bool touchExploration: typeof screenReader !== "undefined" && screenReader !== null
-                                             && (screenReader.enabled === true || screenReader.active === true)
+                                             && screenReader.touchExploring === true
 
     // rows by notification id, for the pre-scroll
     property var rowItems: ({})

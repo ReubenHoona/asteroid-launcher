@@ -62,6 +62,7 @@
 #include "lockservice.h"
 #include "touchobserver.h"
 #include "inputdebug.h"
+#include "screenreaderinput.h"
 #include "facepreviews.h"
 #include "eosquietpolicy.h"
 #include "wristorientation.h"
@@ -149,6 +150,10 @@ int main(int argc, char **argv)
     // the touches and the crown as the window gets them; not installed while the three are off
     InputDebugObserver *inputDebugObserver = new InputDebugObserver(&app);
     app.engine()->rootContext()->setContextProperty("inputDebugObserver", inputDebugObserver);
+    // R8 C-08: the screen reader's gestures (qml/a11y/ScreenReader.qml): every touch while the reader runs, the
+    // crown while it moves the focus; not installed while the reader is off
+    ScreenReaderInput *screenReaderInput = new ScreenReaderInput(&app);
+    app.engine()->rootContext()->setContextProperty("screenReaderInput", screenReaderInput);
     // the cached previews of the watch face picker (~/.cache/asteroid-launcher/face-previews)
     FacePreviews *facePreviews = new FacePreviews(QString(), &app);
     app.engine()->rootContext()->setContextProperty("facePreviews", facePreviews);

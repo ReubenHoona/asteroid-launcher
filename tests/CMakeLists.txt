@@ -95,6 +95,14 @@ set_target_properties(tst_inputdebug PROPERTIES AUTOMOC ON)
 target_include_directories(tst_inputdebug PRIVATE ../src)
 target_link_libraries(tst_inputdebug PRIVATE Qt6::Core Qt6::Gui)
 
+# R8 C-08: the screen reader's gestures (src/screenreaderinput.*): synthetic streams, and a window that gets nothing
+# but two fingers dragging, passed through as one:
+#   ./tst_screenreaderinput   (offscreen)
+add_executable(tst_screenreaderinput tst_screenreaderinput.cpp ../src/screenreaderinput.cpp ../src/screenreaderinput.h)
+set_target_properties(tst_screenreaderinput PROPERTIES AUTOMOC ON)
+target_include_directories(tst_screenreaderinput PRIVATE ../src)
+target_link_libraries(tst_screenreaderinput PRIVATE Qt6::Core Qt6::Gui Qt6::GuiPrivate)
+
 # The freezer of hidden applications (lipstick/src/compositor/eosfreezer.h), plain C++
 add_executable(tst_freezer tst_freezer.cpp)
 target_include_directories(tst_freezer PRIVATE ../lipstick/src/compositor)

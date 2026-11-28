@@ -233,7 +233,8 @@ var SPEECH_RATE_MAX = 400
 var SPEECH_RATE_NORMAL = 100
 
 /* TalkBack's Wear gestures: a swipe of one finger right or left is next and previous, down and up
- * are the granularity (not built: it needs the text of the focused node); two fingers swiping scroll;
+ * are the reading controls (not built: TalkBack's selected setting, granularity); two fingers swiping
+ * scroll (on the watch they are not gestures: ScreenReaderInput passes them through as one finger);
  * a swipe right then up or down is volume up and down. dir: "right", "left", "up", "down";
  * fingers 1 or 2; second: the direction of the second leg or "". Answers: next, previous,
  * scrollUp, scrollDown, scrollLeft, scrollRight, volumeUp, volumeDown, none. */
@@ -267,4 +268,45 @@ function tapAction(fingers, taps, held) {
     if (fingers === 2 && taps === 2 && held)
         return "media"
     return "none"
+}
+
+/* What the screen reader says for a node (ScreenReaderAgent's: name, description, role, checkable,
+ * checked, selected, enabled, percent): TalkBack's default order, state, name, type
+ * (pref_node_desc_order_default pref_node_desc_order_value_state_name_role_pos), joined with ", ".
+ * A switch (and a toggle button) is "on" / "off", a check box or radio button "checked" / "not
+ * checked" (value_on, value_off, value_checked, value_not_checked); a node with a type and no name is
+ * "Unlabelled"; a slider or progress bar without a description of its value says its percent; a node
+ * that cannot be used ends with "disabled" (value_disabled). words: the translated words (ScreenReader.qml). */
+function describe(n, words) {
+    if (!n)
+        return ""
+    var parts = []
+    var role = n.role || ""
+    if (n.checkable === true) {
+        if (role === "switch" || role === "button" || role === "")
+            parts.push(n.checked ? words.on : words.off)
+        else
+            parts.push(n.checked ? words.checked : words.notChecked)
+    } else if (n.selected === true) {
+        parts.push(words.selected)
+    }
+    var name = n.name || ""
+    var desc = n.description || ""
+    if (name === "" && desc !== "") {
+        name = desc
+        desc = ""
+    }
+    if (name !== "")
+        parts.push(name)
+    else if (role !== "")
+        parts.push(words.unlabelled)
+    if (desc !== "" && desc !== name)
+        parts.push(desc)
+    if ((role === "slider" || role === "progress") && desc === "" && n.percent !== undefined && n.percent >= 0)
+        parts.push(words.percent.arg(n.percent))
+    if (role !== "" && words[role] !== undefined)
+        parts.push(words[role])
+    if (n.enabled === false)
+        parts.push(words.disabled)
+    return parts.join(", ")
 }
