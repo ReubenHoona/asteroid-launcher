@@ -14,7 +14,8 @@
  *  - A-08: the Analog Arcs face (the layouts' slots, the indices of both styles, the numerals, the hands,
  *    the carousel's name), screenshots;
  *  - A-08 (R6): the Adventure face (the 42 colours and their roles, the five layouts' parts and slots, the
- *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots.
+ *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots;
+ *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -622,6 +623,77 @@ Item {
             at(10, 9, false)
             // the picker's name
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/030-adventure.qml"), "Adventure")
+        }
+
+        // ---- A-10 (R6): Analog ----
+        function test_a10_analog() {
+            at(10, 9, false)
+            var f = load("031-analog")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the long list, Ocean (all_colorway index 28); Styles None (default) ... Dots I; Seconds on
+            compare(f.eosOptions[0].values.length, 51)
+            compare(f.opt("color"), "ocean")
+            compare(f.eosOptions[1].labels, ["None", "Numerals I", "Numerals II", "Dashes", "Dots I"])
+            compare(f.opt("styles"), "none")
+            compare(f.opt("seconds"), true)
+            // one bulb: Center 74.5,120-117.5,163 units, Heart rate
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            compare([c.x, c.y, c.width, c.height], [149, 240, 86, 86])
+            compare(c.defaultSource, "heartrate")
+            // the hands as preview_analogclassic.png: the hour a 30 px bar to 100 px in the colour (Ocean #A2C2F7),
+            // the minute white, 7 px to 166 px, the seconds 2 px to 175 px in the dark tone (Ocean d #2E5FB0)
+            var h = findAll(f, "eosAnalogHourHand")[0], m = findAll(f, "eosAnalogMinuteHand")[0]
+            var s = findAll(f, "eosAnalogSecondHand")[0]
+            compare([h.rotation, h.length, h.w], [304.5, 100, 30])
+            compare(String(h.color), "#a2c2f7")
+            compare([m.rotation, m.length, m.w], [54, 166, 7])
+            compare(String(m.color), "#ffffff")
+            compare(String(f.dark), "#2e5fb0")
+            verify(s.visible)
+            // None: no marks
+            compare(findAll(f, "eosAnalogNumeral").length + findAll(f, "eosAnalogHourTick").length
+                    + findAll(f, "eosAnalogDash").length + findAll(f, "eosAnalogDot").length, 0)
+            shoot("analog-1009.png")
+            // Numerals I: 1 ... 12 on r 166 (24 px), a tick each minute, longer at the hours
+            f.eosStyle = { styles: "numerals1" }
+            var nums = findAll(f, "eosAnalogNumeral")
+            compare(nums.map(function (n) { return n.text }).join(), "1,2,3,4,5,6,7,8,9,10,11,12")
+            compare(nums[0].font.pixelSize, 24)
+            var three = middleOf(nums[2])
+            verify(Math.abs(three.x - 358) <= 0.5 && Math.abs(three.y - 192) <= 0.5, three.x + "," + three.y)
+            compare(findAll(f, "eosAnalogHourTick").length, 12)
+            compare(findAll(f, "eosAnalogMinuteTick").length, 48)
+            shoot("analog-numerals1-1009.png")
+            // Numerals II: grey, 31 px on r 170, no ticks
+            f.eosStyle = { styles: "numerals2" }
+            nums = findAll(f, "eosAnalogNumeral")
+            compare(nums.length, 12)
+            compare(String(nums[0].color), "#bdc1c6")
+            compare(nums[0].font.pixelSize, 31)
+            compare(findAll(f, "eosAnalogHourTick").length, 0)
+            f.eosStyle = { styles: "dashes" }
+            compare(findAll(f, "eosAnalogDash").length, 12)
+            f.eosStyle = { styles: "dots" }
+            compare(findAll(f, "eosAnalogDot").length, 4)
+            // a two-tone colourway (Charcoal, all_colorway index 50): the bar in its first tone, the seconds its second
+            f.eosStyle = { color: "charcoal" }
+            compare(String(h.color), "#616161")
+            compare(String(f.dark), "#a0a3ab")
+            // always-on: the AP draws it (no hub items), the hands thin and dim, no second hand
+            at(10, 9, true)
+            f = load("031-analog")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            h = findAll(f, "eosAnalogHourHand")[0]
+            compare(h.w, 30 * Kit.HAND_AMBIENT_WIDTH)
+            compare(String(h.color), Kit.ambientColor("#a2c2f7"))
+            verify(!findAll(f, "eosAnalogSecondHand")[0].visible)
+            shoot("analog-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/031-analog.qml"), "Analog")
         }
     }
 }

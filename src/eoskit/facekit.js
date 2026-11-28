@@ -619,6 +619,29 @@ var ADVENTURE = {
     arc: { radius: 162, stroke: 2, text: 18 }
 }
 
+/* Analog (A-10; watch_face_analogclassic.xml, AnalogClassicWatchFaceService; RWF gjj 15, glx, gma, glq h-k;
+ * preview_analogclassic.png): a minimal analog face. A thick bar in the colour for the hour, a white minute hand, a
+ * thin second hand in the colour's dark tone over a dot of it, one bulb low in the middle. Color: the long list,
+ * default Ocean (all_colorway index 28); Styles None (default), Numerals I, Numerals II, Dashes, Dots I (the bitmaps
+ * tickstyle_numerals_i, _numerals_ii, _dashes_i, _dots_i, drawn untinted: white, Numerals II grey); Seconds on.
+ * The hands are measured on the preview at 384 px (the hour a 30 px bar with round ends from the middle to 100 px,
+ * the minute 7 px to 166 px, the seconds 2 px to 175 px over a 7 px dot), the styles on their bitmaps. */
+var ANALOG_STYLES = ["none", "numerals1", "numerals2", "dashes", "dots"]
+var ANALOG_STYLE_NAMES = ["None", "Numerals I", "Numerals II", "Dashes", "Dots I"]
+var ANALOG = {
+    // the centre slot (Center 74.5,120-117.5,163 units)
+    bulb: box(149, 240, 86, 86),
+    hands: { hour: 100, hourWidth: 30, minute: 166, minuteWidth: 7, second: 175, secondWidth: 2, dot: 7 },
+    // Numerals I: 1 ... 12 upright on r 166 (17.5 px digits: Roboto 24 px), a tick every minute (r 181-188, 1 px)
+    // and a longer one at the hours (r 177.5-187.5, 2 px), white at 87 %
+    numerals1: { size: 24, radius: 166, alpha: 0.87, hour: [177.5, 187.5], hourWidth: 2, minute: [181, 188], minuteWidth: 1 },
+    // Numerals II: 1 ... 12 on r 170, 22.6 px digits (Roboto 31 px), #BDC1C6
+    numerals2: { size: 31, radius: 170, color: "#bdc1c6" },
+    // Dashes: 12 white dashes, r 174-187, 2 px; Dots I: 4 white dots at the quarters, 6 px on r 185
+    dashes: { r: [174, 187], width: 2 },
+    dots: { r: 185, d: 6 }
+}
+
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
 var SIMPLE = { size: 100, digitOffset: 13.1, colonDot: 4, colonOffset: 16.7, ambientText: "#808080" }
 
