@@ -12,7 +12,9 @@ import "facekit.js" as Kit
  * middle. Hours, colon and minutes are three EosNumbers in a Row; a one-digit
  * hour moves the group, as stock centres the text, and the hub's layout is
  * rebuilt at the digit count change (huboffload.h). Only the hours and the
- * minutes carry the hub's names.
+ * minutes carry the hub's names (`hub` false: none, for a face whose layout
+ * shows no time the hub could draw). A face whose always-on look is its awake
+ * one gives the same weight twice (liveWeight, ambientWeight).
  */
 Item {
     id: row
@@ -23,6 +25,9 @@ Item {
     property bool bold: owner ? owner.boldTime : false
     property color color: owner ? owner.accent : "white"
     property color ambientColor: owner ? owner.accentAmbient : "#b3b3b3"
+    property int liveWeight: Kit.weight(bold, false)
+    property int ambientWeight: Kit.weight(bold, true)
+    property bool hub: true
 
     readonly property real px: size * (owner ? owner.k : 1)
     x: box.x * (owner ? owner.k : 1)
@@ -33,35 +38,48 @@ Item {
     readonly property Item hourItem: hours
     readonly property Item minuteItem: minutes
 
-    Row {
+    // the three in a group centred in the box, joined by anchors (not a Row: a Row places its children at the next
+    // polish, and the sensor hub's probe of a one-digit hour (huboffload.cpp probe) must see the colon and the
+    // minutes move with the hour's width at once)
+    Item {
         id: group
         anchors.horizontalCenter: parent.horizontalCenter
         y: Kit.digitTop(row.height / 2, row.px)
+        width: hours.width + colon.width + minutes.width
+        height: hours.height
         EosNumber {
             id: hours
             text: row.owner ? row.owner.hourStr : "10"
-            hubName: "eosHubHour"
+            hubName: row.hub ? "eosHubHour" : ""
             pixelSize: row.px
             bold: row.bold
+            liveWeight: row.liveWeight
+            ambientWeight: row.ambientWeight
             color: row.color
             ambientColor: row.ambientColor
             blend: row.owner ? row.owner.blend : 0
         }
         EosNumber {
             id: colon
+            anchors.left: hours.right
             text: ":"
             pixelSize: row.px
             bold: row.bold
+            liveWeight: row.liveWeight
+            ambientWeight: row.ambientWeight
             color: row.color
             ambientColor: row.ambientColor
             blend: row.owner ? row.owner.blend : 0
         }
         EosNumber {
             id: minutes
+            anchors.left: colon.right
             text: row.owner ? row.owner.minuteStr : "08"
-            hubName: "eosHubMinute"
+            hubName: row.hub ? "eosHubMinute" : ""
             pixelSize: row.px
             bold: row.bold
+            liveWeight: row.liveWeight
+            ambientWeight: row.ambientWeight
             color: row.color
             ambientColor: row.ambientColor
             blend: row.owner ? row.owner.blend : 0

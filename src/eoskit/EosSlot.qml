@@ -34,6 +34,13 @@ Item {
     property real arcSweep: 50
     property real arcRadius: 170
     property real arcStroke: 12
+    // arc slots laid out on the ring itself (Adventure's thin arcs, RWF giy): the icon and the text on the ring's
+    // radius, the block centred in the arc, a ranged value's ring before the text; and their text size (px)
+    property bool arcInline: false
+    property var arcTextSize: undefined
+    // the colour of the value text and of the icons (unset: white and the tint)
+    property var valueColor: undefined
+    property var iconColor: undefined
     // ring slots: the ring's diameter in px of a 384 px screen
     property real ringRadius: 172
     property real ringStroke: 32

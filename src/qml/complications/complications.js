@@ -52,6 +52,9 @@ function clamp01(x) { return Math.max(0, Math.min(1, x)) }
 var LINE = { width: 188, height: 28, fontRatio: 26 / 28, marginX: 48, marginY: 10 }
 var LONG = { width: 280, height: 100, text: 26, line: 33.3, icon: 28, gap: 14 }
 var ARC = { radius: 170, stroke: 12, icon: 24, text: 24, edge: 3, dotRadius: 6, dotRing: 10 }
+// an arc laid out on its ring (EosSlot arcInline; Adventure, RWF giy): a ranged value's ring (degrees, measured on
+// preview_adventure.png's calories arc), the gaps between the ring, the text and the icon (px), the value's dot (px)
+var ARC_INLINE = { ring: 24, gap: 4, dot: 2.5 }
 
 // ---- distance (watchface-catalogue-23): steps x stride, as Fitbit estimates it from the profile height ----
 var STRIDE_PER_HEIGHT = 0.413   // m of stride per m of height (the walking estimate); 170 cm when the profile has none

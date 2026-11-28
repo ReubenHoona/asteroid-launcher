@@ -12,7 +12,12 @@
  *  - A-07: the Big Time face (two tones, 122 px digits on the stock preview's ink centres, the same look
  *    always-on, the hub's time items), screenshots into /tmp/r5f-shots;
  *  - A-08: the Analog Arcs face (the layouts' slots, the indices of both styles, the numerals, the hands,
- *    the carousel's name), screenshots.
+ *    the carousel's name), screenshots;
+ *  - A-08 (R6): the Adventure face (the 42 colours and their roles, the five layouts' parts and slots, the
+ *    time, the texts, the always-on look on the hub's items, 12/24 h), screenshots;
+ *  - A-10 (R6): the Analog face (the hands as the preview, the five styles, the slot, always-on), and the Radial
+ *    face (the dial, its hands, the styles, the three bulbs, the outline always-on), and the Pilot Bold face (the
+ *    numerals per layout, the date window, the dashes, the slots, always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -169,7 +174,8 @@ Item {
         function test_a14_every_source_has_types() {
             var ids = sourceIds()
             verify(ids.all.length > 20)
-            compare(ids.parameterised, ["worldclock", "countdown", "app"])
+            // A-16 added the favourite contact (a contact of the module's list)
+            compare(ids.parameterised, ["worldclock", "countdown", "app", "contact"])
             var every = ids.all.concat(ids.parameterised)
             for (var i = 0; i < every.length; i++)
                 if (every[i] !== "empty")
@@ -429,6 +435,407 @@ Item {
             at(10, 9, false)
             // the picker's name
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/029-analog-arcs.qml"), "Analog Arcs")
+        }
+
+        // ---- A-08 (R6): Adventure ----
+        function visibleCount(f, name) {
+            return findAll(f, name).filter(function (i) { return i.visible }).length
+        }
+        function middleOf(it) {
+            return it.mapToItem(top, it.width / 2, Kit.DIGIT_CENTER * it.font.pixelSize)
+        }
+        function test_a08_adventure_colours() {
+            // adventure_colorway.xml: the seven own (gjb.java), then the 35; default index 1, Submarine
+            compare(Kit.ADVENTURE_COLORS.length, 42)
+            compare(Kit.ADVENTURE_COLORS.slice(0, 7), ["radar", "submarine", "cyborg", "sealab", "thermal", "voltage",
+                                                        "ocean-research"])
+            compare(Kit.ADVENTURE_COLORS.slice(7), Kit.accentIds())
+            var o = Kit.colorOption("submarine", Kit.ADVENTURE_COLORS)
+            compare(o.labels.slice(0, 7), ["Radar", "Submarine", "Cyborg", "Sealab", "Thermal", "Voltage", "Ocean Research"])
+            compare(o.values.indexOf("submarine"), 1)
+            // Submarine (gjb A02: b #B0B0B0, c #FF7572, d #C7FF81, e #E4E4E4) as preview_adventure.png has it: the time
+            // #FF7572, the labels and the ticks #E4E4E4, the boxes #444444 (gjm.g: e x 0.3), the AM/PM box #B6B6B6
+            // (e x 0.8), the small ticks #B0B0B0; the second hand d
+            compare(Kit.adventureColor("submarine", "time"), "#ff7572")
+            compare(Kit.adventureColor("submarine", "label"), "#e4e4e4")
+            compare(Kit.adventureColor("submarine", "outline"), "#444444")
+            compare(Kit.adventureColor("submarine", "meridian"), "#b6b6b6")
+            compare(Kit.adventureColor("submarine", "minor"), "#b0b0b0")
+            compare(Kit.adventureColor("submarine", "marker"), "#e4e4e4")
+            compare(Kit.adventureColor("submarine", "second"), "#c7ff81")
+            compare(Kit.adventureColor("submarine", "slot"), "#e4e4e4")
+            compare(Kit.adventureColor("submarine", "slotText"), "#ff7572")
+            compare(Kit.accentName("ocean-research"), "Ocean Research")
+            compare(Kit.colorRole("radar", "c"), "#76ff46")
+            // one of the 35 takes the other roles (gjm.m false): Lime b #E6FF7B, c #E6FF7B, d #B8CC62, e #F1FFB4
+            compare(Kit.adventureColor("lime", "time"), "#e6ff7b")
+            compare(Kit.adventureColor("lime", "label"), "#b8cc62")
+            compare(Kit.adventureColor("lime", "minor"), "#f1ffb4")
+            compare(Kit.adventureColor("lime", "outline"), Kit.dim("#b8cc62", 0.3))
+            compare(Kit.adventureColor("lime", "meridian"), "#f1ffb4")
+            compare(Kit.adventureColor("lime", "hour"), "#e6ff7b")
+            compare(Kit.adventureColor("lime", "minute"), "#f1ffb4")
+            // the Adventure colourways are not in the other lists
+            verify(Kit.ALL_COLORS.indexOf("submarine") < 0)
+            compare(Kit.optionValue([Kit.colorOption("cloud")], { color: "submarine" }, "color"), "cloud")
+        }
+        function test_a08_adventure() {
+            at(10, 9, false)
+            var f = load("030-adventure")
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            compare(f.eosOptions[0].values.length, 42)
+            compare(f.opt("color"), "submarine")
+            compare(f.eosOptions[1].labels, ["Analog Minimal", "Analog Max", "Analog Arcs", "Digital", "Digital Arcs"])
+            compare(f.opt("layout"), "digital-arcs")
+            compare(f.eosHubDrawn, true)
+            // Digital Arcs: the two bulbs at the layout's bounds x 2 (SW 42,108 SE 106,108 units, 44 across), four
+            // thin arcs (giu(0): r 162, 2 px, text 18 px on the ring), stock's default sources
+            compare(activeSlots(f), ["arcNortheast", "arcNorthwest", "arcSoutheast", "arcSouthwest", "southeast", "southwest"])
+            var sw = slotOf(f, "southwest"), se = slotOf(f, "southeast")
+            compare([sw.x, sw.y, sw.width, sw.height], [84, 216, 88, 88])
+            compare([se.x, se.y, se.width], [212, 216, 88])
+            compare([sw.defaultSource, se.defaultSource], ["heartrate", "steps"])
+            var nw = slotOf(f, "arcNorthwest")
+            compare([nw.arcStart, nw.arcSweep, nw.arcRadius, nw.arcStroke, nw.arcTextSize, nw.arcInline], [180, 90, 162, 2, 18, true])
+            compare([slotOf(f, "arcNortheast").arcStart, slotOf(f, "arcSoutheast").arcStart, slotOf(f, "arcSouthwest").arcStart],
+                    [-90, 0, 90])
+            compare([nw.defaultSource, slotOf(f, "arcNortheast").defaultSource, slotOf(f, "arcSouthwest").defaultSource,
+                     slotOf(f, "arcSoutheast").defaultSource], ["sun", "uv", "calories", "moon"])
+            // the slots' ring in e, the values and icons in c (gja, giy)
+            compare(String(sw.tint), "#e4e4e4")
+            compare(String(sw.valueColor), "#ff7572")
+            compare(String(nw.iconColor), "#ff7572")
+            // the time: Roboto Regular 73 px in c, the preview's 53.6 px digits on its middle (y 131.6)
+            var t = findAll(f, "eosTime")[0]
+            verify(t.visible)
+            compare(t.hourItem.text, "10")
+            compare(t.minuteItem.text, "09")
+            var hi = t.hourItem.interactiveItem
+            compare(hi.font.pixelSize, 73)
+            compare(hi.font.weight, Font.Normal)
+            compare(hi.font.family, "Roboto")
+            compare(String(hi.color), "#ff7572")
+            bigProbe.font = hi.font
+            var ink = bigProbe.tightBoundingRect("10")
+            verify(Math.abs(ink.height - 53.6) <= 1.5, "digits " + ink.height + " px")
+            verify(Math.abs(middleOf(hi).y - 132) <= 1, "time middle " + middleOf(hi).y)
+            // the bezel, the markers (triangle, three dots), the arcs' dots
+            compare(findAll(f, "eosAdvCardinalTick").length, 12)
+            compare(findAll(f, "eosAdvSmallTick").length, 108)
+            verify(findAll(f, "eosAdvTriangle")[0].visible)
+            compare(findAll(f, "eosAdvCardinalDot").length, 3)
+            compare(findAll(f, "eosAdvArcDot").length, 8)
+            compare(visibleCount(f, "eosAdvSecondDot"), 0)
+            compare(findAll(f, "eosAdvNumeral").length, 0)
+            // the boxes and their texts (24 November 2026 is a Tuesday), the AM/PM box
+            verify(findAll(f, "eosAdvDigitalOutlines")[0].visible)
+            verify(!findAll(f, "eosAdvAnalogOutlines")[0].visible && !findAll(f, "eosAdvAmbientOutlines")[0].visible)
+            var day = findAll(f, "eosAdvDay")[0], date = findAll(f, "eosAdvDate")[0], mode = findAll(f, "eosAdvMode")[0]
+            compare(day.text, "TUE")
+            compare(date.text, "NOV 24")
+            compare(mode.text, "DIGITAL MODE")
+            verify(mode.visible)
+            verify(Math.abs(middleOf(day).x - 75) <= 0.5 && Math.abs(middleOf(day).y - 193) <= 0.5)
+            verify(Math.abs(middleOf(mode).x - 183) <= 0.5 && Math.abs(middleOf(date).x - 299) <= 0.5)
+            compare(String(day.color), "#e4e4e4")
+            compare(day.font.pixelSize, 17)
+            var mer = findAll(f, "eosAdvMeridian")[0]
+            compare([mer.x, mer.y, mer.width, mer.height], [176, 60, 32, 24])
+            compare(String(mer.color), "#b6b6b6")
+            compare(findAll(f, "eosAdvMeridianText")[0].text, "AM")
+            verify(findAll(f, "eosAdvMeridianText")[0].visible)
+            verify(!findAll(f, "eosAdvHands")[0].visible)
+            shoot("adventure-digitalarcs-1009.png")
+
+            // Digital: the second markers (20 dots) instead of the arcs' dots; no arcs
+            f.eosStyle = { layout: "digital" }
+            compare(activeSlots(f), ["southeast", "southwest"])
+            compare(visibleCount(f, "eosAdvSecondDot"), 20)
+            compare(findAll(f, "eosAdvArcDot").length, 0)
+            shoot("adventure-digital-1009.png")
+
+            // the analog layouts: no time and no hub items (the AP draws them always-on), the hands, the cross
+            f.eosStyle = { layout: "analog-minimal" }
+            compare(f.eosHubDrawn, false)
+            compare(activeSlots(f), [])
+            verify(!findAll(f, "eosTime")[0].visible)
+            compare(findAll(f, "eosHubHour").length, 0)
+            compare(findAll(f, "eosHubMinute").length, 0)
+            verify(!mode.visible && !mer.visible)
+            verify(findAll(f, "eosAdvAnalogOutlines")[0].visible && findAll(f, "eosAdvHands")[0].visible)
+            compare(findAll(f, "eosAdvNumeral").map(function (n) { return n.text }), ["3", "6", "9"])
+            compare(findAll(f, "eosAdvMinuteNumeral").map(function (n) { return n.text }),
+                    ["5", "10", "20", "25", "35", "40", "50", "55"])
+            compare(visibleCount(f, "eosAdvSecondDot"), 12)
+            compare(findAll(f, "eosAdvCardinalDot").length, 0)
+            // the hands at 10:09:00, the second hand at 0
+            compare(findAll(f, "eosAdvHourHand")[0].rotation, 304.5)
+            compare(findAll(f, "eosAdvMinuteHand")[0].rotation, 54)
+            compare(findAll(f, "eosAdvHourHand")[0].length, 120)
+            compare(findAll(f, "eosAdvMinuteHand")[0].length, 148)
+            verify(findAll(f, "eosAdvSecondHand")[0].visible)
+            shoot("adventure-analogmin-1009.png")
+            f.eosStyle = { layout: "analog-max" }
+            compare(activeSlots(f), ["northeast", "northwest", "southeast", "southwest"])
+            var anw = slotOf(f, "northwest"), ase = slotOf(f, "southeast")
+            compare([anw.x, anw.y, anw.width], [88, 82, 88])
+            compare([ase.x, ase.y], [208, 216])
+            compare([anw.defaultSource, slotOf(f, "northeast").defaultSource], ["health", "weather"])
+            f.eosStyle = { layout: "analog-arcs", color: "lime" }
+            compare(activeSlots(f), ["arcNortheast", "arcNorthwest", "arcSoutheast", "arcSouthwest",
+                                     "northeast", "northwest", "southeast", "southwest"])
+            compare(findAll(f, "eosAdvArcDot").length, 8)
+            compare(visibleCount(f, "eosAdvSecondDot"), 0)
+            compare(findAll(f, "eosAdvMinuteNumeral").length, 0)
+            compare(String(findAll(f, "eosAdvHourHand")[0].color), "#e6ff7b")
+            shoot("adventure-analogarcs-lime-1009.png")
+
+            // always-on, Digital Arcs: the bezel and the markers go, the boxes are outlines, the mode label goes; the
+            // time, the day, the date and the AM/PM box stay as they are; the hub's items carry the time
+            at(10, 9, true)
+            f = load("030-adventure")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosAdvCardinalTick").length, 0)
+            compare(findAll(f, "eosAdvArcDot").length, 0)
+            verify(!findAll(f, "eosAdvTriangle")[0].visible)
+            verify(findAll(f, "eosAdvAmbientOutlines")[0].visible && !findAll(f, "eosAdvDigitalOutlines")[0].visible)
+            verify(!findAll(f, "eosAdvMode")[0].visible && findAll(f, "eosAdvDay")[0].visible)
+            verify(findAll(f, "eosAdvMeridian")[0].visible)
+            compare(findAll(f, "eosAdvAmbientNumeral").length, 0)
+            var h2 = findAll(f, "eosHubHour")[0], m2 = findAll(f, "eosHubMinute")[0]
+            compare(h2.text, "10")
+            compare(m2.text, "09")
+            compare(String(h2.color), "#ff7572")
+            compare(h2.font.weight, Font.Normal)
+            compare(h2.font.pixelSize, 73)
+            compare(h2.renderType, Text.NativeRendering)
+            shoot("adventure-digitalarcs-1009-ambient.png")
+            // Digital: 60, 15, 30, 45 at the cardinal points (gik 7, 14-16)
+            f.eosStyle = { layout: "digital" }
+            compare(findAll(f, "eosAdvAmbientNumeral").map(function (n) { return n.text }), ["60", "15", "30", "45"])
+            compare(String(findAll(f, "eosAdvAmbientNumeral")[0].color), "#b0b0b0")
+            // 24 h: the box stays, no AM/PM text; two digits
+            at(18, 33, true, false)
+            f = load("030-adventure")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour")[0].text, "18")
+            verify(findAll(f, "eosAdvMeridian")[0].visible && !findAll(f, "eosAdvMeridianText")[0].visible)
+            shoot("adventure-1833-24h-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            // the picker's name
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/030-adventure.qml"), "Adventure")
+        }
+
+        // ---- A-10 (R6): Analog ----
+        function test_a10_analog() {
+            at(10, 9, false)
+            var f = load("031-analog")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the long list, Ocean (all_colorway index 28); Styles None (default) ... Dots I; Seconds on
+            compare(f.eosOptions[0].values.length, 51)
+            compare(f.opt("color"), "ocean")
+            compare(f.eosOptions[1].labels, ["None", "Numerals I", "Numerals II", "Dashes", "Dots I"])
+            compare(f.opt("styles"), "none")
+            compare(f.opt("seconds"), true)
+            // one bulb: Center 74.5,120-117.5,163 units, Heart rate
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            compare([c.x, c.y, c.width, c.height], [149, 240, 86, 86])
+            compare(c.defaultSource, "heartrate")
+            // the hands as preview_analogclassic.png: the hour a 30 px bar to 100 px in the colour (Ocean #A2C2F7),
+            // the minute white, 7 px to 166 px, the seconds 2 px to 175 px in the dark tone (Ocean d #2E5FB0)
+            var h = findAll(f, "eosAnalogHourHand")[0], m = findAll(f, "eosAnalogMinuteHand")[0]
+            var s = findAll(f, "eosAnalogSecondHand")[0]
+            compare([h.rotation, h.length, h.w], [304.5, 100, 30])
+            compare(String(h.color), "#a2c2f7")
+            compare([m.rotation, m.length, m.w], [54, 166, 7])
+            compare(String(m.color), "#ffffff")
+            compare(String(f.dark), "#2e5fb0")
+            verify(s.visible)
+            // None: no marks
+            compare(findAll(f, "eosAnalogNumeral").length + findAll(f, "eosAnalogHourTick").length
+                    + findAll(f, "eosAnalogDash").length + findAll(f, "eosAnalogDot").length, 0)
+            shoot("analog-1009.png")
+            // Numerals I: 1 ... 12 on r 166 (24 px), a tick each minute, longer at the hours
+            f.eosStyle = { styles: "numerals1" }
+            var nums = findAll(f, "eosAnalogNumeral")
+            compare(nums.map(function (n) { return n.text }).join(), "1,2,3,4,5,6,7,8,9,10,11,12")
+            compare(nums[0].font.pixelSize, 24)
+            var three = middleOf(nums[2])
+            verify(Math.abs(three.x - 358) <= 0.5 && Math.abs(three.y - 192) <= 0.5, three.x + "," + three.y)
+            compare(findAll(f, "eosAnalogHourTick").length, 12)
+            compare(findAll(f, "eosAnalogMinuteTick").length, 48)
+            shoot("analog-numerals1-1009.png")
+            // Numerals II: grey, 31 px on r 170, no ticks
+            f.eosStyle = { styles: "numerals2" }
+            nums = findAll(f, "eosAnalogNumeral")
+            compare(nums.length, 12)
+            compare(String(nums[0].color), "#bdc1c6")
+            compare(nums[0].font.pixelSize, 31)
+            compare(findAll(f, "eosAnalogHourTick").length, 0)
+            f.eosStyle = { styles: "dashes" }
+            compare(findAll(f, "eosAnalogDash").length, 12)
+            f.eosStyle = { styles: "dots" }
+            compare(findAll(f, "eosAnalogDot").length, 4)
+            // a two-tone colourway (Charcoal, all_colorway index 50): the bar in its first tone, the seconds its second
+            f.eosStyle = { color: "charcoal" }
+            compare(String(h.color), "#616161")
+            compare(String(f.dark), "#a0a3ab")
+            // always-on: the AP draws it (no hub items), the hands thin and dim, no second hand
+            at(10, 9, true)
+            f = load("031-analog")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            h = findAll(f, "eosAnalogHourHand")[0]
+            compare(h.w, 30 * Kit.HAND_AMBIENT_WIDTH)
+            compare(String(h.color), Kit.ambientColor("#a2c2f7"))
+            verify(!findAll(f, "eosAnalogSecondHand")[0].visible)
+            shoot("analog-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/031-analog.qml"), "Analog")
+        }
+
+        // ---- A-10 (R6): Radial ----
+        function test_a10_radial() {
+            at(10, 9, false)
+            var f = load("032-radial")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the 35, Bubble Gum (four_colorway index 34); Styles None (default), Numerals, Dashes I, Dashes II
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.opt("color"), "bubble-gum")
+            compare(f.eosOptions[1].labels, ["None", "Numerals", "Dashes I", "Dashes II"])
+            compare(f.opt("styles"), "none")
+            compare(f.opt("seconds"), true)
+            // three bulbs down the right (Top 110,20 Center 132.5,74.5 Bottom 110,129 units): Weather, Date and
+            // month, Heart rate
+            compare(activeSlots(f), ["bottom", "center", "top"])
+            var t = slotOf(f, "top"), c = slotOf(f, "center"), b = slotOf(f, "bottom")
+            compare([t.x, t.y, t.width], [220, 40, 86])
+            compare([c.x, c.y], [265, 149])
+            compare([b.x, b.y], [220, 258])
+            compare([t.defaultSource, c.defaultSource, b.defaultSource], ["weather", "datemonth", "heartrate"])
+            // the dial (gqn: 58 units at -33 units): centre 126, 192, r 116, the colour at 15 % (alpha 38: the preview's
+            // #261E23 over black)
+            var dial = findAll(f, "eosRadialDial")[0]
+            compare([dial.x, dial.y, dial.width], [10, 76, 232])
+            compare(String(dial.color), "#26ffcaed")
+            // the hands on the dial's centre: the hour 18 px in the colour, the minute 4 px white, the seconds in the
+            // dark tone (Bubble Gum d #EF8FBD)
+            var h = findAll(f, "eosRadialHourHand")[0], m = findAll(f, "eosRadialMinuteHand")[0]
+            compare([h.x, h.y, h.rotation, h.length, h.w], [126, 192, 304.5, 61.6, 18])
+            compare(String(h.color), "#ffcaed")
+            compare([m.rotation, m.length, m.w], [54, 100, 4])
+            compare(String(f.dark), "#ef8fbd")
+            verify(findAll(f, "eosRadialSecondHand")[0].visible)
+            compare(findAll(f, "eosRadialNumeral").length + findAll(f, "eosRadialDash").length, 0)
+            shoot("radial-1009.png")
+            // the styles, in the dial
+            f.eosStyle = { styles: "numerals" }
+            var nums = findAll(f, "eosRadialNumeral")
+            compare(nums.length, 12)
+            compare(String(nums[0].color), "#bdc1c6")
+            var nine = middleOf(nums[8])
+            verify(Math.abs(nine.x - (126 - 97)) <= 0.5 && Math.abs(nine.y - 192) <= 0.5, nine.x + "," + nine.y)
+            f.eosStyle = { styles: "dashes1" }
+            compare(findAll(f, "eosRadialDash").length, 12)
+            compare(findAll(f, "eosRadialTick").length, 0)
+            f.eosStyle = { styles: "dashes2" }
+            compare(findAll(f, "eosRadialDash").length, 12)
+            compare(findAll(f, "eosRadialTick").length, 48)
+            shoot("radial-dashes2-1009.png")
+            // always-on: the dial an outline (5.7 px), the hands thin and dim, no second hand; no hub items
+            at(10, 9, true)
+            f = load("032-radial")
+            tryCompare(f, "blend", 1, 5000)
+            dial = findAll(f, "eosRadialDial")[0]
+            compare(String(dial.color), "#00000000")
+            compare(dial.border.width, 5.7)
+            verify(!findAll(f, "eosRadialSecondHand")[0].visible)
+            compare(findAll(f, "eosRadialHourHand")[0].w, 18 * Kit.HAND_AMBIENT_WIDTH)
+            compare(findAll(f, "eosHubHour").length, 0)
+            shoot("radial-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/032-radial.qml"), "Radial")
+        }
+
+        // ---- A-10 (R6): Pilot Bold ----
+        function numeralTexts(f) {
+            return findAll(f, "eosPilotNumeral").map(function (n) { return n.text })
+        }
+        function test_a10_pilot_bold() {
+            at(10, 9, false)
+            var f = load("033-pilot-bold")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout", "styles", "seconds"])
+            // the 35, Sage (four_colorway index 24); Layout Date (default), Numerals, Info I, Info II; Styles Dashes
+            // (default), None; Seconds on
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.opt("color"), "sage")
+            compare(f.eosOptions[1].labels, ["Date", "Numerals", "Info I", "Info II"])
+            compare(f.eosOptions[2].labels, ["Dashes", "None"])
+            compare([f.opt("layout"), f.opt("styles"), f.opt("seconds")], ["date", "dashes", true])
+            // Date: 12, 6, 9 and the window at 3 (gop.b 145.83,87.5-171.83,105 units), no slot
+            compare(numeralTexts(f), ["12", "6", "9"])
+            compare(activeSlots(f), [])
+            var w = findAll(f, "eosPilotWindow")[0]
+            verify(w.visible)
+            compare([w.x, w.y, w.width, w.height], [291.66, 175, 52, 35])
+            compare(String(w.border.color), "#cce4df")
+            compare(findAll(f, "eosPilotDate")[0].text, "24")
+            // the numerals on gol's ellipse (60 by 56 units): Roboto Bold 96 px (the preview's 70.4 px digits), the 6 at
+            // (192, 304), in the colour
+            var six = findAll(f, "eosPilotNumeral")[1]
+            compare(six.font.pixelSize, 96)
+            compare(six.font.weight, Font.Bold)
+            compare(String(six.color), "#cce4df")
+            var m6 = middleOf(six)
+            verify(Math.abs(m6.x - 192) <= 0.5 && Math.abs(m6.y - 304) <= 0.5, m6.x + "," + m6.y)
+            bigProbe.font = six.font
+            verify(Math.abs(bigProbe.tightBoundingRect("6").height - 70.4) <= 2, "six " + bigProbe.tightBoundingRect("6").height)
+            // Dashes: a tick each minute, bars at the hours, shorter ones at the quarters
+            compare(findAll(f, "eosPilotTick").length, 48)
+            compare(findAll(f, "eosPilotHourBar").length, 8)
+            compare(findAll(f, "eosPilotQuarterBar").length, 4)
+            // Analog's hands
+            var h = findAll(f, "eosPilotHourHand")[0]
+            compare([h.rotation, h.length, h.w], [304.5, 100, 30])
+            compare(String(h.color), "#cce4df")
+            compare(String(f.dark), "#9ecec4")
+            shoot("pilotbold-1009.png")
+            // the other layouts
+            f.eosStyle = { layout: "numerals", styles: "none" }
+            compare(numeralTexts(f), ["12", "3", "6", "9"])
+            verify(!findAll(f, "eosPilotWindow")[0].visible)
+            compare(findAll(f, "eosPilotTick").length, 0)
+            f.eosStyle = { layout: "info1" }
+            compare(numeralTexts(f), ["12", "3", "9"])
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            compare([c.x, c.y, c.width], [152, 246, 86])
+            compare(c.defaultSource, "weather")
+            f.eosStyle = { layout: "info2" }
+            compare(numeralTexts(f), ["12", "6"])
+            compare(activeSlots(f), ["left", "right"])
+            compare([slotOf(f, "left").x, slotOf(f, "left").y, slotOf(f, "right").x], [48, 154, 252])
+            compare([slotOf(f, "left").defaultSource, slotOf(f, "right").defaultSource], ["weather", "datemonth"])
+            shoot("pilotbold-info2-1009.png")
+            // always-on: the AP draws it; the numerals thin and dim, no window, the bars outlined, no second hand
+            at(10, 9, true)
+            f = load("033-pilot-bold")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            compare(findAll(f, "eosPilotNumeral")[0].font.weight, Font.Light)
+            verify(!findAll(f, "eosPilotWindow")[0].visible)
+            verify(!findAll(f, "eosPilotSecondHand")[0].visible)
+            shoot("pilotbold-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/033-pilot-bold.qml"), "Pilot Bold")
         }
     }
 }
