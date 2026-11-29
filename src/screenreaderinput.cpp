@@ -100,6 +100,16 @@ void ScreenReaderInput::reset()
     m_taps = 0;
     m_path.clear();
     arm(-1);
+    updateTouching();
+}
+
+void ScreenReaderInput::updateTouching()
+{
+    const bool now = !m_fingers.isEmpty();
+    if (now == m_touching)
+        return;
+    m_touching = now;
+    emit touchingChanged();
 }
 
 void ScreenReaderInput::arm(qint64 at)
@@ -209,6 +219,12 @@ void ScreenReaderInput::pass(int phase, const QPointF &p)
 }
 
 void ScreenReaderInput::feed(int phase, int id, const QPointF &p, qint64 t)
+{
+    feedPoint(phase, id, p, t);
+    updateTouching();
+}
+
+void ScreenReaderInput::feedPoint(int phase, int id, const QPointF &p, qint64 t)
 {
     m_now = t;
     switch (phase) {

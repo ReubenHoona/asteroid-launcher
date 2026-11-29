@@ -453,6 +453,9 @@ Item {
         sceneRoot: root
         windowLayer: appLayer
         lifecycle: comp
+        // R9: a new notification is read with the screen on; the menu's Screen reader settings opens Settings
+        displayOn: comp ? !comp.displayIsOff : true
+        settingsOpener: homeLoader.item
     }
 
     KeyRouter { id: keyRouter }

@@ -242,6 +242,25 @@ int main(int argc, char **argv)
     CHECK(s.swipes.isEmpty() && s.taps.isEmpty() && s.explored.isEmpty());
     s.clear();
 
+    // ---- R9: a finger on the screen (no notification is read meanwhile) -----------------------------------------
+    CHECK(!in.touching());
+    int touchingChanges = 0;
+    QObject::connect(&in, &ScreenReaderInput::touchingChanged, [&touchingChanges]() { touchingChanges++; });
+    in.feed(ScreenReaderInput::Down, 0, QPointF(150, 150), 19500);
+    CHECK(in.touching());
+    in.feed(ScreenReaderInput::Down, 1, QPointF(200, 150), 19510);
+    in.feed(ScreenReaderInput::Up, 0, QPointF(150, 150), 19520);
+    CHECK(in.touching());
+    in.feed(ScreenReaderInput::Up, 1, QPointF(200, 150), 19530);
+    CHECK(!in.touching());
+    CHECK(touchingChanges == 2);
+    in.expire(19900);
+    in.feed(ScreenReaderInput::Down, 0, QPointF(150, 150), 19950);
+    in.feed(ScreenReaderInput::Cancel, -1, QPointF(), 19960);
+    CHECK(!in.touching());
+    in.expire(20000);
+    s.clear();
+
     // ---- the crown --------------------------------------------------------------------------------------------
     // a step every 69.4 counts (52 dp of stock scroll), negative angles (a list going on) forward
     in.crown(-120 * 69, 20000);

@@ -49,6 +49,32 @@ Item {
             Text { x: 60; y: 100; text: "The application's own text"; color: "white" }
         }
         Text { id: headsUp; x: 60; y: 250; text: "Message from Ann"; color: "white"; visible: false }
+        // R9: a watch face with two complications (FaceLayer's node, ComplicationView's nodes)
+        Item {
+            id: face
+            anchors.fill: parent
+            visible: false
+            Rectangle { anchors.fill: parent; color: "black" }
+            property bool eosA11yOpaque: true
+            property bool eosA11yLongPress: true
+            Accessible.role: Accessible.Pane
+            Accessible.name: "10:09, Sunday 29 November"
+            Text { anchors.centerIn: parent; text: "10:09"; color: "white" }
+            Item {
+                x: 40; y: 152; width: 80; height: 80
+                Accessible.role: Accessible.Button
+                Accessible.name: "Steps, 4321"
+                Accessible.onPressAction: scene.presses++
+                MouseArea { anchors.fill: parent }
+            }
+            Item {
+                x: 152; y: 40; width: 80; height: 80
+                Accessible.role: Accessible.Button
+                Accessible.name: "Sunday, 29 November"
+                Accessible.onPressAction: scene.presses++
+                MouseArea { anchors.fill: parent }
+            }
+        }
         Loader {
             id: ld
             anchors.fill: parent
@@ -59,8 +85,25 @@ Item {
                 item.sceneRoot = scene
                 item.windowLayer = appLayer
                 item.lifecycle = lifecycleMock
+                item.settingsOpener = homeMock
             }
         }
+    }
+    QtObject {
+        id: homeMock
+        property var opened: []
+        function openSettings(page) { var l = opened.slice(); l.push(page); opened = l }
+    }
+    function speechDone() {
+        Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechStarted", [0])
+        Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechEnded", [0, "done"])
+    }
+    function earcons() {
+        var out = []
+        for (var i = 0; i < Backend.calls.length; i++)
+            if (Backend.calls[i].target === "ngfd")
+                out.push(Backend.calls[i].method)
+        return out
     }
     Item {
         id: appWindow
@@ -101,6 +144,9 @@ Item {
             Backend.calls = []
             appLayer.visible = false
             headsUp.visible = false
+            face.visible = false
+            sr.closeMenu()
+            homeMock.opened = []
             lifecycleMock.topmostWindow = null
             sr.clearFocus()
             Backend.calls = []
@@ -156,6 +202,61 @@ Item {
             sr.swipe(1, "right", "")
             compare(spoken()[1], "Message from Ann")
             compare(sr.owner, "launcher")
+        }
+
+        // R9: the real agent's hint fields: the usage hint after the description, the earcon of an actionable node
+        function test_6_hint_and_earcon() {
+            sr.swipe(1, "right", "")
+            compare(spoken()[0], "Timer, " + qsTrId("id-sr-role-button"))
+            compare(JSON.stringify(earcons()), JSON.stringify(["eos_sr_focus_actionable"]))
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-hint-activate").arg(qsTrId("id-sr-double-tap")))
+            sr.swipe(1, "right", "")
+            sr.swipe(1, "right", "")
+            compare(earcons()[earcons().length - 1], "eos_sr_complete", "the end")
+        }
+
+        // R9: the face is one node, then each complication (the face's long press in its hint)
+        function test_7_face_and_complications() {
+            face.visible = true
+            waitForRendering(scene)
+            sr.swipe(1, "right", "")
+            sr.swipe(1, "right", "")
+            sr.swipe(1, "right", "")
+            compare(JSON.stringify(spoken()), JSON.stringify(["10:09, Sunday 29 November", "Sunday, 29 November, " + qsTrId("id-sr-role-button"),
+                                                              "Steps, 4321, " + qsTrId("id-sr-role-button")]))
+            var p = scene.presses
+            sr.tapGesture(1, 2, false)
+            compare(scene.presses, p + 1, "a complication's own action")
+            Backend.calls = []
+            sr.swipe(1, "left", "")
+            sr.swipe(1, "left", "")
+            compare(spoken()[1], "10:09, Sunday 29 November")
+            speechDone()
+            compare(spoken()[2], qsTrId("id-sr-hint-long-press").arg(qsTrId("id-sr-double-tap")), "the face: long press")
+        }
+
+        // R9: the menu, read by the real agent over everything; its items activate
+        function test_8_menu() {
+            sr.swipe(1, "down", "right")
+            compare(sr.menuOpen, true)
+            waitForRendering(scene)
+            compare(spoken()[0], qsTrId("id-sr-menu-title"))
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-menu-read-from-top") + ", " + qsTrId("id-sr-role-button"), "the first item")
+            var ring = findChild(sr, "screenReaderRing")
+            tryCompare(ring, "visible", true)
+            sr.swipe(1, "right", "")
+            compare(spoken()[2], qsTrId("id-sr-menu-settings") + ", " + qsTrId("id-sr-role-button"))
+            sr.swipe(1, "left", "")
+            sr.swipe(1, "left", "")
+            compare(spoken()[spoken().length - 1], qsTrId("id-sr-menu-title") + ", " + qsTrId("id-sr-role-heading"),
+                    "the title, and nothing of what is under the menu")
+            sr.swipe(1, "right", "")
+            sr.swipe(1, "right", "")
+            sr.tapGesture(1, 2, false)
+            compare(sr.menuOpen, false)
+            compare(JSON.stringify(homeMock.opened), JSON.stringify(["screen_reader_settings"]))
         }
 
         function test_5_off() {

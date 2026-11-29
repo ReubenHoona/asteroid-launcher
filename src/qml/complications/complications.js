@@ -14,6 +14,28 @@
  * Everything here is a function of its arguments.
  */
 
+/* What the screen reader says for a complication (R9 C-08; a watch face's ComplicationSlot is a node with the
+ * complication's content description, androidx ComplicationData: its title and its text): "Steps, 4321",
+ * "Distance, 3.2 km", "Battery: 82" (the value is in the title), a date "Sunday, 29 November" (its long text);
+ * no data ("--") says the title alone. */
+function a11yName(info) {
+    if (!info)
+        return ""
+    var title = String(info.title || "")
+    var date = info.ambient === true && String(info.long || "") !== ""
+    var value = date ? String(info.long) : String(info.text || "")
+    var caption = String(info.caption || "")
+    if (!date && caption !== "" && value.indexOf(caption) < 0)
+        value += " " + caption
+    if (value.replace(/[-\s]/g, "") === "")
+        value = ""
+    if (title === "")
+        return value
+    if (value === "" || title.indexOf(value) >= 0)
+        return title
+    return title + ", " + value
+}
+
 // ---- the round (bulb) slot, in px of an 86 px bulb (rwf fwq.java, fwp.java, fwi.java) ----
 var BULB = 86
 var RING_STROKE = 8          // borderWidth 4 units

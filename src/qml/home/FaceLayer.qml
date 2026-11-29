@@ -313,6 +313,9 @@ Item {
              * by one. The picker opens with the reader's long press (a double tap held), which reaches
              * the long press above; a double tap is a tap on the face, as TalkBack's click. */
             Accessible.role: Accessible.Pane
+            // R9: the face has a long press (the picker): the reader's hint says so ("Double-tap and hold to long
+            // press", TalkBack's LongClickableHint); the complications on it are nodes of their own (ComplicationView)
+            property bool eosA11yLongPress: faceLayer.longPressEnabled
             //% "Watch face"
             readonly property string faceWord: qsTrId("id-face-watchface") + localeManager.changesObserver
             Accessible.name: typeof wallClock !== "undefined" && wallClock && wallClock.time

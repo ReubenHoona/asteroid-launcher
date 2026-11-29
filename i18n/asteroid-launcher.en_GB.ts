@@ -3630,5 +3630,220 @@ for %1 seconds to</translation>
         <source>Screen reader off</source>
         <translation>Screen reader off</translation>
     </message>
+    <message id="id-sr-double-tap">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Double-tap</source>
+        <translation>Double-tap</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to activate</source>
+        <translation>%1 to activate</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to toggle</source>
+        <translation>%1 to toggle</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 and hold to long press</source>
+        <translation>%1 and hold to long press</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to edit text</source>
+        <translation>%1 to edit text</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to change</source>
+        <translation>%1 to change</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>"%1" or "%2" to adjust</source>
+        <translation>"%1" or "%2" to adjust</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Swipe up</source>
+        <translation>Swipe up</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Swipe down</source>
+        <translation>Swipe down</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 of %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>In list</source>
+        <translation>In list</translation>
+    </message>
+    <message id="id-sr-list-items">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 items</source>
+        <translation>%1 items</translation>
+    </message>
+    <message id="id-sr-list-one-item">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Out of list</source>
+        <translation>Out of list</translation>
+    </message>
+    <message id="id-sr-space">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Space</source>
+        <translation>Space</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>New line</source>
+        <translation>New line</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Alarm</source>
+        <translation>Alarm</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Call</source>
+        <translation>Call</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Email</source>
+        <translation>Email</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Event</source>
+        <translation>Event</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Message</source>
+        <translation>Message</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Progress</source>
+        <translation>Progress</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Promo</source>
+        <translation>Promo</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Service</source>
+        <translation>Service</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Social</source>
+        <translation>Social</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>System status</source>
+        <translation>System status</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Media control</source>
+        <translation>Media control</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Characters</source>
+        <translation>Characters</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Words</source>
+        <translation>Words</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Lines</source>
+        <translation>Lines</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Headings</source>
+        <translation>Headings</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Controls</source>
+        <translation>Controls</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Speech rate</source>
+        <translation>Speech rate</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Speech rate %1%</source>
+        <translation>Speech rate %1%</translation>
+    </message>
+    <message id="id-sr-no-next-heading">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>No next heading</source>
+        <translation>No next heading</translation>
+    </message>
+    <message id="id-sr-no-previous-heading">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>No previous heading</source>
+        <translation>No previous heading</translation>
+    </message>
+    <message id="id-sr-no-next-control">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>No next control</source>
+        <translation>No next control</translation>
+    </message>
+    <message id="id-sr-no-previous-control">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>No previous control</source>
+        <translation>No previous control</translation>
+    </message>
+    <message id="id-sr-menu-title">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Screen reader menu</source>
+        <translation>Screen reader menu</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Read from top</source>
+        <translation>Read from top</translation>
+    </message>
+    <message id="id-sr-menu-settings">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Screen reader settings</source>
+        <translation>Screen reader settings</translation>
+    </message>
 </context>
 </TS>

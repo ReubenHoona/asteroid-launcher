@@ -10,9 +10,13 @@
 // between the two, the window title, the crown moving the focus only outside scrolling views, and the input
 // filter's switches. The launcher's agent, the window in front and the input filter are doubles; the bus and the
 // speech are the DBusInterface double of tests/qml/mocks (nothing is spoken). MODE=st.
+// R9: the usage hints after the description (SpeechEnded), container info, the earcons (the Nemo.Ngf double of the
+// mocks records them: nothing plays), notifications read as they arrive (the lipstick model double), the reading
+// controls, the menu and Read from top, TalkBack's settings; the names of the face's complications.
 import QtQuick
 import QtTest
 import LauncherTest
+import "st/qml/complications/complications.js" as C
 
 Item {
     id: top
@@ -70,6 +74,30 @@ Item {
         function activate() { activations++; return index >= 0 }
         function longPress() { longPresses++; return index >= 0 }
         function clear() { clears++; index = -1 }
+        // R9
+        function first() {
+            if (list.length === 0) { index = -1; return ({}) }
+            index = 0
+            return node(0, false)
+        }
+        function focusOn(item) { return first() }
+        property int adjusts: 0
+        function adjust(dir) {
+            if (index < 0 || list[index].adjustable !== true) return ({})
+            adjusts += dir
+            var n = node(index, false)
+            n.description = (5 + adjusts) + " of 10"
+            return n
+        }
+        function nextRole(role, dir) {
+            for (var i = index + dir; i >= 0 && i < list.length; i += dir) {
+                if (list[i].role === role) {
+                    index = i
+                    return node(i, false)
+                }
+            }
+            return ({ edge: true })
+        }
     }
     // the input filter
     QtObject {
@@ -78,9 +106,11 @@ Item {
         property real density: 0
         property bool crownToFocus: false
         property bool flipped: false
+        property bool touching: false
         signal swipe(int fingers, string first, string second)
         signal tap(int fingers, int taps, bool held, real x, real y)
         signal explore(real x, real y)
+        signal exploreEnd()
         signal crownStep(int direction)
     }
     // AppLifecycle and the window in front
@@ -99,6 +129,27 @@ Item {
         property int volume: 5
         property int maximumVolume: 10
     }
+    // R9: the modes engine and the home screen
+    QtObject {
+        id: modesMock
+        property bool doNotDisturb: false
+        property bool quiet: false
+    }
+    QtObject {
+        id: homeMock
+        property var opened: []
+        function openSettings(page) { var l = opened.slice(); l.push(page); opened = l }
+    }
+    // a lipstick notification
+    Component {
+        id: notifComp
+        QtObject {
+            property string summary: ""
+            property string body: ""
+            property string category: ""
+            property var hints: ({})
+        }
+    }
 
     Loader {
         id: ld
@@ -111,7 +162,31 @@ Item {
             item.input = inputMock
             item.sceneRoot = top
             item.volume = volumeMock
+            item.modesSource = modesMock
+            item.settingsOpener = homeMock
         }
+    }
+
+    readonly property string kHints: "/org/asteroidos/a11y/screen-reader-hints"
+    readonly property string kPositions: "/org/asteroidos/a11y/screen-reader-positions"
+    readonly property string kRoles: "/org/asteroidos/a11y/screen-reader-roles"
+    readonly property string kTitles: "/org/asteroidos/a11y/screen-reader-window-titles"
+    readonly property string kScreenOff: "/org/asteroidos/a11y/screen-reader-screen-off"
+    readonly property string kSounds: "/org/asteroidos/a11y/screen-reader-sounds"
+    readonly property string kControls: "/org/asteroidos/a11y/screen-reader-controls"
+    readonly property string kSpeed: "/org/asteroidos/assistant/tts-speed"
+
+    // the speech daemon: the audio of session 0 began, then ended
+    function speechDone(how) {
+        Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechStarted", [0])
+        Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechEnded", [0, how || "done"])
+    }
+    function earcons() {
+        var out = []
+        for (var i = 0; i < Backend.calls.length; i++)
+            if (Backend.calls[i].target === "ngfd")
+                out.push(Backend.calls[i].method)
+        return out
     }
 
     function spoken() {
@@ -163,6 +238,24 @@ Item {
             sr.available = true
             sr.owner = ""
             sr.focused = null
+            // R9: TalkBack's defaults on the watch
+            Backend.confSet(kHints, true)
+            Backend.confSet(kPositions, false)
+            Backend.confSet(kRoles, true)
+            Backend.confSet(kTitles, true)
+            Backend.confSet(kScreenOff, false)
+            Backend.confSet(kSounds, true)
+            Backend.confSet(kControls, "")
+            Backend.confSet(kSpeed, 1.0)
+            modesMock.doNotDisturb = false
+            modesMock.quiet = false
+            inputMock.touching = false
+            homeMock.opened = []
+            localMock.adjusts = 0
+            sr.displayOn = true
+            sr.control = ""
+            sr.reading = false
+            sr.menuOpen = false
             Backend.calls = []
         }
         function cleanup() {
@@ -270,10 +363,6 @@ Item {
             sr.swipe(1, "right", "")
             compare(spoken().length, 5)
             compare(localMock.index, 2)
-            // up and down are the reading controls (not built): nothing
-            sr.swipe(1, "up", "")
-            sr.swipe(1, "down", "")
-            compare(spoken().length, 5)
             compare(agentCalls("Next").length, 0, "the launcher had nodes: no application asked")
         }
 
@@ -402,6 +491,349 @@ Item {
             compare(inputMock.flipped, true)
             top.rotation = 0
             compare(inputMock.flipped, false)
+        }
+
+        // ---- R9 ----------------------------------------------------------------------------------------------
+
+        // usage hints: said once the description is done (SpeechEnded "done" after SpeechStarted), as stock's
+        function test_11_hints() {
+            var tap = qsTrId("id-sr-double-tap")
+            localMock.list = [
+                { name: "Connectivity", role: "button", clickable: true, x: 60, y: 70, width: 264, height: 60, enabled: true },
+                { name: "Wi-Fi", role: "switch", checkable: true, checked: true, clickable: true, x: 60, y: 140, width: 264, height: 60, enabled: true },
+                { name: "Face", role: "", clickable: true, longClickable: true, x: 0, y: 210, width: 384, height: 40, enabled: true },
+                { name: "Display", role: "heading", clickable: false, x: 60, y: 260, width: 264, height: 40, enabled: true },
+                { name: "Sync", role: "button", clickable: true, x: 60, y: 310, width: 264, height: 40, enabled: false }
+            ]
+            on()
+            sr.next()
+            compare(spoken().length, 1)
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-hint-activate").arg(tap))
+            sr.next()
+            speechDone()
+            compare(spoken()[3], qsTrId("id-sr-hint-toggle").arg(tap), "a switch: toggle")
+            sr.next()
+            speechDone()
+            compare(spoken()[5], qsTrId("id-sr-hint-activate").arg(tap) + ", " + qsTrId("id-sr-hint-long-press").arg(tap))
+            sr.next()
+            speechDone()
+            compare(spoken().length, 7, "a heading has no hint")
+            sr.next()
+            speechDone()
+            compare(spoken().length, 8, "nor a disabled button")
+            // a description cut by the next one: no hint for it
+            Backend.calls = []
+            sr.previous()
+            sr.previous()
+            Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechEnded", [0, "replaced"])
+            compare(spoken().length, 2, "an end before the audio began, or replaced: nothing")
+            speechDone("replaced")
+            compare(spoken().length, 2)
+            speechDone("done")
+            compare(spoken()[2], qsTrId("id-sr-hint-activate").arg(tap) + ", " + qsTrId("id-sr-hint-long-press").arg(tap))
+            // another session's speech (an answer): not ours
+            Backend.calls = []
+            sr.previous()
+            Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechStarted", [7])
+            Backend.emitSignal("org.asteroidos.assistant", "org.asteroidos.assistant", "SpeechEnded", [7, "done"])
+            compare(spoken().length, 1)
+            // Speak usage hints off
+            Backend.confSet(kHints, false)
+            Backend.calls = []
+            sr.next()
+            speechDone()
+            compare(spoken().length, 1)
+            // Speak element type off: the type word goes, the state stays
+            Backend.confSet(kRoles, false)
+            Backend.calls = []
+            sr.previous()
+            compare(spoken()[0], qsTrId("id-sr-state-on") + ", Wi-Fi")
+        }
+
+        // container info: off on the watch (values-watch pref_speak_container_element_positions false); on, a new
+        // list item says its place, coming into a list "In list, n items", leaving it "Out of list"
+        function test_12_positions() {
+            localMock.list = [
+                { name: "Title", role: "heading", list: "", listIndex: -1, listCount: -1, x: 60, y: 20, width: 264, height: 40 },
+                { name: "Alarm", role: "button", clickable: true, list: "a1", listIndex: 0, listCount: 12, x: 60, y: 70, width: 264, height: 60 },
+                { name: "On", role: "switch", checkable: true, checked: true, clickable: true, list: "a1", listIndex: 0, listCount: 12, x: 260, y: 70, width: 60, height: 60 },
+                { name: "Timer", role: "button", clickable: true, list: "a1", listIndex: 1, listCount: 12, x: 60, y: 140, width: 264, height: 60 },
+                { name: "Done", role: "button", clickable: true, list: "", listIndex: -1, listCount: -1, x: 60, y: 300, width: 264, height: 60 }
+            ]
+            on()
+            sr.next()
+            sr.next()
+            compare(spoken()[1], "Alarm, " + qsTrId("id-sr-role-button"), "off by default: nothing more")
+            Backend.confSet(kPositions, true)
+            Backend.calls = []
+            sr.clearFocus()
+            localMock.index = -1
+            sr.next()
+            sr.next()
+            sr.next()
+            sr.next()
+            sr.next()
+            var s = spoken()
+            compare(s[0], "Title, " + qsTrId("id-sr-role-heading"))
+            compare(s[1], "Alarm, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-list-index").arg(1).arg(12)
+                    + ", " + qsTrId("id-sr-in-list") + ", " + qsTrId("id-sr-list-items").arg(12))
+            compare(s[2], qsTrId("id-sr-state-on") + ", On, " + qsTrId("id-sr-role-switch"), "the same list item: nothing more")
+            compare(s[3], "Timer, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-list-index").arg(2).arg(12))
+            compare(s[4], "Done, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-out-of-list"))
+        }
+
+        // earcons: ngfd events (the Nemo.Ngf double: nothing plays), off with Sound feedback
+        function test_13_earcons() {
+            localMock.list = [
+                { name: "Title", role: "heading", clickable: false, scrollable: false, x: 60, y: 20, width: 264, height: 40 },
+                { name: "Alarm", role: "button", clickable: true, scrollable: true, x: 60, y: 70, width: 264, height: 60 },
+                { name: "Timer", role: "button", clickable: true, scrollable: true, scrolled: true, scrollPercent: 100, x: 60, y: 140, width: 264, height: 60 },
+                { name: "Done", role: "button", clickable: true, scrollable: false, x: 60, y: 300, width: 264, height: 60 }
+            ]
+            on()
+            compare(earcons().length, 0)
+            sr.next()
+            sr.next()
+            sr.next()
+            sr.next()
+            sr.next()
+            compare(JSON.stringify(earcons()), JSON.stringify(["eos_sr_focus", "eos_sr_chime_up", "eos_sr_scroll_4", "eos_sr_focus_actionable",
+                                                               "eos_sr_chime_down", "eos_sr_complete"]))
+            // a window: its title with window_state
+            Backend.calls = []
+            localMock.list = []
+            lifecycleMock.topmostWindow = appWindow
+            compare(JSON.stringify(earcons()), JSON.stringify(["eos_sr_window"]))
+            compare(spoken()[0], "Settings")
+            // Speak window names off: no title
+            lifecycleMock.topmostWindow = null
+            Backend.confSet(kTitles, false)
+            Backend.calls = []
+            lifecycleMock.topmostWindow = appWindow
+            compare(spoken().length, 0)
+            compare(earcons().length, 0)
+            // Sound feedback off: no earcons
+            lifecycleMock.topmostWindow = null
+            Backend.confSet(kSounds, false)
+            localMock.list = launcherNodes()
+            localMock.index = -1
+            Backend.calls = []
+            sr.next()
+            compare(spoken().length, 1)
+            compare(earcons().length, 0)
+            // off: nothing at all
+            Backend.confSet(kSounds, true)
+            Backend.confSet(kSr, false)
+            Backend.calls = []
+            sr.next()
+            compare(earcons().length, 0)
+        }
+
+        function notif(props) {
+            var n = createTemporaryObject(notifComp, top, props)
+            verify(n)
+            return n
+        }
+
+        // a new notification is read as it arrives, but in Do Not Disturb, Bedtime or Theater, while a finger is on
+        // the screen, with the screen off (unless Speak notifications when screen is off), or a quiet post
+        function test_14_notifications() {
+            on()
+            tryVerify(function () { return sr.notificationModel !== null })
+            var m = sr.notificationModel
+            m.add(notif({ summary: "Early", body: "before the list was filled" }))
+            compare(spoken().length, 0, "the model is not filled yet: not news")
+            m.populated = true
+            m.add(notif({ summary: "Ann", body: "See you at 6", hints: { "x-asteroid-category": "msg" } }))
+            compare(JSON.stringify(spoken()), JSON.stringify([qsTrId("id-sr-category-msg") + ", Ann, See you at 6"]))
+            m.add(notif({ summary: "Backup done", body: "", category: "" }))
+            compare(spoken()[1], "Backup done")
+            m.add(notif({ summary: "Bob", body: "Hi", category: "im.received" }))
+            compare(spoken()[2], qsTrId("id-sr-category-msg") + ", Bob, Hi", "lipstick's category")
+            Backend.calls = []
+            modesMock.doNotDisturb = true
+            m.add(notif({ summary: "Ann", body: "In Do Not Disturb" }))
+            modesMock.doNotDisturb = false
+            modesMock.quiet = true
+            m.add(notif({ summary: "Ann", body: "In Bedtime" }))
+            modesMock.quiet = false
+            inputMock.touching = true
+            m.add(notif({ summary: "Ann", body: "A finger on the screen" }))
+            inputMock.touching = false
+            sr.displayOn = false
+            m.add(notif({ summary: "Ann", body: "The screen off" }))
+            m.add(notif({ summary: "Phone", body: "Sent again", hints: { "x-nemo-feedback-suppressed": true } }))
+            m.add(notif({ summary: "", body: "" }))
+            compare(spoken().length, 0)
+            Backend.confSet(kScreenOff, true)
+            m.add(notif({ summary: "Ann", body: "Read with the screen off", hints: { "x-nemo-feedback-suppressed": true, "x-nemo-preview-body": "Read with the screen off" } }))
+            compare(spoken()[0], "Ann, Read with the screen off", "Speak notifications when screen is off; a preview is news")
+            // off: no model at all
+            Backend.confSet(kSr, false)
+            tryVerify(function () { return sr.notificationModel === null })
+        }
+
+        // reading controls: down then up / up then down choose, down / up act; the watch's defaults
+        function test_15_reading_controls() {
+            localMock.list = [
+                { name: "Wi-Fi on", role: "button", clickable: true, x: 60, y: 70, width: 264, height: 60, enabled: true },
+                { name: "Display", role: "heading", x: 60, y: 140, width: 264, height: 40, enabled: true },
+                { name: "Brightness", role: "slider", adjustable: true, description: "5 of 10", x: 60, y: 200, width: 264, height: 60, enabled: true },
+                { name: "Sound", role: "heading", x: 60, y: 270, width: 264, height: 40, enabled: true }
+            ]
+            on()
+            sr.next()
+            Backend.calls = []
+            // Characters (the first control): down = next, up = previous
+            sr.swipe(1, "down", "")
+            sr.swipe(1, "down", "")
+            sr.swipe(1, "down", "")
+            sr.swipe(1, "up", "")
+            compare(JSON.stringify(spoken()), JSON.stringify(["W", "i", "-", "i"]))
+            // Words
+            Backend.calls = []
+            sr.swipe(1, "down", "up")
+            compare(spoken()[0], qsTrId("id-sr-control-words"))
+            compare(sr.currentControl, "words")
+            sr.cursor = null
+            sr.swipe(1, "down", "")
+            sr.swipe(1, "down", "")
+            compare(spoken()[1], "Wi-Fi")
+            compare(spoken()[2], "on")
+            // the end of the text: the focus moves on
+            sr.swipe(1, "down", "")
+            compare(localMock.index, 1)
+            compare(spoken()[3], "Display, " + qsTrId("id-sr-role-heading"))
+            // Headings
+            Backend.calls = []
+            sr.swipe(1, "down", "up")
+            compare(spoken()[0], qsTrId("id-sr-control-headings"))
+            sr.swipe(1, "down", "")
+            compare(localMock.index, 3)
+            compare(spoken()[1], "Sound, " + qsTrId("id-sr-role-heading"))
+            sr.swipe(1, "down", "")
+            compare(spoken()[2], qsTrId("id-sr-no-next-heading"))
+            compare(localMock.index, 3, "the focus stays")
+            // Speech rate: Text-to-speech output's rates (C-07)
+            Backend.calls = []
+            sr.swipe(1, "down", "up")
+            compare(spoken()[0], qsTrId("id-sr-control-speech-rate"))
+            sr.swipe(1, "down", "")
+            compare(Backend.confGet(kSpeed), 1.5)
+            compare(spoken()[1], qsTrId("id-sr-speech-rate").arg(150))
+            sr.swipe(1, "up", "")
+            sr.swipe(1, "up", "")
+            compare(Backend.confGet(kSpeed), 0.8)
+            // Volume
+            sr.swipe(1, "down", "up")
+            compare(sr.currentControl, "volume")
+            volumeMock.volume = 5
+            sr.swipe(1, "down", "")
+            compare(volumeMock.volume, 6)
+            // round: back to Characters; and up then down goes back
+            sr.swipe(1, "down", "up")
+            compare(sr.currentControl, "characters")
+            sr.swipe(1, "up", "down")
+            compare(sr.currentControl, "volume")
+            // Lines and Controls are not on the watch by default; the list can have them
+            Backend.confSet(kControls, "characters,lines,controls")
+            compare(JSON.stringify(sr.controls), JSON.stringify(["characters", "lines", "controls"]))
+            // on a slider up and down step it, whatever the control (Adjust slider)
+            Backend.calls = []
+            localMock.index = 1
+            sr.next()
+            compare(sr.focused.name, "Brightness")
+            sr.swipe(1, "down", "")
+            compare(localMock.adjusts, 1)
+            compare(spoken()[1], "6 of 10")
+            sr.swipe(1, "up", "")
+            sr.swipe(1, "up", "")
+            compare(localMock.adjusts, -1)
+        }
+
+        // the menu (down then right): Read from top, Screen reader settings
+        function test_16_menu_and_read_from_top() {
+            on()
+            sr.next()
+            Backend.calls = []
+            sr.swipe(1, "down", "right")
+            compare(sr.menuOpen, true)
+            var menu = findChild(sr, "screenReaderMenu")
+            verify(menu.visible)
+            compare(spoken()[0], qsTrId("id-sr-menu-title"))
+            compare(JSON.stringify(sr.menuItems.map(function (i) { return i.text })),
+                    JSON.stringify([qsTrId("id-sr-menu-read-from-top"), qsTrId("id-sr-menu-settings")]))
+            // up then right is unassigned on the watch
+            sr.swipe(1, "down", "right")
+            compare(sr.menuOpen, false, "the gesture again closes it")
+            sr.openMenu()
+            sr.menuAction("settings")
+            compare(sr.menuOpen, false)
+            compare(JSON.stringify(homeMock.opened), JSON.stringify(["screen_reader_settings"]))
+            // Read from top: every node, one after the other, then the end
+            Backend.calls = []
+            sr.openMenu()
+            sr.menuAction("readFromTop")
+            compare(sr.reading, true)
+            compare(localMock.index, 0)
+            speechDone()
+            compare(localMock.index, 1)
+            speechDone()
+            compare(localMock.index, 2)
+            speechDone()
+            compare(sr.reading, false, "the end")
+            var s = spoken()
+            compare(s[s.length - 3], "Connectivity, " + qsTrId("id-sr-role-button"))
+            compare(s[s.length - 1], "Display, " + qsTrId("id-sr-role-heading"))
+            verify(earcons().indexOf("eos_sr_complete") >= 0)
+            // a gesture stops it
+            sr.readFromTop()
+            compare(sr.reading, true)
+            sr.explore(5, 5)
+            compare(sr.reading, false)
+            speechDone()
+            compare(localMock.index, 0, "no more")
+        }
+    }
+
+    TestCase {
+        name: "LiftToType"
+        when: windowShown
+        // the finger lifts from a key it explored: typed; from anything else: nothing
+        function test_lift_to_type() {
+            tryCompare(ld, "status", Loader.Ready, 20000)
+            var sr = ld.item
+            localMock.list = [
+                { name: "q", role: "", key: true, x: 10, y: 10, width: 40, height: 40, enabled: true },
+                { name: "Reply", role: "button", clickable: true, x: 60, y: 200, width: 264, height: 60, enabled: true }
+            ]
+            localMock.index = -1
+            localMock.activations = 0
+            Backend.confSet(kSr, true)
+            tryCompare(sr, "running", true)
+            inputMock.explore(30, 30)
+            compare(sr.focused.name, "q")
+            inputMock.exploreEnd()
+            compare(localMock.activations, 1)
+            inputMock.explore(100, 220)
+            inputMock.exploreEnd()
+            compare(localMock.activations, 1, "not a key")
+            Backend.confSet(kSr, false)
+        }
+    }
+
+    // R9: what a complication says (complications.js a11yName: the content description of a ComplicationSlot)
+    TestCase {
+        name: "ComplicationNames"
+        function test_names() {
+            compare(C.a11yName({ title: "Steps", text: "4321" }), "Steps, 4321")
+            compare(C.a11yName({ title: "Battery: 82", text: "82" }), "Battery: 82", "the value in the title")
+            compare(C.a11yName({ title: "Sunday", text: "SUN 29", long: "29 November", ambient: true }), "Sunday, 29 November")
+            compare(C.a11yName({ title: "Distance", text: "3.2", caption: "km" }), "Distance, 3.2 km")
+            compare(C.a11yName({ title: "Heart rate", text: "--" }), "Heart rate", "no data")
+            compare(C.a11yName({ title: "", text: "12:30" }), "12:30")
+            compare(C.a11yName(null), "")
         }
     }
 }
