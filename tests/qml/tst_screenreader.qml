@@ -577,7 +577,7 @@ Item {
             var s = spoken()
             compare(s[0], "Title, " + qsTrId("id-sr-role-heading"))
             compare(s[1], "Alarm, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-list-index").arg(1).arg(12)
-                    + ", " + qsTrId("id-sr-in-list") + ", " + qsTrId("id-sr-list-items").arg(12))
+                    + ", " + qsTrId("id-sr-in-list") + ", " + qsTrId("id-sr-list-items", 12))
             compare(s[2], qsTrId("id-sr-state-on") + ", On, " + qsTrId("id-sr-role-switch"), "the same list item: nothing more")
             compare(s[3], "Timer, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-list-index").arg(2).arg(12))
             compare(s[4], "Done, " + qsTrId("id-sr-role-button") + ", " + qsTrId("id-sr-out-of-list"))

@@ -2909,7 +2909,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>未勾選</translation>
+        <translation>尚未勾選</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2960,6 +2960,152 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>第 %1，共 %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>輕觸兩下</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>%1即可啟用</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>%1即可切換</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>如要長按，請%1並按住</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>%1即可編輯文字</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>%1即可變更</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>「%1」或「%2」即可調整</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>向上滑動</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>向下滑動</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>第 %1 個，共 %2 個</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>在清單內</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>在清單外</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>空格鍵</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>換行</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>鬧鐘</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>來電</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>電子郵件</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>活動</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>訊息</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>進度</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>促銷</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>服務</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>社交</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>系統狀態</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>媒體管理</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>字元</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>字詞</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>單行</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>標題</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>控制項</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>語音速率</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>語音速率：%1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>從頂端開始朗讀</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n 個項目</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

@@ -2464,7 +2464,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-image">
         <source>Image</source>
-        <translation>Şəkil</translation>
+        <translation>Təsvir</translation>
     </message>
     <message id="id-sr-role-editbox">
         <source>Edit box</source>
@@ -2496,11 +2496,11 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>seçilib</translation>
+        <translation>yoxlanılıb</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>seçilməyib</translation>
+        <translation>yoxlanılmayıb</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2529,6 +2529,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1/%2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>İki dəfə toxunma</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>Aktivləşdirmək üçün %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>Aktiv/deaktiv etmək üçün %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>%1 və basıb saxlayın</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>Mətni redaktə etmək üçün %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>Dəyişmək üçün %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>Tənzimləmək üçün &quot;%1&quot; və ya &quot;%2&quot;</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>Yuxarı sürüşdürün</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>Aşağı sürüşdürün</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>Siyahıda</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>Siyahıdan kənar</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>Boşluq</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>Yeni xətt</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>Zəng</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>Zəng edin</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>E-poçt</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>Xəta</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>Tədbir</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>Gedişat</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>Promo</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>Xidmət</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>Sosial</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>Sistem statusu</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>Media nəzarəti</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>Simvollar</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>Sözlər</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>Xətlər</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>Başlıqlar</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>Kontrollar</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>Nitq diapazonu</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>Səs</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>%1% nitq sürəti</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>Başdan oxuyun</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n element</numerusform>
+            <numerusform>%n element</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

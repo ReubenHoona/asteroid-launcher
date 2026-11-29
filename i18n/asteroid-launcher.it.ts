@@ -2914,7 +2914,7 @@ per %1 secondi per</translation>
     </message>
     <message id="id-sr-state-off">
         <source>off</source>
-        <translation>Off</translation>
+        <translation>disattivato</translation>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
@@ -2974,6 +2974,153 @@ per %1 secondi per</translation>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1 di %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>Doppio tocco</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>%1 per attivare</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>%1 per attivare/disattivare</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>%1 e tieni premuto con pressione prolungata</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>%1 per modificare il testo</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>%1 per cambiare</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>&quot;%1&quot; o &quot;%2&quot; per regolare</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>Scorri verso l&apos;alto</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>Scorri verso il basso</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 di %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>Nell&apos;elenco</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>Fuori dall&apos;elenco</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>Spazio</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>Nuova riga</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>Sveglia</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>Chiamata</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>Email</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>Evento</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>Avanzamento</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>Promozione</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>Social</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>Stato del sistema</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>Controllo dei contenuti multimediali</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>Caratteri</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>Parole</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>Righe</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>Intestazioni</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>Controlli</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>Velocità del parlato</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>Velocità voce del %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>Leggi dall&apos;alto</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n elemento</numerusform>
+            <numerusform>%n elementi</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

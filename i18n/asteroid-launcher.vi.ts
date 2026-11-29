@@ -2949,5 +2949,151 @@ trong %1 giây để</translation>
         <source>%1 of %2</source>
         <translation>%1/%2</translation>
     </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>Nhấn đúp</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>%1 để kích hoạt</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>%1 để bật/tắt</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>%1 và giữ để thực hiện thao nhấn giữ lâu</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>%1 để chỉnh sửa văn bản.</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>%1 để thay đổi</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>&quot;%1&quot; hoặc &quot;%2&quot; để điều chỉnh</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>Vuốt lên</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>Vuốt xuống</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>Trong danh sách</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>Ngoài danh sách</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>Dấu cách</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>Dòng mới</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>Báo thức</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>Cuộc gọi</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>Email</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>Lỗi</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>Sự kiện</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>Tin nhắn</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>Tiến trình</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>Khuyến mãi</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>Dịch vụ</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>Xã hội</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>Trạng thái hệ thống</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>Điều khiển phương tiện</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>Ký tự</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>Từ</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>Dòng</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>Đầu đề</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>Các thành phần điều khiển</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>Tốc độ lời nói</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>Âm lượng</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>Tốc độ lời nói %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>Đọc từ trên cùng</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n mục</numerusform>
+        </translation>
+    </message>
 </context>
 </TS>

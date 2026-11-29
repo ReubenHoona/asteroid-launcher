@@ -2849,7 +2849,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-switch">
         <source>Switch</source>
-        <translation>切り替える</translation>
+        <translation>スイッチ</translation>
     </message>
     <message id="id-sr-role-checkbox">
         <source>Check box</source>
@@ -2905,7 +2905,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>OFF</translation>
+        <translation>未選択</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2956,6 +2956,152 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1/%2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>ダブルタップ</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>有効にするには%1します</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>切り替えるには%1します</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>長押しするには%1したままにします</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>テキストを編集するには%1します</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>変更するには%1します</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>「%1」または「%2」を調整</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>上にスワイプ</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>下にスワイプ</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>リストの中です</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>リストの外です</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>スペース</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>改行</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>アラーム</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>着信</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>メール</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>予定</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>進行状況</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>プロモーション</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>サービス</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>ソーシャル</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>システム ステータス</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>メディア コントロール</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>文字</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>単語</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>行</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>見出し</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>コントロール</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>読み上げ速度</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>音声の速度は %1% です</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>最上部から読み上げる</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n個のアイテム</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

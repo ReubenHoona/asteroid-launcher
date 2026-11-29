@@ -2893,11 +2893,11 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>התיבה מסומנת</translation>
+        <translation>מסומן</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>התיבה לא מסומנת</translation>
+        <translation>לא מסומן</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2949,6 +2949,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1 מתוך %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>לחיצה כפולה</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>%1 כדי להפעיל</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>%1 כדי להחליף מצב</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>%1 ומחזיקים כדי ללחוץ ללחיצה ארוכה</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>%1 כדי לערוך טקסט</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>%1 כדי לשנות</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>&apos;%1&apos; או &apos;%2&apos; לכוונון</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>החלקה למעלה</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>החלקה מטה</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 מתוך %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>ברשימה</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>מחוץ לרשימה</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>רווח</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>שורה חדשה</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>התראה</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>שיחה</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>אימייל</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>שגיאה</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>אירוע</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>הודעה</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>התקדמות</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>מבצע</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>שירות</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>רשתות חברתיות</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>סטטוס מערכת</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>פקד מדיה</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>תווים</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>מילים</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>שורות</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>כותרות</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>אמצעי בקרה</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>קצב דיבור</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>עוצמת הקול</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>קצב דיבור %%1</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>הקראה מההתחלה</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n פריטים</numerusform>
+            <numerusform>%n פריטים</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

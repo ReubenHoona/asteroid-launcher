@@ -2314,7 +2314,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-image">
         <source>Image</source>
-        <translation>ఇమేజ్</translation>
+        <translation>చిత్రం</translation>
     </message>
     <message id="id-sr-role-editbox">
         <source>Edit box</source>
@@ -2342,7 +2342,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-off">
         <source>off</source>
-        <translation>ఆఫ్</translation>
+        <translation>ఆఫ్‌లో ఉంది</translation>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
@@ -2350,7 +2350,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>ఎంచుకోబడలేదు</translation>
+        <translation>ఎంచుకోలేదు</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2379,6 +2379,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%2లో %1</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>రెండుసార్లు నొక్కండి</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>యాక్టివేట్ చేయడానికి %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>టోగుల్ చేయడానికి %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>ఎక్కువసేపు నొక్కి, ఉంచడానికి %1, ఉంచండి</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>టెక్స్ట్‌ను ఎడిట్ చేయడానికి %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>మార్చడానికి %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>సర్దుబాటు చేయడానికి &quot;%1&quot; లేదా %2&quot;</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>పైకి స్వైప్ చేయండి</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>కిందికి స్వైప్ చేయండి</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%2లో %1</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>లిస్ట్‌లో ఉన్నారు</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>లిస్ట్‌లో లేరు</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>అంతరం</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>కొత్త పంక్తి</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>అలారం</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>కాల్</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>ఈమెయిల్‌</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>ఎర్రర్</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>ఈవెంట్</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>మెసేజ్‌</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>ప్రోగ్రెస్</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>ప్రోమో</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>సేవ</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>సోషల్ మీడియా</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>సిస్టమ్ స్టేటస్‌</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>మీడియా నియంత్రణ</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>అక్షరాలు</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>పదాలు</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>లైన్‌లు</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>ముఖ్య శీర్షికలు</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>కంట్రోల్స్</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>స్పీచ్ రేట్</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>వాల్యూమ్</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>ప్రసంగ రేట్ %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>ఎగువ నుండి చదువు</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n అంశం</numerusform>
+            <numerusform>%n అంశాలు</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

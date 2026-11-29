@@ -228,10 +228,9 @@ Item {
         listIndex: qsTrId("id-sr-list-index"),
         //% "In list"
         inList: qsTrId("id-sr-in-list"),
-        //% "%1 items"
-        items: qsTrId("id-sr-list-items"),
-        //% "1 item"
-        oneItem: qsTrId("id-sr-list-one-item"),
+        // the list's size, a plural (TalkBack's template_list_total_count): items(12) "12 items"
+        //% "%n items"
+        items: function (count) { return qsTrId("id-sr-list-items", count) },
         //% "Out of list"
         outOfList: qsTrId("id-sr-out-of-list"),
         //% "Space"

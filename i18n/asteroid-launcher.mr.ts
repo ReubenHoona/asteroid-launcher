@@ -2504,15 +2504,15 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>खूण केली आहे</translation>
+        <translation>निवडले</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>खूण केली नाही</translation>
+        <translation>निवडले नाही</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
-        <translation>निवडला</translation>
+        <translation>निवडलेले</translation>
     </message>
     <message id="id-sr-state-disabled">
         <source>disabled</source>
@@ -2537,6 +2537,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%2 पैकी %1</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>डबल-टॅप</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>अ‍ॅक्टिव्ह करण्यासाठी %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>टॉगल करण्यासाठी %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>प्रेस करून ठेवण्यासाठी %1 आणि धरून ठेवा</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>मजकूर संपादित करण्यासाठी %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>बदलण्यासाठी %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>अ‍ॅडजस्ट करण्यासाठी &quot;%1&quot; किंवा &quot;%2&quot;</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>वर स्वाइप करा</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>खाली स्वाइप करा</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%2 पैकी %1</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>सूचीमध्ये आहे</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>सूचीमध्ये नाही</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>Space</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>नवीन रेखा</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>अलार्म</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>कॉल करा</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>ईमेल</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>एरर</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>इव्‍हेंट</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>मेसेज</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>प्रगती</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>प्रोमो</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>सेवा</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>सामाजिक</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>सिस्टीम स्टेटस</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>मीडिया नियंंत्रण</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>वर्ण</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>शब्द</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>ओळी</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>शीर्षके</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>नियंत्रणे</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>स्पीच रेट</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>व्हॉल्यूम</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>भाषणाचा रेट %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>वरून वाचा</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n आयटम</numerusform>
+            <numerusform>%n आयटम</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

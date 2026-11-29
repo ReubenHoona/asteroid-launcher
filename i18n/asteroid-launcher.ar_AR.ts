@@ -2926,15 +2926,15 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>محدَّد</translation>
+        <translation>تم التحديد</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>غير محدَّد</translation>
+        <translation>لم يتم التحديد</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
-        <translation>محدّد</translation>
+        <translation>محدد</translation>
     </message>
     <message id="id-sr-state-disabled">
         <source>disabled</source>
@@ -2986,6 +2986,157 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1 من %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>النقر مرتين</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>يجب %1 للتفعيل.</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>%1 للتبديل.</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>عليك %1 مع الاستمرار لإجراء الضغط المطوّل.</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>%1 لتعديل النص.</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>%1 للتغيير.</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>الإيماءتان &quot;%1&quot; أو &quot;%2&quot; لإجراء التعديل</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>التمرير للأعلى</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>التمرير للأسفل</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 من %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>في القائمة</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>خارج القائمة</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>مسافة</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>خط جديد</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>التنبيه</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>مكالمة</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>رسالة إلكترونية</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>حدث</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>رسالة</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>التقدم</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>عرض ترويجي</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>خدمة</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>شبكات اجتماعية</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>حالة النظام</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>التحكم في الوسائط</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>الأحرف</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>الكلمات</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>الأسطر</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>العناوين</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>عناصر التحكم</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>سرعة الكلام</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>مستوى الصوت</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>معدل سرعة الكلام %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>القراءة من أعلى الشاشة</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n عنصر</numerusform>
+            <numerusform>%n عنصر</numerusform>
+            <numerusform>عنصران (%n)</numerusform>
+            <numerusform>%n عناصر</numerusform>
+            <numerusform>%n عنصرًا</numerusform>
+            <numerusform>%n عنصر</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

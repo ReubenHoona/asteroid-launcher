@@ -2448,7 +2448,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-switch">
         <source>Switch</source>
-        <translation>کلید</translation>
+        <translation>سوئیچ</translation>
     </message>
     <message id="id-sr-role-checkbox">
         <source>Check box</source>
@@ -2500,7 +2500,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>دارای علامت</translation>
+        <translation>علامت‌دار</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
@@ -2533,6 +2533,152 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1 از %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>دو بار ضربه زدن</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>برای فعال کردن، %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>برای تغییر وضعیت، %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>برای فشار طولانی، %1 و نگه دارید</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>برای ویرایش نوشتار، %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>برای تغییر، %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>برای تنظیم کردن، از «%1» یا «%2» استفاده کنید</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>تند کشیدن به‌بالا</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>تند کشیدن به‌پایین</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 از %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>در فهرست</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>خارج از فهرست</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>فاصله</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>خط جدید</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>زنگ</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>تماس</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>ایمیل</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>خطا</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>رویداد</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>پیام</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>پیشرفت</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>تبلیغ</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>سرویس</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>اجتماعی</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>وضعیت سیستم</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>کنترل رسانه</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>نویسه‌ها</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>کلمه‌ها</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>خط‌ها</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>سرصفحه‌ها</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>کنترل‌ها</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>سرعت گفتار</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>میزان صدا</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>سرعت گفتار %1٪٪</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>خواندن از بالا</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n مورد</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

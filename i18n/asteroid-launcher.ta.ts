@@ -2478,7 +2478,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-tab">
         <source>Tab</source>
-        <translation>பிரிவு</translation>
+        <translation>தாவல்</translation>
     </message>
     <message id="id-sr-role-progress">
         <source>Progress bar</source>
@@ -2498,7 +2498,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>தேர்வுசெய்யப்பட்டுள்ளது</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டது</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
@@ -2531,6 +2531,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>இருமுறை தட்டுதல்</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>செயல்படுத்த %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>நிலைமாற்ற %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>நீண்ட நேரம் அழுத்த %1 பிடியுங்கள்</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>சொல்லைத் திருத்த %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>மாற்ற %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>சரிசெய்ய &quot;%1&quot; அல்லது &quot;%2&quot; செய்யவும்</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>மேல்நோக்கி ஸ்வைப் செய்தல்</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>கீழ்நோக்கி ஸ்வைப் செய்தல்</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>பட்டியலில் உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>பட்டியலில் இருந்து வெளியேறிவிட்டீர்கள்</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>இடைவெளி</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>புதிய வரி குறி</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>அலாரம்</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>அழை</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>மின்னஞ்சல்</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>பிழை</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>நிகழ்வு</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>செய்தி</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>செயல்நிலை</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>விளம்பரம்</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>சேவை</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>சமூகம்</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>சாதன நிலை</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>மீடியா கட்டுப்பாடு</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>எழுத்துகள்</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>சொற்கள்</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>வரிகள்</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>தலைப்புகள்</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>கட்டுப்பாடுகள்</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>பேச்சு வீதம்</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>ஒலியளவு</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>பேச்சு வீதம் %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>மேலிருந்து படி</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n உருப்படி</numerusform>
+            <numerusform>%n உருப்படிகள்</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

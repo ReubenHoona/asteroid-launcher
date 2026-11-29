@@ -3638,32 +3638,32 @@ for %1 seconds to</translation>
     <message id="id-sr-hint-activate">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
         <source>%1 to activate</source>
-        <translation>%1 to activate</translation>
+        <translation>%1 to activate.</translation>
     </message>
     <message id="id-sr-hint-toggle">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
         <source>%1 to toggle</source>
-        <translation>%1 to toggle</translation>
+        <translation>%1 to toggle.</translation>
     </message>
     <message id="id-sr-hint-long-press">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
         <source>%1 and hold to long press</source>
-        <translation>%1 and hold to long press</translation>
+        <translation>%1 and hold to long press.</translation>
     </message>
     <message id="id-sr-hint-edit">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
         <source>%1 to edit text</source>
-        <translation>%1 to edit text</translation>
+        <translation>%1 to edit text.</translation>
     </message>
     <message id="id-sr-hint-change">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
         <source>%1 to change</source>
-        <translation>%1 to change</translation>
+        <translation>%1 to change.</translation>
     </message>
     <message id="id-sr-hint-adjust">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
-        <source>"%1" or "%2" to adjust</source>
-        <translation>"%1" or "%2" to adjust</translation>
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>&apos;%1&apos; or &apos;%2&apos; to adjust</translation>
     </message>
     <message id="id-sr-swipe-up">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
@@ -3685,15 +3685,13 @@ for %1 seconds to</translation>
         <source>In list</source>
         <translation>In list</translation>
     </message>
-    <message id="id-sr-list-items">
+    <message id="id-sr-list-items" numerus="yes">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
-        <source>%1 items</source>
-        <translation>%1 items</translation>
-    </message>
-    <message id="id-sr-list-one-item">
-        <location filename="../src/qml/a11y/ScreenReader.qml"/>
-        <source>1 item</source>
-        <translation>1 item</translation>
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
     </message>
     <message id="id-sr-out-of-list">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
