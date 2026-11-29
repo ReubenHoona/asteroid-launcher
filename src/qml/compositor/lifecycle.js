@@ -222,6 +222,13 @@ function exitEndLine(key, frames, shown, ms) {
            + Math.round(ms) + " ms"
 }
 
+/* R10 exit: the journal line when lipstick removed the item of a window that closed itself, ms after its end ("app
+ * window removed: app asteroid-settings, 3 ms after its end"): the on-watch check that the removal comes (until R10
+ * lipstick never removed such a window, LipstickCompositorWindow::handleSurfaceDestroyed) */
+function windowRemovedLine(key, ms) {
+    return "app window removed: app " + (key ? key : "?") + ", " + Math.round(ms) + " ms after its end"
+}
+
 var CLOSE_WHEN_HIDDEN = ["asteroid-hrm", "asteroid-compass", "asteroid-map"]
 
 function closesWhenHidden(key) {

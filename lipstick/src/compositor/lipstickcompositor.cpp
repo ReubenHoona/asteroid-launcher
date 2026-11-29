@@ -465,6 +465,8 @@ void LipstickCompositor::onSurfaceDying()
     if (surface == m_fullscreenSurface)
         setFullscreenSurface(0);
 
+    // eos (R10 exit): with Qt 6 the views are gone by now (item is null): the window marks itself closed
+    // (LipstickCompositorWindow::handleSurfaceDestroyed)
     if (item) {
         item->m_windowClosed = true;
         item->tryRemove();

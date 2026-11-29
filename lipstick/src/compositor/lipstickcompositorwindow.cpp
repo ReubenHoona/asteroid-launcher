@@ -110,13 +110,19 @@ void LipstickCompositorWindow::setDelayRemove(bool delay)
 }
 
 /* The client's surface is gone (it closed its window, or quit). Without delayRemove the item goes as before.
- * With it (QML set it on the application in front: AppLifecycle) the item keeps the last frame it showed
- * (QWaylandQuickItem::bufferLocked, the Qt compositor examples' destroy animation) and says closing();
- * LipstickCompositor::onSurfaceDying marks it closed, and it is removed once QML clears delayRemove (the
- * framework task close exit, 250 ms). A second at most: then it goes whatever QML did (one single shot, only
- * at a close). */
+ * With it (QML set it on every application window: AppLifecycle) the item keeps the last frame it showed
+ * (QWaylandQuickItem::bufferLocked, the Qt compositor examples' destroy animation) and says closing(); it is
+ * removed once QML clears delayRemove (at once, or at the end of the framework task close exit, 250 ms; 2.5 s at
+ * the 10x transition animation scale). 3 s at most: then it goes whatever QML did (one single shot, only at a
+ * close).
+ * eos (R10 exit): the window marks itself closed, here and before closing() (QML may clear delayRemove in its
+ * handler). LipstickCompositor::onSurfaceDying was to do it, but it finds the window through surface->views(),
+ * which Qt has emptied by then (QWaylandSurfacePrivate::notifyViewsAboutDestruction drops each view before
+ * surfaceDestroyed): a window with delayRemove was never removed, so QML never had windowRemoved. Image 84: an
+ * application stopped with the display off stayed in front as its kept last frame (tests/tst_windowclose.cpp). */
 void LipstickCompositorWindow::handleSurfaceDestroyed()
 {
+    m_windowClosed = true;
     if (!m_delayRemove) {
         deleteLater();
         return;
@@ -124,7 +130,7 @@ void LipstickCompositorWindow::handleSurfaceDestroyed()
     // (already locked by the item's own surfaceDestroyed: lockLastFrame)
     lockLastFrame();
     emit closing();
-    QTimer::singleShot(1000, this, [this]() { setDelayRemove(false); });
+    QTimer::singleShot(3000, this, [this]() { setDelayRemove(false); });
 }
 
 /* eos (R7 B-05): keep the last frame of a window whose removal is delayed: locked while the view still holds its

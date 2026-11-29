@@ -111,7 +111,7 @@ signals:
     void titleChanged();
     void delayRemoveChanged();
     /* eos (R5 B-05): the client destroyed its surface while delayRemove was set: the item keeps its last
-     * frame (bufferLocked) until QML sets delayRemove false (the exit animation), at most a second */
+     * frame (bufferLocked) until QML sets delayRemove false (the exit animation, or at once), at most 3 s (R10) */
     void closing();
     void committed();
     void focusOnTouchChanged();

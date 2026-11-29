@@ -66,6 +66,8 @@ Item {
     property bool exiting: false
     // R6 B-05: its "app window end" journal line was written (AppLifecycle)
     property bool endLogged: false
+    // R10 exit: when its client's surface went (AppLifecycle.appClosedItself), for the line at lipstick's removal
+    property real endAtMs: 0
     property real exitScale: 1
     property real exitOpacity: 1
     readonly property alias exitAnimation: exitAnim

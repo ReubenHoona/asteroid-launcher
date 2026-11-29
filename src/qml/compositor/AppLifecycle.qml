@@ -505,8 +505,13 @@ Compositor {
         if (!Life.expired(episode, nowMs(), goToFaceMs))
             return false
         goToFace()
-        // the face, not the application, under the always-on time: Ambient
-        // Lite goes and the face layout is drawn and handed to the hub
+        faceUnderAmbient()
+        return true
+    }
+    // The face, not the application, under the always-on time: Ambient Lite
+    // goes and the face layout is drawn and handed to the hub (the go-to-face
+    // count above; an application in front that ended, endAtOnce)
+    function faceUnderAmbient() {
         if (root.ambientLite)
             root.ambientLite.finish()
         // the hub still holds the Ambient Lite layout: drop it, then redraw
@@ -517,7 +522,6 @@ Compositor {
             if (Lipstick.compositor.displayAmbient && Lipstick.compositor.offloadAmbientUpdateWanted())
                 Lipstick.compositor.setAmbientUpdatesEnabled(true)
         })
-        return true
     }
 
     function wake() {
@@ -580,9 +584,39 @@ Compositor {
         exitingWindows = l
     }
 
+    /* R10 exit: a window that ends at once is gone from the launcher now, not at lipstick's removal of its item.
+     * Image 84 (t84x): Settings in front, stopped with the display off; this branch only cleared delayRemove and
+     * relied on onWindowRemoved for the rest, and lipstick never removed the item (it could not find it to mark it
+     * closed: lipstickcompositorwindow.cpp handleSurfaceDestroyed). So the dead window stayed the one in front: the
+     * wake showed its kept last frame (its clock stopped at the kill), Ambient Lite drew its clock over that page,
+     * and a launch of the app found the dead window (resumeApp). The same with a window in the background (listed
+     * in Recents, brought back by a launch) or under a crown close or a back swipe (sent to the background at the
+     * end, or back in front when the swipe was cancelled).
+     * Stock: the task is gone, what is under it shows at the next wake (the face). Here: the face in front at once,
+     * the window drawn no more, its entry no hidden or dark application (not listed, resumed or frozen); under the
+     * always-on time the face too (faceUnderAmbient). */
+    function endAtOnce(w) {
+        var m = meta[winId(w)]
+        if (m) {
+            m.closing = true
+            m.hidden = false
+            m.dark = false
+        }
+        w.visible = false
+        if (topmostWindow === w) {
+            setCurrentWindow(null)
+            if (Lipstick.compositor.displayAmbient || (!!root.ambientLite && root.ambientLite.showing === true))
+                faceUnderAmbient()
+        }
+        if (topmostApplicationWindow === w)
+            topmostApplicationWindow = null
+        countHidden()
+        scheduleFreeze()
+    }
+
     /* R5 B-05: the application in front closed its window itself: the face is shown under it (close-enter
      * @null) and the window leaves with the task close exit (WindowWrapperBase.playExit); anything else goes
-     * at once (lifecycle.js exitsWithMotion) */
+     * at once (lifecycle.js exitsWithMotion; R10: endAtOnce) */
     function appClosedItself(w) {
         if (!w)
             return
@@ -595,6 +629,8 @@ Compositor {
         var key = keyOf(w)
         var frame = w.window && w.window.lastFrameKept !== undefined ? w.window.lastFrameKept === true : undefined
         w.endLogged = true
+        // R10: the time of the end, for the line at lipstick's removal (onWindowRemoved)
+        w.endAtMs = Date.now()
         if (why === "") {
             exitingWindows = exitingWindows.concat([w])
             w.exitEnded.connect(function (frames, shown, ms) {
@@ -610,6 +646,7 @@ Compositor {
             console.info(Life.windowEndLine(why, key, frame, Life.sceneOf(w, root.homeItem)))
         } else {
             console.info(Life.windowEndLine(why, key, frame))
+            endAtOnce(w)
             w.finishExit()
         }
     }
@@ -768,6 +805,9 @@ Compositor {
         if (w && !w.endLogged) {
             w.endLogged = true
             console.info(Life.windowEndLine(alertWindow == w ? "system alert" : "removed with no close signal", keyOf(w)))
+        } else if (w && w.endAtMs > 0) {
+            // R10 exit: lipstick removed a window that closed itself (until R10 it never did: the on-watch check)
+            console.info(Life.windowRemovedLine(keyOf(w), Date.now() - w.endAtMs))
         }
         if (alertWindow == w) {
             alertWindow = null
@@ -780,7 +820,7 @@ Compositor {
         }
         if (topmostApplicationWindow == w)
             topmostApplicationWindow = null
-        // R7 B-05: a window removed while its exit plays (lipstick's one second at most) shows no more
+        // R7 B-05: a window removed while its exit plays (lipstick's 3 s at most, R10) shows no more
         if (w)
             endExitShowing(w)
         delete meta[id]
