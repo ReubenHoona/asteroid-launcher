@@ -249,11 +249,11 @@ static void run(QWaylandCompositor &compositor, const Scenario &s)
         CHECK(removedAt >= 0 && removedAt - clearedAt < 1000);
     } else {
         // QML never clears it: still kept at 2.6 s (an exit at the 10x transition animation scale lasts 2.5 s),
-        // gone after the 3 s safety net
+        // gone after the 3 s safety net (a coarse timer: QTimer::singleShot over 2 s may fire 5 % early, 2.85 s)
         waitFor([&] { return w.isNull(); }, 2600);
         CHECK(!w.isNull());
         CHECK(waitFor([&] { return w.isNull(); }, 3000));
-        CHECK(removedAt >= 0 && removedAt - closingAt >= 2900);
+        CHECK(removedAt >= 0 && removedAt - closingAt >= 2600);
     }
     CHECK(LipstickCompositor::instance()->removed.contains(id));
     fprintf(stderr, "   closing %s at %lld ms, delayRemove cleared at %lld ms, removed %s at %lld ms\n",
