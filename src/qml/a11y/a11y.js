@@ -385,7 +385,7 @@ function position(prev, n, words) {
             && (list !== prevList || !prev || prev.listIndex !== n.listIndex))
         out.push(words.listIndex.arg(n.listIndex + 1).arg(n.listCount))
     if (list !== "" && list !== prevList)
-        out.push(words.inList + ", " + (n.listCount === 1 ? words.oneItem : words.items.arg(n.listCount)))
+        out.push(words.inList + ", " + words.items(n.listCount))
     else if (list === "" && prevList !== "")
         out.push(words.outOfList)
     return out

@@ -2908,7 +2908,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
-        <translation>선택되지 않음</translation>
+        <translation>선택 안됨</translation>
     </message>
     <message id="id-sr-state-selected">
         <source>selected</source>
@@ -2959,6 +2959,152 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%2 중 %1</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>두 번 탭</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>활성화하려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>전환하려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>길게 누르려면 %1 그리고 유지하세요</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>텍스트를 수정하려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>변경하려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>&quot;%1&quot; 또는 &quot;%2&quot; 동작으로 조정</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>위로 스와이프</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>아래로 스와이프</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>목록에 있음</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>목록에서 벗어남</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>띄어쓰기</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>줄바꿈</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>알람</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>전화</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>이메일</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>캘린더 일정</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>진행 상황</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>프로모션</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>서비스</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>소셜</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>시스템 상태</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>미디어 제어</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>글자</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>단어</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>줄</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>제목</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>컨트롤</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>말하기 속도</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>볼륨</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>말하기 속도 %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>맨 위부터 읽기</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>항목 %n개</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

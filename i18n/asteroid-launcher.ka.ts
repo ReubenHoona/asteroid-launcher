@@ -2293,7 +2293,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-role-switch">
         <source>Switch</source>
-        <translation>გადართვა</translation>
+        <translation>გადამრთველი</translation>
     </message>
     <message id="id-sr-role-checkbox">
         <source>Check box</source>
@@ -2345,7 +2345,7 @@ for %1 seconds to</source>
     </message>
     <message id="id-sr-state-checked">
         <source>checked</source>
-        <translation>მონიშნული</translation>
+        <translation>მონიშნულია</translation>
     </message>
     <message id="id-sr-state-not-checked">
         <source>not checked</source>
@@ -2378,6 +2378,153 @@ for %1 seconds to</source>
     <message id="id-tile-cardio-of">
         <source>%1 of %2</source>
         <translation>%2-დან %1</translation>
+    </message>
+    <message id="id-sr-double-tap">
+        <source>Double-tap</source>
+        <translation>ორმაგი შეხება</translation>
+    </message>
+    <message id="id-sr-hint-activate">
+        <source>%1 to activate</source>
+        <translation>გასააქტიურებლად %1</translation>
+    </message>
+    <message id="id-sr-hint-toggle">
+        <source>%1 to toggle</source>
+        <translation>გადასართავად შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-long-press">
+        <source>%1 and hold to long press</source>
+        <translation>ხანგრძლივი დაჭერისთვის შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-edit">
+        <source>%1 to edit text</source>
+        <translation>ტექსტის რედაქტირებისთვის შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-change">
+        <source>%1 to change</source>
+        <translation>შესაცვლელად შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-adjust">
+        <source>&quot;%1&quot; or &quot;%2&quot; to adjust</source>
+        <translation>„%1“ ან „%2“ კორექტირებისთვის</translation>
+    </message>
+    <message id="id-sr-swipe-up">
+        <source>Swipe up</source>
+        <translation>ზემოთ გადაფურცვლა</translation>
+    </message>
+    <message id="id-sr-swipe-down">
+        <source>Swipe down</source>
+        <translation>ქვემოთ გადაფურცვლა</translation>
+    </message>
+    <message id="id-sr-list-index">
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message id="id-sr-in-list">
+        <source>In list</source>
+        <translation>სიაში</translation>
+    </message>
+    <message id="id-sr-out-of-list">
+        <source>Out of list</source>
+        <translation>სიის გარეთ</translation>
+    </message>
+    <message id="id-sr-space">
+        <source>Space</source>
+        <translation>შორისი</translation>
+    </message>
+    <message id="id-sr-new-line">
+        <source>New line</source>
+        <translation>ახალი ხაზი</translation>
+    </message>
+    <message id="id-sr-category-alarm">
+        <source>Alarm</source>
+        <translation>მაღვიძარა</translation>
+    </message>
+    <message id="id-sr-category-call">
+        <source>Call</source>
+        <translation>დარეკვა</translation>
+    </message>
+    <message id="id-sr-category-email">
+        <source>Email</source>
+        <translation>ელფოსტა</translation>
+    </message>
+    <message id="id-sr-category-err">
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message id="id-sr-category-event">
+        <source>Event</source>
+        <translation>მოვლენა</translation>
+    </message>
+    <message id="id-sr-category-msg">
+        <source>Message</source>
+        <translation>შეტყობინება</translation>
+    </message>
+    <message id="id-sr-category-progress">
+        <source>Progress</source>
+        <translation>პროგრესი</translation>
+    </message>
+    <message id="id-sr-category-promo">
+        <source>Promo</source>
+        <translation>რეკლამა</translation>
+    </message>
+    <message id="id-sr-category-service">
+        <source>Service</source>
+        <translation>სერვისი</translation>
+    </message>
+    <message id="id-sr-category-social">
+        <source>Social</source>
+        <translation>სოციალური</translation>
+    </message>
+    <message id="id-sr-category-sys">
+        <source>System status</source>
+        <translation>სისტემის სტატუსი</translation>
+    </message>
+    <message id="id-sr-category-transport">
+        <source>Media control</source>
+        <translation>მედიის მართვა</translation>
+    </message>
+    <message id="id-sr-control-characters">
+        <source>Characters</source>
+        <translation>ასოები</translation>
+    </message>
+    <message id="id-sr-control-words">
+        <source>Words</source>
+        <translation>სიტყვები</translation>
+    </message>
+    <message id="id-sr-control-lines">
+        <source>Lines</source>
+        <translation>ხაზები</translation>
+    </message>
+    <message id="id-sr-control-headings">
+        <source>Headings</source>
+        <translation>სათაურები</translation>
+    </message>
+    <message id="id-sr-control-controls">
+        <source>Controls</source>
+        <translation>მართვის საშუალებები</translation>
+    </message>
+    <message id="id-sr-control-speech-rate">
+        <source>Speech rate</source>
+        <translation>მეტყველების ტემპი</translation>
+    </message>
+    <message id="id-sr-control-volume">
+        <source>Volume</source>
+        <translation>ხმა</translation>
+    </message>
+    <message id="id-sr-speech-rate">
+        <source>Speech rate %1%</source>
+        <translation>მეტყველების ტემპი %1%</translation>
+    </message>
+    <message id="id-sr-menu-read-from-top">
+        <source>Read from top</source>
+        <translation>წაკითხვა თავიდან</translation>
+    </message>
+    <message id="id-sr-list-items" numerus="yes">
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n ერთეული</numerusform>
+            <numerusform>%n ერთეული</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

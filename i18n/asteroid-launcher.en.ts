@@ -3033,15 +3033,13 @@ for %1 seconds to</translation>
         <source>In list</source>
         <translation>In list</translation>
     </message>
-    <message id="id-sr-list-items">
+    <message id="id-sr-list-items" numerus="yes">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
-        <source>%1 items</source>
-        <translation>%1 items</translation>
-    </message>
-    <message id="id-sr-list-one-item">
-        <location filename="../src/qml/a11y/ScreenReader.qml"/>
-        <source>1 item</source>
-        <translation>1 item</translation>
+        <source>%n items</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
     </message>
     <message id="id-sr-out-of-list">
         <location filename="../src/qml/a11y/ScreenReader.qml"/>
