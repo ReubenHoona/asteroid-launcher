@@ -286,3 +286,17 @@ add_executable(tst_launchericons tst_launchericons.cpp ../src/applauncherbackgro
 set_target_properties(tst_launchericons PROPERTIES AUTOMOC ON)
 target_include_directories(tst_launchericons PRIVATE ../src)
 target_link_libraries(tst_launchericons PRIVATE Qt6::Core Qt6::Gui)
+
+# R10 exit: the removal of a client window that closed itself (lipstick/src/compositor/lipstickcompositorwindow.cpp,
+# delayRemove): the real window on a real QWaylandCompositor, a wayland client in a thread of the test. The window is
+# compiled from a copy in the build tree, so that its includes of lipstickcompositor.h and asteroidgesturesextension.h
+# find the stand-ins of tests/stubs/windowclose before lipstick's own:
+#   QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR=<a private dir> ./tst_windowclose
+pkg_check_modules(wayland-client REQUIRED IMPORTED_TARGET wayland-client)
+configure_file(../lipstick/src/compositor/lipstickcompositorwindow.cpp windowclose/lipstickcompositorwindow.cpp COPYONLY)
+add_executable(tst_windowclose tst_windowclose.cpp ${CMAKE_CURRENT_BINARY_DIR}/windowclose/lipstickcompositorwindow.cpp
+	../lipstick/src/compositor/lipstickcompositorwindow.h)
+set_target_properties(tst_windowclose PROPERTIES AUTOMOC ON)
+target_include_directories(tst_windowclose BEFORE PRIVATE stubs/windowclose ../lipstick/src/compositor ../lipstick/src)
+target_link_libraries(tst_windowclose PRIVATE Qt6::Core Qt6::Gui Qt6::Quick Qt6::WaylandCompositor
+	PkgConfig::wayland-client Threads::Threads)
