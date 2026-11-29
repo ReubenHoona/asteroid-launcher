@@ -625,13 +625,18 @@ var ADVENTURE = {
  * default Ocean (all_colorway index 28); Styles None (default), Numerals I, Numerals II, Dashes, Dots I (the bitmaps
  * tickstyle_numerals_i, _numerals_ii, _dashes_i, _dots_i, drawn untinted: white, Numerals II grey); Seconds on.
  * The hands are measured on the preview at 384 px (the hour a 30 px bar with round ends from the middle to 100 px,
- * the minute 7 px to 166 px, the seconds 2 px to 175 px over a 7 px dot), the styles on their bitmaps. */
+ * the minute 7 px to 166 px, the seconds 2 px to 175 px over a 7 px dot), the styles on their bitmaps.
+ * The hour hand (gma.j = glx 5, the hand of Analog, Pilot Bold and Pacific): "hour-hand-fill" (gly 10, 13.5 units, in
+ * the colour) over "hour-hand-outline" (gly 11, 15 units, a 1.5-unit stroke in the colour) and "hour-hand-black"
+ * (glx 17, black at 40 %); always-on the fill is at opacity 0 (gla 17), so the hand is its outline, 3 px in the colour
+ * with the inside black at 40 % (hourOutline, hourInside), the same width as awake. */
 var ANALOG_STYLES = ["none", "numerals1", "numerals2", "dashes", "dots"]
 var ANALOG_STYLE_NAMES = ["None", "Numerals I", "Numerals II", "Dashes", "Dots I"]
 var ANALOG = {
     // the centre slot (Center 74.5,120-117.5,163 units)
     bulb: box(149, 240, 86, 86),
-    hands: { hour: 100, hourWidth: 30, minute: 166, minuteWidth: 7, second: 175, secondWidth: 2, dot: 7 },
+    hands: { hour: 100, hourWidth: 30, hourOutline: 3, hourInside: 0.4, minute: 166, minuteWidth: 7, second: 175,
+             secondWidth: 2, dot: 7 },
     // Numerals I: 1 ... 12 upright on r 166 (17.5 px digits: Roboto 24 px), a tick every minute (r 181-188, 1 px)
     // and a longer one at the hours (r 177.5-187.5, 2 px), white at 87 %
     numerals1: { size: 24, radius: 166, alpha: 0.87, hour: [177.5, 187.5], hourWidth: 2, minute: [181, 188], minuteWidth: 1 },
@@ -690,12 +695,15 @@ function pilotBold(layout) {
     }
 }
 var PILOT_BOLD = {
-    // PilotBoldTextElement (gol: 49 units of text centred on an ellipse of 60 by 56 units round the middle): 12 at
-    // (192, 80), 3 at (312, 192), 6 at (192, 304), 9 at (72, 192); the preview's digits are 70.4 px tall with a 12 px
-    // stem: Roboto Bold 96 px
+    // PilotBoldTextElement (gol: 49 units of text centred on an ellipse of 60 by 56 units round the middle, 3 units of
+    // letter spacing; goa 10: gwvariablebeta_vf at wght 450, wdth 120, ROUN 50 (gni 7), always-on wght 200 (gni 8)):
+    // 12 at (192, 80), 3 at (312, 192), 6 at (192, 304), 9 at (72, 192), each one's ink centred there; stock's digits
+    // are 69.8 px tall (0.712 em of 98 px; the preview's 70.4 px) with an 11 px stem: Roboto Medium 96 px, always-on
+    // Light, digit by digit to stock's places and widths (EosNumeral, GS_DIGITS.pilotBold, pilotBoldAmbient)
     numerals: { size: 96, rx: 120, ry: 112 },
-    // the date (gop.b 145.83,87.5-171.83,105 units): a 2.5 px outline in the colour with 6 px corners, the day in white
-    // (16.8 px digits: Roboto Bold 23 px)
+    // the date (gop.b 145.83,87.5-171.83,105 units, StandardDateElement as Pilot's: the day in two digits, hvo.z(day,
+    // 2)): a 2.5 px outline in the colour with 6 px corners, the day in white (16.8 px digits: Roboto Bold 23 px,
+    // GS_DIGITS.date)
     window: { stroke: 2.5, radius: 6, size: 23 },
     // Dashes (tickstyle_cardinal_iv, tinted with the colour): a 1 px tick each minute (r 173-189.5, 89 %), a 5.6 px bar
     // at the eight hours between the quarters (r 150.5-190), a shorter one at the quarters (r 170-190)
@@ -743,7 +751,20 @@ var GS_DIGITS = {
         "0": [0.7980, 0.0423, 0.7558], "1": [0.2860, 0.0742, 0.2117], "2": [0.7045, 0.0470, 0.6552],
         "3": [0.6980, 0.0483, 0.6515], "4": [0.7310, 0.0222, 0.7130], "5": [0.6915, 0.0568, 0.6505],
         "6": [0.7185, 0.0423, 0.6853], "7": [0.6138, 0.0192, 0.5942], "8": [0.7350, 0.0442, 0.6910],
-        "9": [0.7185, 0.0333, 0.6763] } }
+        "9": [0.7185, 0.0333, 0.6763] } },
+    // Pilot Bold's numerals (goa 10, gni 7: gwvariablebeta_vf at wght 450, wdth 120, ROUN 50; gol: letter spacing
+    // 3 units of 49)
+    pilotBold: { ls: 3 / 49, d: {
+        "0": [0.7515, 0.0374, 0.7140], "1": [0.2477, 0.0697, 0.1780], "2": [0.6650, 0.0394, 0.6219],
+        "3": [0.6575, 0.0243, 0.6185], "4": [0.6907, 0.0160, 0.6787], "5": [0.6562, 0.0393, 0.6210],
+        "6": [0.6815, 0.0375, 0.6539], "7": [0.5763, 0.0126, 0.5636], "8": [0.6935, 0.0379, 0.6557],
+        "9": [0.6815, 0.0276, 0.6441] } },
+    // always-on (gni 8: wght 200, the same width and roundness and spacing)
+    pilotBoldAmbient: { ls: 3 / 49, d: {
+        "0": [0.7355, 0.0460, 0.6894], "1": [0.2125, 0.0862, 0.1262], "2": [0.6530, 0.0522, 0.5953],
+        "3": [0.6412, 0.0338, 0.5955], "4": [0.6725, 0.0308, 0.6458], "5": [0.6438, 0.0479, 0.5971],
+        "6": [0.6785, 0.0551, 0.6357], "7": [0.5537, 0.0252, 0.5285], "8": [0.6795, 0.0458, 0.6338],
+        "9": [0.6785, 0.0426, 0.6233] } }
 }
 // the width of a digit's ink in a stock instance (em), or 0
 function digitInk(metrics, d) {

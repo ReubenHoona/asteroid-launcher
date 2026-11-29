@@ -15,7 +15,9 @@ import "../eoskit/facekit.js" as Kit
  *    Dashes (12 dashes), Dots I (4 dots); they are white or grey whatever the colour, as stock draws the bitmaps
  *    untinted; Seconds on; Color: the long list of 51, default Ocean.
  * Always-on: the AP draws it once a minute (no hub drawing of hands yet, A-05), as the other analog faces
- * (eosHubDrawn false): the hands thin and dim, the second hand goes, the style's marks and the bulb dim.
+ * (eosHubDrawn false). As stock (gma.j: the hour hand's fill at opacity 0, gla 17), the hour hand is its outline, 3 px
+ * in the colour with the inside black at 40 %, as wide as awake; the minute hand thin, the second hand goes; the kit's
+ * always-on look dims them (Kit.AMBIENT_DIM), the style's marks and the bulb dim.
  * The numbers are Kit.ANALOG.
  */
 EosFace {
@@ -128,12 +130,15 @@ EosFace {
     }
 
     // ---- the hands ----
-    // a bar from the middle out to `length` px, `w` px wide, round ends
+    // a bar from the middle out to `length` px, `w` px wide, round ends; with an `outline` (px) only its outline in the
+    // colour, the inside black at `inside`
     component Bar: Item {
         id: bar
         property real length: 100
         property real w: 8
         property color color: "white"
+        property real outline: 0
+        property real inside: 0
         x: face.cx
         y: face.cy
         width: 0
@@ -144,14 +149,19 @@ EosFace {
             width: Math.max(1, bar.w * face.k)
             height: bar.length * face.k + width
             radius: width / 2
-            color: bar.color
+            color: bar.outline > 0 ? Qt.rgba(0, 0, 0, bar.inside) : bar.color
+            border.width: bar.outline * face.k
+            border.color: bar.color
             antialiasing: true
         }
     }
+    // the hour: a 30 px bar in the colour; always-on its outline (Kit.ANALOG: gma.j, gly 10/11, gla 17, glx 17)
     Bar {
         objectName: "eosAnalogHourHand"
         length: face.geo.hands.hour
-        w: face.geo.hands.hourWidth * face.thin
+        w: face.geo.hands.hourWidth
+        outline: face.awake ? 0 : face.geo.hands.hourOutline
+        inside: face.geo.hands.hourInside
         color: face.lit(face.accent)
         rotation: Kit.hourAngle(face.hour24, face.minute)
     }

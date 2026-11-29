@@ -24,7 +24,9 @@
  *  - A-10 (R7): the Pacific face (the ring of ticks, the triangle, capsules and round markers of each layout, the
  *    numerals in stock's boxes, the window, the slots, the outlines always-on), screenshots;
  *  - A-10 (R7): the Abstract face (the hour bar, the floating minute capsule, the seconds dot, the numerals style, the
- *    empty bulb, always-on), screenshots.
+ *    empty bulb, always-on), screenshots;
+ *  - A-10 (R9): Analog's and Pilot Bold's always-on hour hand as stock's outline; Pilot Bold's numerals and its date
+ *    digit by digit to stock's places and widths, the date in two digits, screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -657,6 +659,8 @@ Item {
             var s = findAll(f, "eosAnalogSecondHand")[0]
             compare([h.rotation, h.length, h.w], [304.5, 100, 30])
             compare(String(h.color), "#a2c2f7")
+            // awake the hour bar is filled (gly 10 over gly 11): no outline
+            compare([h.children[0].border.width, String(h.children[0].color)], [0, "#a2c2f7"])
             compare([m.rotation, m.length, m.w], [54, 166, 7])
             compare(String(m.color), "#ffffff")
             compare(String(f.dark), "#2e5fb0")
@@ -690,14 +694,21 @@ Item {
             f.eosStyle = { color: "charcoal" }
             compare(String(h.color), "#616161")
             compare(String(f.dark), "#a0a3ab")
-            // always-on: the AP draws it (no hub items), the hands thin and dim, no second hand
+            // always-on: the AP draws it (no hub items); as stock (gma.j: the fill at opacity 0, gla 17) the hour hand is
+            // its outline, as wide as awake: a 3 px outline in the colour (dimmed by the kit), black at 40 % inside; the
+            // minute thin and dim, no second hand
             at(10, 9, true)
             f = load("031-analog")
             tryCompare(f, "blend", 1, 5000)
             compare(findAll(f, "eosHubHour").length, 0)
             h = findAll(f, "eosAnalogHourHand")[0]
-            compare(h.w, 30 * Kit.HAND_AMBIENT_WIDTH)
+            compare([h.w, h.outline], [30, 3])
             compare(String(h.color), Kit.ambientColor("#a2c2f7"))
+            var cap = h.children[0]
+            compare([cap.width, cap.height, cap.y, cap.border.width, cap.radius], [30, 130, -115, 3, 15])
+            compare(String(cap.border.color), String(Kit.ambientColor("#a2c2f7")))
+            compare(String(cap.color), "#66000000")
+            compare(findAll(f, "eosAnalogMinuteHand")[0].w, 7 * Kit.HAND_AMBIENT_WIDTH)
             verify(!findAll(f, "eosAnalogSecondHand")[0].visible)
             shoot("analog-1009-ambient.png")
             ld.source = ""
@@ -793,27 +804,59 @@ Item {
             verify(w.visible)
             compare([w.x, w.y, w.width, w.height], [291.66, 175, 52, 35])
             compare(String(w.border.color), "#cce4df")
-            compare(findAll(f, "eosPilotDate")[0].text, "24")
-            // the numerals on gol's ellipse (60 by 56 units): Roboto Bold 96 px (the preview's 70.4 px digits), the 6 at
-            // (192, 304), in the colour
-            var six = findAll(f, "eosPilotNumeral")[1]
-            compare(six.font.pixelSize, 96)
-            compare(six.font.weight, Font.Bold)
+            // StandardDateElement: the day in two white digits, digit by digit as Pilot's (GS_DIGITS.date)
+            var day = findAll(f, "eosPilotDate")[0]
+            compare([day.text, day.size, day.weight], ["24", 23, Font.Bold])
+            compare(day.metrics, Kit.GS_DIGITS.date)
+            compare(String(day.color), "#ffffff")
+            near(pointOf(day), 291.66 + 26, 175 + 17.5, 0.01, "day")
+            // the numerals on gol's ellipse (60 by 56 units), each one's ink centred there: stock's wide Google Sans
+            // (wght 450, wdth 120) digit by digit in Roboto Medium 96 px (EosNumeral, GS_DIGITS.pilotBold; the preview's
+            // 70.4 px digits), the 6 at (192, 304), the 12 at (192, 80), in the colour
+            var six = numeralAt(f, "eosPilotNumeral", "6")
+            compare([six.size, six.weight, six.turn], [96, Font.Medium, 0])
+            compare(six.metrics, Kit.GS_DIGITS.pilotBold)
             compare(String(six.color), "#cce4df")
-            var m6 = middleOf(six)
-            verify(Math.abs(m6.x - 192) <= 0.5 && Math.abs(m6.y - 304) <= 0.5, m6.x + "," + m6.y)
-            bigProbe.font = six.font
+            near(pointOf(six), 192, 304, 0.5, "6")
+            near(pointOf(numeralAt(f, "eosPilotNumeral", "9")), 72, 192, 0.5, "9")
+            var twelve = numeralAt(f, "eosPilotNumeral", "12")
+            near(pointOf(twelve), 192, 80, 0.5, "12")
+            var digits6 = findAll(six, "eosNumeralDigit")
+            compare(digits6.length, 1)
+            bigProbe.font = digits6[0].font
             verify(Math.abs(bigProbe.tightBoundingRect("6").height - 70.4) <= 2, "six " + bigProbe.tightBoundingRect("6").height)
+            // the 6 as wide as stock's (0.6164 em), its ink middle on the ellipse
+            verify(Math.abs(digits6[0].x + digits6[0].mid) < 0.01, "6 at " + (digits6[0].x + digits6[0].mid))
+            verify(Math.abs(bigProbe.tightBoundingRect("6").width * digits6[0].wide - 0.6164 * 96) < 0.5, "6 width")
+            // "12" centred on its advances with gol's letter spacing (3 units of 49): the 1 a bar 34.9 px left of the
+            // middle, the 2's ink 14.6 px right of it and as wide as stock's (0.5825 em)
+            var offs = Kit.digitOffsets("12", Kit.GS_DIGITS.pilotBold)
+            verify(Math.abs(offs[0].dx + 0.3631) < 0.001 && Math.abs(offs[1].dx - 0.1526) < 0.001, JSON.stringify(offs))
+            var digits = findAll(twelve, "eosNumeralDigit")
+            compare(digits.length, 2)
+            verify(Math.abs(digits[0].x + digits[0].mid - offs[0].dx * 96) < 0.01, "1 at " + (digits[0].x + digits[0].mid))
+            compare(digits[0].wide, 1)
+            verify(Math.abs(digits[1].x + digits[1].mid - offs[1].dx * 96) < 0.01, "2 at " + (digits[1].x + digits[1].mid))
+            bigProbe.font = digits[1].font
+            verify(Math.abs(bigProbe.tightBoundingRect("2").width * digits[1].wide - 0.5825 * 96) < 0.5, "2 width")
             // Dashes: a tick each minute, bars at the hours, shorter ones at the quarters
             compare(findAll(f, "eosPilotTick").length, 48)
             compare(findAll(f, "eosPilotHourBar").length, 8)
             compare(findAll(f, "eosPilotQuarterBar").length, 4)
             // Analog's hands
             var h = findAll(f, "eosPilotHourHand")[0]
-            compare([h.rotation, h.length, h.w], [304.5, 100, 30])
+            compare([h.rotation, h.length, h.w, h.outline], [304.5, 100, 30, 0])
             compare(String(h.color), "#cce4df")
             compare(String(f.dark), "#9ecec4")
             shoot("pilotbold-1009.png")
+            // the day in two digits (StandardDateElement, hvo.z(day, 2)): a 0 before days 1-9
+            top.wallClock = { time: new Date(2026, 10, 5, 10, 9, 0) }
+            day = findAll(f, "eosPilotDate")[0]
+            compare(day.text, "05")
+            compare(findAll(day, "eosNumeralDigit").map(function (d) { return d.text }), ["0", "5"])
+            shoot("pilotbold-day5-1009.png")
+            at(10, 9, false)
+            compare(findAll(f, "eosPilotDate")[0].text, "24")
             // the other layouts
             f.eosStyle = { layout: "numerals", styles: "none" }
             compare(numeralTexts(f), ["12", "3", "6", "9"])
@@ -831,13 +874,26 @@ Item {
             compare([slotOf(f, "left").x, slotOf(f, "left").y, slotOf(f, "right").x], [48, 154, 252])
             compare([slotOf(f, "left").defaultSource, slotOf(f, "right").defaultSource], ["weather", "datemonth"])
             shoot("pilotbold-info2-1009.png")
-            // always-on: the AP draws it; the numerals thin and dim, no window, the bars outlined, no second hand
+            // always-on: the AP draws it; the numerals thin (stock's wght 200, GS_DIGITS.pilotBoldAmbient: Roboto Light)
+            // and dim, no window, the bars outlined; the hour hand its outline as Analog's (3 px in the colour, black at
+            // 40 % inside, 30 px wide); the minute thin, no second hand
             at(10, 9, true)
             f = load("033-pilot-bold")
             tryCompare(f, "blend", 1, 5000)
             compare(findAll(f, "eosHubHour").length, 0)
-            compare(findAll(f, "eosPilotNumeral")[0].font.weight, Font.Light)
+            var n12 = numeralAt(f, "eosPilotNumeral", "12")
+            compare([n12.weight, n12.size], [Font.Light, 96])
+            compare(n12.metrics, Kit.GS_DIGITS.pilotBoldAmbient)
+            compare(String(n12.color), String(Kit.ambientColor("#cce4df")))
+            near(pointOf(n12), 192, 80, 0.5, "12 always-on")
             verify(!findAll(f, "eosPilotWindow")[0].visible)
+            h = findAll(f, "eosPilotHourHand")[0]
+            compare([h.w, h.outline], [30, 3])
+            var cap = h.children[0]
+            compare([cap.width, cap.border.width, cap.radius], [30, 3, 15])
+            compare(String(cap.border.color), String(Kit.ambientColor("#cce4df")))
+            compare(String(cap.color), "#66000000")
+            compare(findAll(f, "eosPilotMinuteHand")[0].w, 7 * Kit.HAND_AMBIENT_WIDTH)
             verify(!findAll(f, "eosPilotSecondHand")[0].visible)
             shoot("pilotbold-1009-ambient.png")
             ld.source = ""
