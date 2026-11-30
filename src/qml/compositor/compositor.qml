@@ -436,6 +436,13 @@ Item {
         id: magnifier
         z: 7
     }
+    /* R11 C-19: Developer options > Debug layouts over the launcher's own items too, as stock's SysUI draws its
+     * views' bounds (the applications draw theirs: qml-asteroid's Application); nothing is made while it is off */
+    DebugLayoutOverlay {
+        id: debugLayout
+        z: 7.5
+        sceneRoot: root
+    }
     /* R7 C-19: Developer options > Pointer location, Show taps and Show rotary input, over everything as stock's
      * system overlays (nothing is made or run while the three are off) */
     InputDebug {

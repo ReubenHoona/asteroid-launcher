@@ -326,8 +326,10 @@ Item {
                                                                          : (watchfaceLoader.item ? watchfaceLoader.item : fallbackLoader.item)
             readonly property url activeSource: nightstandWatchfaceActive ? nightstandMode.watchfaceSource : watchFaceSource.value
             onActiveFaceChanged: Qt.callLater(desktop.checkSeconds)
+            // R11 C-19: Debug layouts draws a face as one item (stock draws a face as one surface)
             Loader {
                 id: nightstandWatchfaceLoader
+                property bool debugLayoutLeaf: true
                 opacity: nightstandWatchfaceActive ? 1.0 : 0.0
                 visible: opacity
                 anchors.fill: parent
@@ -339,12 +341,14 @@ Item {
             Loader {
                 id: fallbackLoader
                 objectName: "eosFallbackFace"
+                property bool debugLayoutLeaf: true
                 anchors.fill: parent
                 active: watchfaceLoader.status === Loader.Error
                 sourceComponent: Component { SimpleFace { } }
             }
             Loader {
                 id: watchfaceLoader
+                property bool debugLayoutLeaf: true
                 opacity: !nightstandWatchfaceActive ? 1.0 : 0.0
                 visible: opacity
                 Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.InCirc} }

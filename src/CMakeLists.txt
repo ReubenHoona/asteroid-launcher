@@ -242,6 +242,7 @@ set(QML_FILES
 	qml/compositor/WindowTransitions.qml
 	qml/compositor/OverlayArbiter.qml
 	qml/compositor/InputDebug.qml
+	qml/compositor/DebugLayoutOverlay.qml
 	qml/home/FaceLayer.qml
 	qml/home/Trays.qml
 	qml/home/TilesRing.qml
@@ -468,6 +469,7 @@ set_source_files_properties(qml/compositor/AppLifecycle.qml               PROPER
 set_source_files_properties(qml/compositor/WindowTransitions.qml          PROPERTIES QT_RESOURCE_ALIAS compositor/WindowTransitions.qml)
 set_source_files_properties(qml/compositor/OverlayArbiter.qml             PROPERTIES QT_RESOURCE_ALIAS compositor/OverlayArbiter.qml)
 set_source_files_properties(qml/compositor/InputDebug.qml                 PROPERTIES QT_RESOURCE_ALIAS compositor/InputDebug.qml)
+set_source_files_properties(qml/compositor/DebugLayoutOverlay.qml         PROPERTIES QT_RESOURCE_ALIAS compositor/DebugLayoutOverlay.qml)
 set_source_files_properties(qml/home/FaceLayer.qml                        PROPERTIES QT_RESOURCE_ALIAS home/FaceLayer.qml)
 set_source_files_properties(qml/home/Trays.qml                            PROPERTIES QT_RESOURCE_ALIAS home/Trays.qml)
 set_source_files_properties(qml/home/TilesRing.qml                        PROPERTIES QT_RESOURCE_ALIAS home/TilesRing.qml)
