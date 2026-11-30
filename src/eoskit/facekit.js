@@ -179,6 +179,9 @@ function accentEntry(id) {
     for (var s = 0; s < SHAPES_OWN.length; s++)
         if (SHAPES_OWN[s][0] === id)
             return SHAPES_OWN[s]
+    for (var b = 0; b < BOLD_DIGITAL_COLORWAYS.length; b++)
+        if (BOLD_DIGITAL_COLORWAYS[b][0] === id)
+            return BOLD_DIGITAL_COLORWAYS[b]
     return null
 }
 function accentName(id) {
@@ -765,6 +768,13 @@ var GS_DIGITS = {
         "3": [0.6575, 0.0243, 0.6185], "4": [0.6907, 0.0160, 0.6787], "5": [0.6562, 0.0393, 0.6210],
         "6": [0.6815, 0.0375, 0.6539], "7": [0.5763, 0.0126, 0.5636], "8": [0.6935, 0.0379, 0.6557],
         "9": [0.6815, 0.0276, 0.6441] } },
+    // Digital Bold's digits (BoldDigitalTimeElement: google_sans_flex.ttf of RWF's assets, its default instance, no
+    // letter spacing; Paint.Align.CENTER)
+    boldDigital: { ls: 0, d: {
+        "0": [0.7230, 0.0210, 0.7020], "1": [0.5300, -0.0130, 0.4580], "2": [0.5840, -0.0155, 0.5995],
+        "3": [0.6015, -0.0200, 0.5920], "4": [0.6265, -0.0123, 0.6530], "5": [0.5885, -0.0210, 0.5930],
+        "6": [0.6275, 0.0125, 0.6205], "7": [0.5390, -0.0190, 0.5600], "8": [0.6240, 0.0110, 0.6080],
+        "9": [0.6275, 0.0125, 0.6205] } },
     // always-on (gni 8: wght 200, the same width and roundness and spacing)
     pilotBoldAmbient: { ls: 3 / 49, d: {
         "0": [0.7355, 0.0460, 0.6894], "1": [0.2125, 0.0862, 0.1262], "2": [0.6530, 0.0522, 0.5953],
@@ -1091,6 +1101,61 @@ var SHAPES = {
 // the hours a layout shows (gca.bb: Cardinal hides 1, 2, 4, 5, 7, 8, 10, 11)
 function shapesHours(layout) {
     return layout === "cardinal" ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+
+/* Digital Bold (A-10; watch_face_bolddigital.xml, BoldDigitalWatchFaceService, BoldDigitalTimeElement; RWF gkz 7-9 (the
+ * time element, its states gla 3, 5, 7 and the slots gky 5, 13, 14), glj (the bounds; the layouts gla 4, 6), glh (each
+ * layout's sizes), glc (the colourways), gky 7-12; preview_bolddigital.png): the time as four very heavy digits, the hours
+ * over the minutes, each in its own tone, overlapping, each drawn with an outline that cuts into the ones drawn before.
+ * Color: its own six colourways (bolddigital_colorway, glc a-f: Pomelo, Melon, Lime, Spearmint, Aqua, Bubble Gum),
+ * default Pomelo; Layout Just Time (default), Radial (smaller digits on a tinted circle at the left, three bulbs at the
+ * right: Weather, Date and month, Heart rate at Radial's places). */
+var BOLD_DIGITAL_LAYOUTS = ["justtime", "radial"]
+var BOLD_DIGITAL_LAYOUT_NAMES = ["Just Time", "Radial"]
+// glc a-f: [id, name, b, c, d, e] (gdm: the primary b, the text c, the dark d, the light e)
+var BOLD_DIGITAL_COLORWAYS = [
+    ["bold-pomelo", "Pomelo", "#ffcbc9", "#f99586", "#ffcaed", "#fdb78f"],
+    ["bold-melon", "Melon", "#ffeece", "#ffb94f", "#ffd786", "#fdb78f"],
+    ["bold-lime", "Lime", "#f1ffb7", "#b0b692", "#d8ec81", "#d0d9aa"],
+    ["bold-spearmint", "Spearmint", "#b5d093", "#d3ff9b", "#699d87", "#adf7b9"],
+    ["bold-aqua", "Aqua", "#99f3ff", "#a2c2f7", "#9dffe8", "#aeb4ff"],
+    ["bold-bubble-gum", "Bubble Gum", "#c2f8ff", "#ffd3ab", "#ffb999", "#ffe7ab"]
+]
+BOLD_DIGITAL_COLORWAYS.forEach(function (a) { COLOR_ROLES[a[0]] = [a[3], a[4], a[5]] })
+var BOLD_DIGITAL_COLORS = BOLD_DIGITAL_COLORWAYS.map(function (a) { return a[0] })
+// the four digits' tones (BoldDigitalTimeElement.setColorway: j(), g(), e(), k() = b, c, e, d)
+function boldDigitalTones(id) {
+    return [colorRole(id, "b", "bold-pomelo"), colorRole(id, "c", "bold-pomelo"), colorRole(id, "e", "bold-pomelo"),
+            colorRole(id, "d", "bold-pomelo")]
+}
+var BOLD_DIGITAL = {
+    // glh JUST_TIME: 86 units, no circle, strokes 2 (always-on) and 8 units; the bounds glj.a 18.5,18.5-173.5,173.5 units
+    justtime: { cx: 192, cy: 192, size: 172, circle: 0, stroke: 16, ambientStroke: 4 },
+    // glh RADIAL: 64 units, the circle (the bounds' width / 2), strokes 1.5 and 6 units; the bounds glj.b 5,38-121,154
+    radial: { cx: 126, cy: 192, size: 128, circle: 116, stroke: 12, ambientStroke: 3 },
+    // the baselines of the two rows below the middle (em), the space between a pair (em), the circle's tint of the first
+    // tone (getBackgroundVisibleColor)
+    rows: [0.06625, 0.68375], gap: -0.12, circleDim: 0.2,
+    // the slots (Radial: Top 110,20 Center 132.5,74.5 Bottom 110,129 units, 43 across)
+    top: bulbAt(220, 40), center: bulbAt(265, 149), bottom: bulbAt(220, 258),
+    // ours: Outfit Black (the heavy geometric digits the image has: stock's font is Google's), at stock's size: its digits
+    // are as tall (0.736 em; stock 0.739)
+    family: "Outfit"
+}
+// the four digits: "hhmm" in 12 h (with the leading zero), "HHmm" in 24 h (BoldDigitalTimeElement i, j)
+function boldDigitalText(h24, m, use12) {
+    var h = use12 ? (h24 % 12 === 0 ? 12 : h24 % 12) : h24
+    return pad2(h) + pad2(m)
+}
+// where stock draws digit i (0 ... 3) of `text` for a layout's geometry: its ink's middle (x) and its baseline (y)
+function boldDigitalPlace(text, i, geo) {
+    var g = GS_DIGITS.boldDigital.d
+    var s = geo.size
+    var d = String(text)[i], p = String(text)[i % 2 === 0 ? i + 1 : i - 1]
+    var off = (g[d][0] + g[p][0]) * s / 4 + BOLD_DIGITAL.gap * s / 2
+    var adv = geo.cx + (i % 2 === 0 ? -off : off)
+    return { x: adv + ((g[d][1] + g[d][2]) / 2 - g[d][0] / 2) * s, y: geo.cy + BOLD_DIGITAL.rows[i < 2 ? 0 : 1] * s,
+             w: (g[d][2] - g[d][1]) * s }
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)

@@ -31,7 +31,9 @@
  *    the four bulbs, the minute numerals turned along the rim, always-on); Abstract's seconds dot in the light tone
  *    (gdo.d(), as Dial's); every new face loads without a QML warning; screenshots;
  *  - A-10 (R11): the Shapes face (its seven colourways, the twelve marks at the Lottie's rest places in their colours,
- *    Cardinal's four, the ring at 6, the hands, the bulb, always-on), screenshots.
+ *    Cardinal's four, the ring at 6, the hands, the bulb, always-on), screenshots;
+ *  - A-10 (R11): the Digital Bold face (its six colourways and four tones, "hhmm" with the leading zero, each digit
+ *    where stock's font puts it, the outlines, Radial's circle and bulbs, the outlined always-on digits), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -1406,6 +1408,108 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/038-shapes.qml"), "Shapes")
+        }
+
+        // ---- A-10 (R11): Digital Bold ----
+        function boldDigits(f) {
+            return findAll(f, "eosBoldDigit")
+        }
+        // where stock draws digit i of "hhmm" (BoldDigitalTimeElement.a: centred on its advance, the pair's advances / 4
+        // less 0.06 em from the middle; baselines 0.06625 and 0.68375 em below it), its ink's middle x and its baseline
+        function stockPlace(text, i, cx, cy, s) {
+            var g = Kit.GS_DIGITS.boldDigital.d
+            var d = text[i], p = text[i % 2 === 0 ? i + 1 : i - 1]
+            var off = (g[d][0] + g[p][0]) * s / 4 - 0.06 * s
+            var adv = cx + (i % 2 === 0 ? -off : off)
+            return { x: adv + ((g[d][1] + g[d][2]) / 2 - g[d][0] / 2) * s, y: cy + (i < 2 ? 0.06625 : 0.68375) * s }
+        }
+        function test_a10_digital_bold() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            var f = load("039-digital-bold")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            // its own six colourways (bolddigital_colorway, glc a-f), Pomelo; Layout Just Time (default), Radial
+            compare(f.eosOptions[0].labels, ["Pomelo", "Melon", "Lime", "Spearmint", "Aqua", "Bubble Gum"])
+            compare(f.opt("color"), "bold-pomelo")
+            compare(f.eosOptions[1].labels, ["Just Time", "Radial"])
+            compare(f.opt("layout"), "justtime")
+            compare(String(f.accent), "#ffcbc9")
+            // Just Time: no slot
+            compare(activeSlots(f), [])
+            // "hhmm": 10:09 is 1, 0 over 0, 9; the four tones (setColorway: j(), g(), e(), k() = b, c, e, d of glc a)
+            var ds = boldDigits(f)
+            compare(ds.map(function (d) { return d.text }).join(""), "1009")
+            compare(ds.map(function (d) { return String(d.fill) }), ["#ffcbc9", "#f99586", "#fdb78f", "#ffcaed"])
+            // the black outline (glh JUST_TIME: 8 units) round each digit, drawn before it, over the earlier ones
+            compare(ds.map(function (d) { return [String(d.outline), d.outlineWidth] }),
+                    [["#000000", 16], ["#000000", 16], ["#000000", 16], ["#000000", 16]])
+            // each digit where stock's font puts it (172 px, centred on (192, 192)): its ink's middle and its baseline
+            for (var i = 0; i < 4; i++) {
+                var p = stockPlace("1009", i, 192, 192, 172)
+                verify(Math.abs(ds[i].x - p.x) < 1e-6 && Math.abs(ds[i].y - p.y) < 1e-6, i + ": " + ds[i].x + "," + ds[i].y)
+                // the drawn ink's middle is there (Outfit Black, widened to stock's ink width but a 1)
+                var b = ds[i].inkBox()
+                near(Qt.point(b.x + b.width / 2, 0), p.x, 0, 0.75, "ink of " + i)
+                var g = Kit.GS_DIGITS.boldDigital.d[ds[i].text]
+                if (ds[i].text !== "1")
+                    verify(Math.abs(b.width - (g[2] - g[1]) * 172) < 1.5, "width of " + i + ": " + b.width)
+            }
+            // the preview's places (preview_bolddigital.png at 384 px): the 0 of the hours 177.6-293.6 x 78.4 down, the 9
+            // 188-292 x; stock's 9 hangs 9 px below the baseline (its font's tail), ours stands on it (309.6)
+            var b1 = ds[1].inkBox(), b3 = ds[3].inkBox()
+            verify(Math.abs(b1.x - 177.6) < 4 && Math.abs(b1.x + b1.width - 293.6) < 4 && Math.abs(b1.y - 78.4) < 4, JSON.stringify(b1))
+            verify(Math.abs(b3.x - 188) < 4 && Math.abs(b3.x + b3.width - 292) < 4 && Math.abs(b3.y + b3.height - 309.6) < 2, JSON.stringify(b3))
+            shoot("digitalbold-1009.png")
+            // 12 h keeps the leading zero ("hh"), 24 h is "HHmm"
+            at(9, 5, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "0905")
+            at(18, 33, false, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "1833")
+            at(0, 7, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "1207")
+            at(10, 9, false)
+            // Radial: 128 px on the circle (glj.b: centre 126, 192; r 116) filled with the first tone at 20 %, the outline
+            // in that colour (12 px); three bulbs (Top 110,20 Center 132.5,74.5 Bottom 110,129 units)
+            f.eosStyle = { layout: "radial", color: "bold-aqua" }
+            compare(activeSlots(f), ["bottom", "center", "top"])
+            var want = { top: [220, 40, "weather"], center: [265, 149, "datemonth"], bottom: [220, 258, "heartrate"] }
+            for (var id in want) {
+                var s = slotOf(f, id)
+                compare([s.x, s.y, s.width, s.shape, s.defaultSource], [want[id][0], want[id][1], 86, "bulb", want[id][2]])
+                verify(FE.slotTypes(s.shape, s.supportedTypes) !== null, id)
+            }
+            var circle = findAll(f, "eosBoldCircle")[0]
+            verify(circle.visible)
+            compare([circle.x, circle.y, circle.width], [10, 76, 232])
+            compare(String(circle.color), Kit.dim("#99f3ff", 0.2))
+            ds = boldDigits(f)
+            compare(ds.map(function (d) { return String(d.fill) }), ["#99f3ff", "#a2c2f7", "#aeb4ff", "#9dffe8"])
+            compare([String(ds[0].outline), ds[0].outlineWidth], [Kit.dim("#99f3ff", 0.2), 12])
+            for (i = 0; i < 4; i++) {
+                p = stockPlace("1009", i, 126, 192, 128)
+                verify(Math.abs(ds[i].x - p.x) < 1e-6 && Math.abs(ds[i].y - p.y) < 1e-6, "radial " + i)
+            }
+            shoot("digitalbold-radial-1009.png")
+            // always-on (gla 7): the digits are their outlines in the tones (2 units of Just Time, 1.5 of Radial) over a
+            // black fill, no circle, dimmed by the kit's always-on look; the AP draws it (the digits are shapes, no hub
+            // items)
+            at(10, 9, true)
+            f = load("039-digital-bold")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            ds = boldDigits(f)
+            compare(ds.map(function (d) { return [String(d.fill), String(d.outline), d.outlineWidth] }),
+                    [["#000000", Kit.ambientColor("#ffcbc9"), 4], ["#000000", Kit.ambientColor("#f99586"), 4],
+                     ["#000000", Kit.ambientColor("#fdb78f"), 4], ["#000000", Kit.ambientColor("#ffcaed"), 4]])
+            verify(!findAll(f, "eosBoldCircle")[0].visible)
+            shoot("digitalbold-1009-ambient.png")
+            f.eosStyle = { layout: "radial" }
+            compare(boldDigits(f)[0].outlineWidth, 3)
+            verify(!findAll(f, "eosBoldCircle")[0].visible)
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/039-digital-bold.qml"), "Digital Bold")
         }
     }
 }
