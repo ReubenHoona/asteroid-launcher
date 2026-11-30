@@ -29,7 +29,9 @@
  *    digit by digit to stock's places and widths, the date in two digits, screenshots;
  *  - A-10 (R11): the Dial face (the hollow hour hand, the floating minute capsule, the seconds dot in the light tone,
  *    the four bulbs, the minute numerals turned along the rim, always-on); Abstract's seconds dot in the light tone
- *    (gdo.d(), as Dial's); every new face loads without a QML warning; screenshots.
+ *    (gdo.d(), as Dial's); every new face loads without a QML warning; screenshots;
+ *  - A-10 (R11): the Shapes face (its seven colourways, the twelve marks at the Lottie's rest places in their colours,
+ *    Cardinal's four, the ring at 6, the hands, the bulb, always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -1315,6 +1317,95 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/037-dial.qml"), "Dial")
+        }
+
+        // ---- A-10 (R11): Shapes ----
+        function marksShown(f) {
+            return findAll(f, "eosShapesMark").filter(function (m) { return m.visible }).map(function (m) { return m.n })
+        }
+        function test_a10_shapes() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            top.wallClock = { time: new Date(2026, 10, 24, 10, 9, 36) }
+            var f = load("038-shapes")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            // its own seven colourways (shapes_colorway: Default, Pomelo, Limoncello, Jade, Ocean, Almond, Flamingo),
+            // Default; Layout Hours (default), Cardinal
+            compare(f.eosOptions[0].labels, ["Default", "Pomelo", "Limoncello", "Jade", "Ocean", "Almond", "Flamingo"])
+            compare(f.opt("color"), "shapes-default")
+            compare(f.eosOptions[1].labels, ["Hours", "Cardinal"])
+            compare(f.opt("layout"), "hours")
+            // the kit's accent (the bulb's tint, the theme's seed) is the colourway's primary, its hour colour
+            compare(String(f.accent), "#ea4335")
+            // one bulb (Center 73.82,119.85 units): Health
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            verify(Math.abs(c.x - 147.64) < 1e-9 && Math.abs(c.y - 239.7) < 1e-9, c.x + "," + c.y)
+            compare([c.width, c.height, c.shape, c.defaultSource], [86, 86, "bulb", "health"])
+            verify(FE.slotTypes(c.shape, c.supportedTypes) !== null)
+            // twelve marks, each in its hour's colour (gpo a: color01 ... color12), its middle where the Lottie rests
+            compare(marksShown(f), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+            var want = { 1: [276.81, 45.47, "#1e8e3e"], 2: [344.1, 103.9, "#fdd663"], 3: [365.61, 192, "#d93025"],
+                         4: [339.34, 277.43, "#8ab4f8"], 5: [277.03, 342, "#9334e6"], 6: [191.63, 359.09, "#ffffff"],
+                         7: [107.15, 338.96, "#81c995"], 8: [39.93, 280.07, "#f9ab00"], 9: [20.39, 192, "#f28b82"],
+                         10: [43.64, 105.36, "#1a73e8"], 11: [105.6, 41.75, "#c58af9"], 12: [192.04, 19.17, "#c4c4c4"] }
+            var marks = findAll(f, "eosShapesMark")
+            for (var i = 0; i < marks.length; i++) {
+                var w = want[marks[i].n]
+                compare(String(marks[i].color), w[2], "colour of " + marks[i].n)
+                near(marks[i].mapToItem(top, marks[i].cx, marks[i].cy), w[0], w[1], 0.6, "mark " + marks[i].n)
+            }
+            // the kinds: dots at 2, 8, 12, capsules at 1 and 7, rounded squares at 3 and 9 (9 turned 45 degrees), the
+            // triangles, pentagons as paths; at 6 a plain ring (stock's mark there is its maker's)
+            compare(marks.map(function (m) { return m.kind }).join(),
+                    "capsule,dot,square,path,path,ring,capsule,dot,square,path,path,dot")
+            // the hands: Analog's 30 px hour bar in the hour colour (#EA4335), a 7 px white minute hand with round ends
+            // from 4 px behind the middle to 174 px, a 2 px second hand to 176 px and an 8 px dot in the second colour
+            var h = findAll(f, "eosShapesHourHand")[0]
+            compare([h.rotation, h.length, h.w, h.outline], [304.5, 100, 30, 0])
+            compare(String(h.color), "#ea4335")
+            var m = findAll(f, "eosShapesMinuteHand")[0]
+            verify(Math.abs(m.rotation - 57.6) < 1e-9, m.rotation)
+            var mb = m.children[0]
+            compare([mb.width, mb.radius, mb.y, mb.height], [7, 3.5, -177.5, 185])
+            compare(String(mb.color), "#ffffff")
+            var s = findAll(f, "eosShapesSecondHand")[0]
+            verify(s.visible)
+            compare(s.rotation, 216)
+            compare([s.children[0].width, s.children[0].y, s.children[0].height], [2, -177, 179])
+            compare([s.children[1].width, s.children[1].radius], [8, 4])
+            compare(String(s.children[0].color), "#fad2cf")
+            compare(String(s.children[1].color), "#fad2cf")
+            shoot("shapes-1009.png")
+            // Cardinal: 12, 3, 6 and 9 alone
+            f.eosStyle = { layout: "cardinal" }
+            compare(marksShown(f), [3, 6, 9, 12])
+            // another colourway: Ocean's hour #A2C2F7, second #2E5FB0, the shape at 5 #00BCD6
+            f.eosStyle = { color: "ocean" }
+            compare(marksShown(f).length, 12)
+            compare(String(findAll(f, "eosShapesHourHand")[0].color), "#a2c2f7")
+            compare(String(findAll(f, "eosShapesSecondHand")[0].children[0].color), "#2e5fb0")
+            compare(String(findAll(f, "eosShapesMark").filter(function (x) { return x.n === 5 })[0].color), "#00bcd6")
+            compare(String(f.accent), "#a2c2f7")
+            shoot("shapes-ocean-1009.png")
+            // always-on: the AP draws it (no hub items); the marks stay (dimmed by the kit), the hour bar its 3 px
+            // outline (gma.j as Analog's), the minute dimmed, no second hand
+            at(10, 9, true)
+            f = load("038-shapes")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            compare(marksShown(f).length, 12)
+            compare(String(findAll(f, "eosShapesMark")[1].color), String(Kit.ambientColor("#fdd663")))
+            h = findAll(f, "eosShapesHourHand")[0]
+            compare([h.w, h.outline], [30, 3])
+            compare(String(h.color), String(Kit.ambientColor("#ea4335")))
+            compare(String(findAll(f, "eosShapesMinuteHand")[0].children[0].color), String(Kit.ambientColor("#ffffff")))
+            verify(!findAll(f, "eosShapesSecondHand")[0].visible)
+            shoot("shapes-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/038-shapes.qml"), "Shapes")
         }
     }
 }

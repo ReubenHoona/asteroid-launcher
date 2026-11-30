@@ -176,6 +176,9 @@ function accentEntry(id) {
     for (var k = 0; k < ADVENTURE_OWN.length; k++)
         if (ADVENTURE_OWN[k][0] === id)
             return ADVENTURE_OWN[k]
+    for (var s = 0; s < SHAPES_OWN.length; s++)
+        if (SHAPES_OWN[s][0] === id)
+            return SHAPES_OWN[s]
     return null
 }
 function accentName(id) {
@@ -997,6 +1000,97 @@ function dialTurn(deg) {
     if (a < 270)
         return a - 180
     return a - 360
+}
+
+/* Shapes (A-10; watch_face_shapes.xml, ShapesWatchFaceService; RWF gpk 5: the hands gma j, a and e (glx 5, 4, 13), the
+ * marks gph 7 (the Lottie "googleshapes", coloured per hour by gpj 7, the layouts by gca.bb), the slot gpt 0, the colours
+ * gpo/gpp; preview_shapes.png): twelve coloured shapes at the hours, Analog's hour bar, a white minute hand, a thin second
+ * hand, one bulb low in the middle. Color: its own seven colourways (Default, then Pomelo, Limoncello, Jade, Ocean, Almond,
+ * Flamingo), default Default; Layout Hours (default; every shape), Cardinal (12, 3, 6 and 9: gca.bb(2) hides the
+ * others); no Styles, no Seconds option. */
+var SHAPES_LAYOUTS = ["hours", "cardinal"]
+var SHAPES_LAYOUT_NAMES = ["Hours", "Cardinal"]
+// the colourways (gpo a-g, ShapesColorwayConfig): [id, name, hour (= the primary), minute, second, [01 ... 12]]
+var SHAPES_COLORWAYS = [
+    ["shapes-default", "Default", "#ea4335", "#ffffff", "#fad2cf",
+     ["#1e8e3e", "#fdd663", "#d93025", "#8ab4f8", "#9334e6", "#ffffff", "#81c995", "#f9ab00", "#f28b82", "#1a73e8",
+      "#c58af9", "#c4c4c4"]],
+    ["pomelo", "Pomelo", "#ffa49f", "#ffffff", "#d6524e",
+     ["#ffd3d1", "#ffd4b6", "#ffa79a", "#ffcaed", "#ffa9a7", "#ffa49f", "#fff1f1", "#fdb78f", "#ffcbc9", "#ffa79a",
+      "#ff7b78", "#ffa49f"]],
+    ["limoncello", "Limoncello", "#fcffb6", "#ffffff", "#d7db55",
+     ["#f2f593", "#cbbb75", "#fffa7a", "#f2f593", "#dcf085", "#fcffb6", "#fdffc5", "#dfd3a0", "#fffcb7", "#c8cc42",
+      "#f1ffb4", "#fcffb6"]],
+    ["jade", "Jade", "#beecdb", "#ffffff", "#859a8f",
+     ["#accfc2", "#abffdf", "#e5fffa", "#b0f1d9", "#b0f1d9", "#beecdb", "#759a8c", "#abffdf", "#cce4df", "#859a8f",
+      "#cce4df", "#beecdb"]],
+    ["ocean", "Ocean", "#a2c2f7", "#ffffff", "#2e5fb0",
+     ["#8ef1ff", "#6ea2fa", "#aedfff", "#b6daf1", "#00bcd6", "#a2c2f7", "#c4f8ff", "#0f53c6", "#dff2ff", "#8cc5ea",
+      "#b0e4ec", "#a2c2f7"]],
+    ["almond", "Almond", "#fcf7eb", "#ffffff", "#cac5bc",
+     ["#c4b575", "#dbbe9b", "#ffe9b9", "#ffbe5e", "#ffe5b2", "#fcf7eb", "#dfd3a0", "#d8a161", "#fcf7eb", "#ffe2a8",
+      "#ffd786", "#fcf7eb"]],
+    ["flamingo", "Flamingo", "#fabbff", "#ffffff", "#dd56e9",
+     ["#d593fe", "#e2d4ff", "#b952ea", "#a0a7ff", "#d0baff", "#fabbff", "#e5b9ff", "#947acc", "#e5b9ff", "#7a52ea",
+      "#d6c3ff", "#fabbff"]]
+]
+var SHAPES_COLORS = SHAPES_COLORWAYS.map(function (c) { return c[0] })
+// the one colourway not in the 35 (its name and primary for the picker and the kit's accent); its other roles as
+// ShapesWatchFaceService.u() makes the colourway a gdo: c the minute colour, d the second's, e the hour's
+var SHAPES_OWN = [["shapes-default", "Default", "#ea4335"]]
+COLOR_ROLES["shapes-default"] = ["#ffffff", "#fad2cf", "#ea4335"]
+function shapesColorway(id) {
+    for (var i = 0; i < SHAPES_COLORWAYS.length; i++)
+        if (SHAPES_COLORWAYS[i][0] === id)
+            return SHAPES_COLORWAYS[i]
+    return SHAPES_COLORWAYS[0]
+}
+// the colour of a part ("hour", "minute", "second", or 1 ... 12: the shape at that hour) of a colourway
+function shapesColor(id, part) {
+    var c = shapesColorway(id)
+    if (part === "hour")
+        return c[2]
+    if (part === "minute")
+        return c[3]
+    if (part === "second")
+        return c[4]
+    return c[5][part - 1]
+}
+/* The marks: lottiedata_googleshapes.json at rest (every shape's own animation and the minute's pop over; frame 2000),
+ * each layer's transforms applied and drawn on the 384 px face (576 px of the composition = 384 px), measured, not
+ * copied. Kinds: a dot (a circle), a capsule (a line with round ends), a square (rounded corners: the Lottie's Round
+ * Corners of 2 units), a path (the shape's own outline, an SVG path in px). At 6 stock draws a mark of its maker (a ring
+ * with a gap and a bar); ours is the ring alone, a plain shape. */
+var SHAPES = {
+    marks: [
+        { n: 1, kind: "capsule", from: [280.98, 38.44], to: [272.64, 52.50], width: 11.72 },
+        { n: 2, kind: "dot", c: [344.10, 103.90], r: 7.92 },
+        { n: 3, kind: "square", c: [365.61, 192], side: 19.69, radius: 4.38, turn: 0 },
+        { n: 4, kind: "path", c: [339.34, 277.43],
+          d: "M 330.88 285.55 C 328.40 285.55 326.85 282.87 328.09 280.73 L 336.54 266.03 C 337.78 263.88 340.88 263.88 342.12 266.03 L 350.59 280.71 C 351.83 282.86 350.28 285.54 347.81 285.54 Z" },
+        { n: 5, kind: "path", c: [277.03, 342.00],
+          d: "M 276.09 352.98 L 267.99 348.31 C 266.65 347.55 265.97 346.00 266.29 344.51 L 268.24 335.36 C 268.55 333.85 269.80 332.73 271.33 332.57 L 280.64 331.59 C 282.17 331.43 283.63 332.27 284.25 333.67 L 288.06 342.22 C 288.68 343.62 288.33 345.26 287.19 346.29 L 280.23 352.55 C 279.09 353.57 277.43 353.75 276.09 352.98 Z" },
+        { n: 6, kind: "ring", c: [191.63, 359.09], r: 8.69, width: 4.29 },
+        { n: 7, kind: "capsule", from: [102.98, 345.99], to: [111.32, 331.93], width: 11.72 },
+        { n: 8, kind: "dot", c: [39.93, 280.07], r: 7.64 },
+        { n: 9, kind: "square", c: [20.39, 192], side: 19.43, radius: 4.32, turn: 45 },
+        { n: 10, kind: "path", c: [43.64, 105.36],
+          d: "M 55.13 102.53 C 57.30 103.78 57.30 106.90 55.14 108.15 L 40.33 116.73 C 38.17 117.99 35.46 116.42 35.46 113.92 L 35.46 96.81 C 35.46 94.31 38.16 92.75 40.33 94.00 Z" },
+        { n: 11, kind: "path", c: [105.60, 41.75],
+          d: "M 95.75 36.31 L 103.48 30.69 C 104.74 29.76 106.46 29.76 107.73 30.69 L 115.45 36.31 C 116.73 37.22 117.26 38.85 116.77 40.35 L 113.82 49.44 C 113.33 50.94 111.94 51.95 110.38 51.95 L 100.82 51.95 C 99.26 51.95 97.87 50.94 97.38 49.44 L 94.43 40.35 C 93.95 38.87 94.47 37.23 95.75 36.31 Z" },
+        { n: 12, kind: "dot", c: [192.04, 19.17], r: 10.69 }
+    ],
+    // the slot (Center 73.82,119.85-116.82,162.85 units): Health
+    bulb: box(147.64, 239.7, 86, 86),
+    // the hands: the hour Analog's bar (glx 5, Kit.ANALOG.hands); the minute glx 4 (gly 7: 3.5 units wide with round ends,
+    // from 2 units behind the middle to 87 units); the seconds glx 13 (gly 3: a 1-unit line with round ends from 0.5 unit
+    // behind to 88 units; gly 8: a dot of 2 units' radius at the middle)
+    minute: { from: -4, to: 174, width: 7 },
+    second: { from: -1, to: 176, width: 2, dot: 8 }
+}
+// the hours a layout shows (gca.bb: Cardinal hides 1, 2, 4, 5, 7, 8, 10, 11)
+function shapesHours(layout) {
+    return layout === "cardinal" ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
