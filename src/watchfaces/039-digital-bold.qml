@@ -26,6 +26,7 @@ EosFace {
     id: face
 
     eosHubDrawn: false
+    seedColor: Kit.boldDigitalSeed(opt("color"))
 
     eosOptions: [
         Kit.colorOption("bold-pomelo", Kit.BOLD_DIGITAL_COLORS),

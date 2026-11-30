@@ -1438,6 +1438,9 @@ Item {
             compare(f.eosOptions[1].labels, ["Just Time", "Radial"])
             compare(f.opt("layout"), "justtime")
             compare(String(f.accent), "#ffcbc9")
+            // the theme's seed (gca.ad, BoldDigitalWatchFaceService.x()): the first tone, Bubble Gum's second
+            compare(f.seedColor, "#ffcbc9")
+            compare([Kit.boldDigitalSeed("bold-bubble-gum"), Kit.boldDigitalSeed("bold-aqua")], ["#ffd3ab", "#99f3ff"])
             // Just Time: no slot
             compare(activeSlots(f), [])
             // "hhmm": 10:09 is 1, 0 over 0, 9; the four tones (setColorway: j(), g(), e(), k() = b, c, e, d of glc a)
@@ -1537,6 +1540,9 @@ Item {
             compare(f.eosOptions[1].labels, ["Max", "Indices", "Minimal"])
             compare(f.opt("layout"), "indices")
             compare(activeSlots(f), [])
+            // the theme's seed (gca.ad, RotationWatchFaceService.v(): color-b): Skyrise's d, the text colour of the 35
+            compare(f.seedColor, "#90b6ff")
+            compare(Kit.rotationColors("cloud").seed, "#ffffff")
             // Skyrise: the hour #D4DDFF with black text, the minute #323AFF with white text, the second #FD7272
             var h = findAll(f, "eosRotationHourHand")[0], m = findAll(f, "eosRotationMinuteHand")[0]
             var s = findAll(f, "eosRotationSecondHand")[0]

@@ -1126,6 +1126,11 @@ var BOLD_DIGITAL_COLORWAYS = [
 ]
 BOLD_DIGITAL_COLORWAYS.forEach(function (a) { COLOR_ROLES[a[0]] = [a[3], a[4], a[5]] })
 var BOLD_DIGITAL_COLORS = BOLD_DIGITAL_COLORWAYS.map(function (a) { return a[0] })
+// the colour the theme is seeded with (gca.ad with BoldDigitalWatchFaceService.x(): color-a, the first tone; Bubble
+// Gum's color-b, gdo.e: its second)
+function boldDigitalSeed(id) {
+    return id === "bold-bubble-gum" ? colorRole(id, "c", "bold-pomelo") : colorRole(id, "b", "bold-pomelo")
+}
 // the four digits' tones (BoldDigitalTimeElement.setColorway: j(), g(), e(), k() = b, c, e, d)
 function boldDigitalTones(id) {
     return [colorRole(id, "b", "bold-pomelo"), colorRole(id, "c", "bold-pomelo"), colorRole(id, "e", "bold-pomelo"),
@@ -1204,6 +1209,8 @@ function rotationColors(id) {
     c.hourOutline = isDark(c.hour) ? c.minute : c.hour
     c.minuteOutline = isDark(c.minute) ? c.hour : c.minute
     c.ticksShown = dim(c.ticks, ROTATION.ticks.alpha)
+    // the theme's seed (gca.ad with RotationWatchFaceService.v(): color-b, gdo.e: own d; the 35: the text colour c)
+    c.seed = own ? own[3] : colorRole(id, "c", "skyrise")
     return c
 }
 ROTATION_OWN.forEach(function (a) { COLOR_ROLES[a[0]] = [a[2], a[5], a[4]] })

@@ -27,6 +27,7 @@ EosFace {
 
     eosHubDrawn: false
     readonly property bool eosUsesSeconds: true
+    seedColor: colors.seed
 
     eosOptions: [
         Kit.colorOption("skyrise", Kit.ROTATION_COLORS),
