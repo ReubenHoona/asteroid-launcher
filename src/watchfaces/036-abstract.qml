@@ -10,7 +10,8 @@ import "../eoskit/facekit.js" as Kit
  * (A-10). The time as three shapes (preview_abstract.png):
  *  - the hour: Analog's bar in the colour (30 px, round ends);
  *  - the minute: a short white capsule floating near the rim (12.2 px across, r 118-163);
- *  - the seconds: a 23 px dot going round on r 176.5 in the colour's dark tone (the second tone of a two-tone colour);
+ *  - the seconds: a 23 px dot going round on r 176.5 in the colour's light tone (gly 4, glz 7: gdo.d(), the light ramp,
+ *    else the second tone of a two-tone colour; Dial's dot is the same element);
  *  - no hands' middle; Styles None (default), Numerals (1 ... 12 upright in grey, untinted as stock's bitmap); one bulb
  *    low in the middle (Center), empty until a source is chosen (stock gives it none); Seconds on; Color: the long list
  *    of 51, default Charcoal.
@@ -36,8 +37,8 @@ EosFace {
     readonly property real cx: width / 2
     readonly property real cy: height / 2
     function lit(c) { return awake ? c : Kit.ambientColor(c) }
-    // the colour's dark tone (role d; the second tone of a two-tone one: Charcoal #A0A3AB)
-    readonly property color dark: Kit.colorRole(opt("color"), "d", "charcoal")
+    // the seconds dot's colour: the light tone, else the second tone of a two-tone colour (role l: Charcoal #A0A3AB)
+    readonly property color light: Kit.colorRole(opt("color"), "l", "charcoal")
 
     // ---- Numerals (grey whatever the colour, as stock draws the bitmap untinted) ----
     Repeater {
@@ -119,7 +120,7 @@ EosFace {
             width: face.geo.second.d * face.k
             height: width
             radius: width / 2
-            color: face.dark
+            color: face.light
             antialiasing: true
         }
     }

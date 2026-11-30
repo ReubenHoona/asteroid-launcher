@@ -188,7 +188,8 @@ function accentColor(id, fallbackId) {
         return a[2]
     return fallbackId !== undefined && fallbackId !== id ? accentColor(fallbackId) : "#ffffff"
 }
-// a role ("b", "c", "d", "e") of a colourway, as gdo.java answers it (see COLOR_ROLES)
+// a role ("b", "c", "d", "e") of a colourway, as gdo.java answers it (see COLOR_ROLES); "l" is gdo.d(): the light ramp,
+// else the text colour (the second tone of a two-tone colourway), the colour of glx 15's seconds dot (gly 4, glz 7)
 function colorRole(id, role, fallbackId) {
     var a = accentEntry(id)
     if (!a)
@@ -201,6 +202,8 @@ function colorRole(id, role, fallbackId) {
         return r ? r[1] : a[3]
     case "e":
         return r ? r[2] : a[2]
+    case "l":
+        return r ? r[2] : a[3]
     }
     return a[2]
 }
@@ -966,6 +969,34 @@ var ABSTRACT = {
     numerals: { size: 23, color: "#bdc1c6",
                 at: [[279.5, 40], [343.5, 104.5], [367.5, 191], [343.5, 281], [279.5, 341.5], [192.5, 369.5],
                      [105.5, 341.5], [41, 281], [17, 190.5], [48, 105], [106, 40], [193, 16.5]] }
+}
+
+/* Dial (A-10; watch_face_maniinvolo.xml, ManiInVoloWatchFaceService; RWF gmq 4: the hands gma d, m, g and c (glx 12, 8,
+ * 15, 11), the slots gmf 7-10, the styles gmf 6 (glq a, m, n, o); preview_maniinvolo.png): "hands in flight". Pilot's
+ * hollow hour hand (glx 8: glx 16, 17) in the colour, Abstract's white minute capsule floating near the rim (glx 11) and
+ * its seconds dot going round the rim (glx 15) in the colour's light tone (gly 4, glz 7: gdo.d(), role "l"); four bulbs at
+ * Classic's places; the minutes' numbers round the rim. Color: the 35, default Pear (index 18); Styles None, Numerals I
+ * (default; 00, 05 ... 55: tickstyle_wrap_i), Numerals II (00, 10 ... 50: tickstyle_wrap_ii), Numerals III (1 ... 12:
+ * tickstyle_numerals_iv, Abstract's), drawn untinted; Seconds on. */
+var DIAL_STYLES = ["none", "numerals1", "numerals2", "numerals3"]
+var DIAL_STYLE_NAMES = ["None", "Numerals I", "Numerals II", "Numerals III"]
+var DIAL = {
+    // the slots (Left 29.84,73.85 Top 74.5,30.18 Right 119.16,73.85 Bottom 74.5,119.5 units, 43 across): Weather, Health,
+    // Date and month, Steps
+    left: bulbAt(59.68, 147.7), top: bulbAt(149, 60.36), right: bulbAt(238.32, 147.7), bottom: bulbAt(149, 239),
+    // tickstyle_wrap_i and _ii (measured): the minutes' numbers in #BDC1C6, 17 px digits with 3.5 px stems (Roboto Medium
+    // 23 px, as tickstyle_numerals_iv's), each one's ink middle on r 179 at its minute, turned along the rim (dialTurn)
+    wrap: { size: 23, radius: 179, color: "#bdc1c6", step1: 5, step2: 10 }
+}
+// the turn of a rim numeral at `deg` (clockwise from 12) as tickstyle_wrap_i draws them: from 10 to 2 o'clock (and at 3
+// and 9) its top out, from 4 to 8 o'clock its top to the middle
+function dialTurn(deg) {
+    var a = ((deg % 360) + 360) % 360
+    if (a <= 90)
+        return a
+    if (a < 270)
+        return a - 180
+    return a - 360
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
