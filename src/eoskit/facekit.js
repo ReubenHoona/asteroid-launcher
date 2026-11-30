@@ -182,6 +182,9 @@ function accentEntry(id) {
     for (var b = 0; b < BOLD_DIGITAL_COLORWAYS.length; b++)
         if (BOLD_DIGITAL_COLORWAYS[b][0] === id)
             return BOLD_DIGITAL_COLORWAYS[b]
+    for (var r = 0; r < ROTATION_OWN.length; r++)
+        if (ROTATION_OWN[r][0] === id)
+            return [ROTATION_OWN[r][0], ROTATION_OWN[r][1], ROTATION_OWN[r][6]]
     return null
 }
 function accentName(id) {
@@ -1156,6 +1159,93 @@ function boldDigitalPlace(text, i, geo) {
     var adv = geo.cx + (i % 2 === 0 ? -off : off)
     return { x: adv + ((g[d][1] + g[d][2]) / 2 - g[d][0] / 2) * s, y: geo.cy + BOLD_DIGITAL.rows[i < 2 ? 0 : 1] * s,
              w: (g[d][2] - g[d][1]) * s }
+}
+
+/* Rotation (A-10; watch_face_rotation.xml, RotationWatchFaceService; RWF goa 15-18 (the elements, the slots, the styles,
+ * the colourways), gpf (the hands: 2 the hour, 3 the minute, 4 the seconds; 18 and 1 the texts on them; 0 the indices
+ * bitmap, 7 the indices Lottie; 5, 10, 15 the layouts), gpc, gon 18-20, gpe, gpg, gox (their states), gpb/goz/gpa (the
+ * colourways), HandTextAnimationElement (the texts), gca.bf; preview_rotation.png): wide hands with the date on the hour
+ * hand and the weekday on the minute hand, a thin second hand, twelve faint indices and, where the second hand is, a disc
+ * with the hour's numeral. Color: its own six colourways (Burnt Sage, Skyrise, Umber, Rain Forest, Neon Sage, Ember) then
+ * the 35 (41, default Skyrise); Layout Max (four bulbs), Indices (default), Minimal (no indices). */
+var ROTATION_LAYOUTS = ["max", "indices", "minimal"]
+var ROTATION_LAYOUT_NAMES = ["Max", "Indices", "Minimal"]
+// gpb a-f (goz c, d, e, f, g): [id, name, c, d, e, f, g]
+var ROTATION_OWN = [
+    ["burnt-sage", "Burnt Sage", "#6a7a74", "#ff8888", "#c8ffde", "#e2ff74", "#6a7a74"],
+    ["skyrise", "Skyrise", "#d4ddff", "#90b6ff", "#323aff", "#fd7272", "#323aff"],
+    ["umber", "Umber", "#5a554a", "#fff2d9", "#d0be9c", "#eeff86", "#d0be9c"],
+    ["rain-forest", "Rain Forest", "#c0e0e2", "#67d6e5", "#77ffb6", "#ff6752", "#c0e0e2"],
+    ["neon-sage", "Neon Sage", "#fff6a1", "#52ffcb", "#8ae9ec", "#ff5ad1", "#52ffcb"],
+    ["ember", "Ember", "#ffbaaf", "#eb6552", "#fffa86", "#ff4651", "#eb6552"]
+]
+var ROTATION_COLORS = ROTATION_OWN.map(function (a) { return a[0] }).concat(accentIds())
+// gca.be: a dark colour (its channels sum to less than 1.5)
+function isDark(color) {
+    var m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/.exec(String(color))
+    return m ? (parseInt(m[1], 16) + parseInt(m[2], 16) + parseInt(m[3], 16)) / 255 < 1.5 : false
+}
+/* The colours of a Rotation colourway (gpa: an own colourway's goz c, d, e, f, g, or a colour of the 35 with its dark and
+ * light tones): the hour hand f() (own c; the 35: the colour at 30 %), the minute hand h() (own e; the 35: the light tone),
+ * the second hand k() (own f; the 35: the dark tone), the indices g() at 30 % (own d; the 35: the colour; gca.bf), the disc
+ * d() (own e; the 35: the colour). The texts (gpg 4, 10): black on a light hand, white on a dark one; always-on (gox 2,
+ * gpg 8) a hand is black with a 2 px outline, its text in the outline's colour: the hand's own colour, or the other
+ * hand's when its own is dark. */
+function rotationColors(id) {
+    var own = null
+    for (var i = 0; i < ROTATION_OWN.length; i++)
+        if (ROTATION_OWN[i][0] === id)
+            own = ROTATION_OWN[i]
+    var c = own ? { hour: own[2], minute: own[4], second: own[5], ticks: own[3], disc: own[4] }
+                : { hour: dim(accentColor(id, "skyrise"), 0.3), minute: colorRole(id, "e", "skyrise"),
+                    second: colorRole(id, "d", "skyrise"), ticks: accentColor(id, "skyrise"), disc: accentColor(id, "skyrise") }
+    c.hourText = isDark(c.hour) ? "#ffffff" : "#000000"
+    c.minuteText = isDark(c.minute) ? "#ffffff" : "#000000"
+    c.hourOutline = isDark(c.hour) ? c.minute : c.hour
+    c.minuteOutline = isDark(c.minute) ? c.hour : c.minute
+    c.ticksShown = dim(c.ticks, ROTATION.ticks.alpha)
+    return c
+}
+ROTATION_OWN.forEach(function (a) { COLOR_ROLES[a[0]] = [a[2], a[5], a[4]] })
+var ROTATION = {
+    // the slots (Max: Left 36,74 Top 74,36 Right 112,74 Bottom 74,112 units, 44 across): Heart rate, Weather, Steps, Health
+    left: box(72, 148, 88, 88), top: box(148, 72, 88, 88), right: box(224, 148, 88, 88), bottom: box(148, 224, 88, 88),
+    // the hour (gpf 14: 19 units wide, from 10 units behind the middle, 75 long, round ends); always-on black (gpf 16) in a
+    // 1-unit outline 20 units wide and 76 long (gpf 17)
+    hour: { from: -20, to: 130, width: 38, outlineTo: 132, outlineWidth: 40, stroke: 2 },
+    // the minute (gpc 18: 11 units wide, from 6 behind, 93 long); always-on black in an outline 12 wide and 94 long
+    minute: { from: -12, to: 174, width: 22, outlineTo: 176, outlineWidth: 24, stroke: 2 },
+    // the seconds (gon: a 2-unit line with round ends from 4 units behind to 83, a tail 8 units wide from 22 behind, a disc
+    // of 8 units' radius at the middle; gpc 1: a black circle of 3 units' radius with a 1-unit outline)
+    second: { from: -8, to: 166, width: 4, tail: 44, tailWidth: 16, disc: 16, hole: 7 },
+    // the texts (HandTextAnimationElement: 16 units of a wide, very bold face drawn into a bitmap twice the hand's size,
+    // so 8 units on the hand; centred across it; the end towards the tip where the preview has it): "MMMd" on the hour,
+    // "EEEE" on the minute, upper case. Each reads outwards in its window (the minute from :05 to :35, the hour from 1 to
+    // 7 o'clock: rotation 270) and inwards otherwise, so it is never upside down
+    // (Roboto Black 1.2 times wider with 1 px between the letters: THURSDAY 103 px long as the preview's)
+    text: { size: 16, stretch: 1.2, spacing: 1, hourEnd: 120, minuteEnd: 155.6, hourWindow: [1, 7], minuteWindow: [5, 35] },
+    // the indices (indices.png and the Lottie's rectangles: 12, r 140.5-191.5, 7 px, round ends) at 30 %
+    ticks: { from: 140.5, to: 191.5, width: 7, alpha: 0.3 },
+    // the disc of the Lottie at the hour the second hand points at (preview: 60.8 px on r 158.8, a black italic numeral
+    // 38 px tall: Roboto Black Italic 54 px)
+    disc: { r: 30.4, at: 158.8, numeral: 54 }
+}
+// the hour hand's text (stock's best "MMMd" pattern, upper case): the month's short name and the day, in the order of the
+// locale's short date
+function rotationDateText(date, locale) {
+    var f = String(locale.dateFormat(1))
+    var mon = locale.monthName(date.getMonth(), 1)
+    var dayFirst = f.indexOf("d") >= 0 && f.indexOf("d") < f.indexOf("M")
+    return (dayFirst ? date.getDate() + " " + mon : mon + " " + date.getDate()).toUpperCase()
+}
+// the hours whose index the second hand is at (the disc's), 0 ... 11 (0 is 12)
+function rotationDiscHour(second) { return Math.round(second / 5) % 12 }
+// whether a hand's text reads outwards (towards the tip) at a time: the minute's from :05 to :35, the hour's from 1 to 7
+function rotationOutward(hand, h24, m) {
+    if (hand === "minute")
+        return m >= ROTATION.text.minuteWindow[0] && m < ROTATION.text.minuteWindow[1]
+    var h = h24 % 12
+    return h >= ROTATION.text.hourWindow[0] && h < ROTATION.text.hourWindow[1]
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
