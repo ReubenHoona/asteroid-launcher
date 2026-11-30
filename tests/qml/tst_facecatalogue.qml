@@ -26,7 +26,17 @@
  *  - A-10 (R7): the Abstract face (the hour bar, the floating minute capsule, the seconds dot, the numerals style, the
  *    empty bulb, always-on), screenshots;
  *  - A-10 (R9): Analog's and Pilot Bold's always-on hour hand as stock's outline; Pilot Bold's numerals and its date
- *    digit by digit to stock's places and widths, the date in two digits, screenshots.
+ *    digit by digit to stock's places and widths, the date in two digits, screenshots;
+ *  - A-10 (R11): the Dial face (the hollow hour hand, the floating minute capsule, the seconds dot in the light tone,
+ *    the four bulbs, the minute numerals turned along the rim, always-on); Abstract's seconds dot in the light tone
+ *    (gdo.d(), as Dial's); every new face loads without a QML warning; screenshots;
+ *  - A-10 (R11): the Shapes face (its seven colourways, the twelve marks at the Lottie's rest places in their colours,
+ *    Cardinal's four, the ring at 6, the hands, the bulb, always-on), screenshots;
+ *  - A-10 (R11): the Digital Bold face (its six colourways and four tones, "hhmm" with the leading zero, each digit
+ *    where stock's font puts it, the outlines, Radial's circle and bulbs, the outlined always-on digits), screenshots;
+ *  - A-10 (R11): the Rotation face (its 41 colours and their hand, text and index colours, the hands, the date and the
+ *    weekday on them and which way they read, the indices per layout, the disc at the second hand, Max's bulbs,
+ *    always-on), screenshots.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -1178,9 +1188,10 @@ Item {
                    p.x + "," + p.y)
             compare(findAll(f, "eosAbstractNumeral").length, 0)
             shoot("abstract-1009.png")
-            // a one-tone colour: the dot in its dark tone (Mint d #50CD9D)
+            // a one-tone colour: the dot in its light tone (glx 15's dot is gly 4, coloured by glz 7 with gdo.d(): the
+            // light ramp, else the second tone; Mint e #CCFFED; preview_maniinvolo.png has Pear's light #E5FFC5)
             f.eosStyle = { color: "mint" }
-            compare(String(findAll(f, "eosAbstractSecond")[0].children[0].color), "#50cd9d")
+            compare(String(findAll(f, "eosAbstractSecond")[0].children[0].color), "#ccffed")
             // Numerals: 1 ... 12 upright in #BDC1C6 (Roboto Medium 23 px), their ink middles on the bitmap's
             f.eosStyle = { styles: "numerals" }
             var nums = findAll(f, "eosAbstractNumeral")
@@ -1207,6 +1218,424 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/036-abstract.qml"), "Abstract")
+        }
+
+        // ---- A-10 (R11): Dial ----
+        // the middle of a numeral's ink (a Text whose ink the face centres on its parent's origin) on the screen
+        function inkMiddle(t) {
+            bigProbe.font = t.font
+            var r = bigProbe.tightBoundingRect(t.text)
+            return t.mapToItem(top, r.x + r.width / 2, Kit.DIGIT_CENTER * t.font.pixelSize)
+        }
+        function test_a10_dial() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            top.wallClock = { time: new Date(2026, 10, 24, 10, 9, 36) }
+            var f = load("037-dial")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "styles", "seconds"])
+            // the 35, Pear (index 18); Styles None, Numerals I (default), Numerals II, Numerals III; Seconds on
+            compare(f.eosOptions[0].values.length, 35)
+            compare(f.eosOptions[0].values[18], "pear")
+            compare(f.opt("color"), "pear")
+            compare(f.eosOptions[1].labels, ["None", "Numerals I", "Numerals II", "Numerals III"])
+            compare([f.opt("styles"), f.opt("seconds")], ["numerals1", true])
+            // four bulbs (Left 29.84,73.85 Top 74.5,30.18 Right 119.16,73.85 Bottom 74.5,119.5 units, 43 across): Weather,
+            // Health, Date and month, Steps
+            compare(activeSlots(f), ["bottom", "left", "right", "top"])
+            var want = { left: [59.68, 147.7, "weather"], top: [149, 60.36, "health"], right: [238.32, 147.7, "datemonth"],
+                         bottom: [149, 239, "steps"] }
+            for (var id in want) {
+                var s = slotOf(f, id)
+                verify(Math.abs(s.x - want[id][0]) < 1e-9 && Math.abs(s.y - want[id][1]) < 1e-9, id + " at " + s.x + "," + s.y)
+                compare([s.width, s.height, s.shape, s.defaultSource], [86, 86, "bulb", want[id][2]])
+                verify(FE.slotTypes(s.shape, s.supportedTypes) !== null, id)
+            }
+            // the hour (gma.m = glx 8): a hollow capsule 30 px across from 15 px behind the middle to 115 px, a 3 px
+            // outline in the colour (Pear #C7FF81), black at 40 % inside
+            var h = findAll(f, "eosDialHourHand")[0]
+            compare(h.rotation, 304.5)
+            var cap = h.children[0]
+            compare([cap.width, cap.height, cap.y, cap.radius, cap.border.width], [30, 130, -115, 15, 3])
+            compare(String(cap.border.color), "#c7ff81")
+            compare(String(cap.color), "#66000000")
+            // the minute (gma.c = glx 11): a white capsule floating near the rim, 12.2 px across from r 118 to 163.1
+            var m = findAll(f, "eosDialMinute")[0]
+            verify(Math.abs(m.rotation - 57.6) < 1e-9, m.rotation)
+            compare([m.children[0].width, m.children[0].radius, m.children[0].y], [12.22, 6.11, -163.14])
+            verify(Math.abs(m.children[0].height - 45.14) < 1e-9, m.children[0].height)
+            compare(String(m.children[0].color), "#ffffff")
+            // the seconds (gma.g = glx 15): a 23 px dot going round on r 176.5 in the light tone (Pear #E5FFC5)
+            var sec = findAll(f, "eosDialSecond")[0]
+            verify(sec.visible)
+            compare(sec.rotation, 216)
+            compare([sec.children[0].width, sec.children[0].radius, sec.children[0].y], [23, 11.5, -188])
+            compare(String(sec.children[0].color), "#e5ffc5")
+            // Numerals I (tickstyle_wrap_i): 00, 05 ... 55, grey (#BDC1C6, untinted), Roboto Medium 23 px, each one's ink
+            // middle on r 179 at its minute, turned along the rim: the tops out from 10 to 2 o'clock, in from 4 to 8
+            var nums = findAll(f, "eosDialNumeral")
+            compare(nums.map(function (n) { return n.text }).join(), "00,05,10,15,20,25,30,35,40,45,50,55")
+            compare([nums[0].font.pixelSize, nums[0].font.weight, String(nums[0].color)], [23, Font.Medium, "#bdc1c6"])
+            compare(nums.map(function (n) { return n.parent.rotation }), [0, 30, 60, 90, -60, -30, 0, 30, 60, -90, -60, -30])
+            for (var i = 0; i < 12; i++)
+                near(inkMiddle(nums[i]), 192 + 179 * Math.sin(i * Math.PI / 6), 192 - 179 * Math.cos(i * Math.PI / 6), 0.6,
+                     nums[i].text)
+            compare([Kit.dialTurn(0), Kit.dialTurn(90), Kit.dialTurn(120), Kit.dialTurn(180), Kit.dialTurn(240),
+                     Kit.dialTurn(270), Kit.dialTurn(330)], [0, 90, -60, 0, 60, -90, -30])
+            shoot("dial-1009.png")
+            // Numerals II (tickstyle_wrap_ii): 00, 10 ... 50 at their minutes
+            f.eosStyle = { styles: "numerals2" }
+            nums = findAll(f, "eosDialNumeral")
+            compare(nums.map(function (n) { return n.text }).join(), "00,10,20,30,40,50")
+            near(inkMiddle(nums[2]), 192 + 179 * Math.sin(2 * Math.PI / 3), 192 - 179 * Math.cos(2 * Math.PI / 3), 0.6, "20")
+            compare(nums[2].parent.rotation, -60)
+            // Numerals III (tickstyle_numerals_iv, Abstract's): 1 ... 12 upright where the bitmap has them
+            f.eosStyle = { styles: "numerals3", color: "ocean" }
+            nums = findAll(f, "eosDialNumeral")
+            compare(nums.map(function (n) { return n.text }).join(), "1,2,3,4,5,6,7,8,9,10,11,12")
+            compare(nums.map(function (n) { return n.parent.rotation }).filter(function (r) { return r !== 0 }).length, 0)
+            near(inkMiddle(nums[9]), 48, 105, 0.6, "10")
+            near(inkMiddle(nums[2]), 367.5, 191, 0.6, "3")
+            compare(String(findAll(f, "eosDialNumeral")[0].color), "#bdc1c6")
+            // the colour follows: Ocean's outline #A2C2F7 and its light tone #C0D8FF
+            compare(String(findAll(f, "eosDialHourHand")[0].children[0].border.color), "#a2c2f7")
+            compare(String(findAll(f, "eosDialSecond")[0].children[0].color), "#c0d8ff")
+            shoot("dial-numerals3-1009.png")
+            f.eosStyle = { styles: "none" }
+            compare(findAll(f, "eosDialNumeral").length, 0)
+            // always-on: the AP draws it (no hub items); as stock the hollow hour hand stays (its outline, dimmed by the
+            // kit), the minute capsule as wide, the numerals stay (dimmed), no seconds dot
+            at(10, 9, true)
+            f = load("037-dial")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            cap = findAll(f, "eosDialHourHand")[0].children[0]
+            compare([cap.width, cap.border.width], [30, 3])
+            compare(String(cap.border.color), String(Kit.ambientColor("#c7ff81")))
+            compare(findAll(f, "eosDialMinute")[0].children[0].width, 12.22)
+            compare(String(findAll(f, "eosDialMinute")[0].children[0].color), String(Kit.ambientColor("#ffffff")))
+            verify(!findAll(f, "eosDialSecond")[0].visible)
+            nums = findAll(f, "eosDialNumeral")
+            compare(nums.length, 12)
+            compare(String(nums[0].color), String(Kit.ambientColor("#bdc1c6")))
+            shoot("dial-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/037-dial.qml"), "Dial")
+        }
+
+        // ---- A-10 (R11): Shapes ----
+        function marksShown(f) {
+            return findAll(f, "eosShapesMark").filter(function (m) { return m.visible }).map(function (m) { return m.n })
+        }
+        function test_a10_shapes() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            top.wallClock = { time: new Date(2026, 10, 24, 10, 9, 36) }
+            var f = load("038-shapes")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            // its own seven colourways (shapes_colorway: Default, Pomelo, Limoncello, Jade, Ocean, Almond, Flamingo),
+            // Default; Layout Hours (default), Cardinal
+            compare(f.eosOptions[0].labels, ["Default", "Pomelo", "Limoncello", "Jade", "Ocean", "Almond", "Flamingo"])
+            compare(f.opt("color"), "shapes-default")
+            compare(f.eosOptions[1].labels, ["Hours", "Cardinal"])
+            compare(f.opt("layout"), "hours")
+            // the kit's accent (the bulb's tint, the theme's seed) is the colourway's primary, its hour colour
+            compare(String(f.accent), "#ea4335")
+            // one bulb (Center 73.82,119.85 units): Health
+            compare(activeSlots(f), ["center"])
+            var c = slotOf(f, "center")
+            verify(Math.abs(c.x - 147.64) < 1e-9 && Math.abs(c.y - 239.7) < 1e-9, c.x + "," + c.y)
+            compare([c.width, c.height, c.shape, c.defaultSource], [86, 86, "bulb", "health"])
+            verify(FE.slotTypes(c.shape, c.supportedTypes) !== null)
+            // twelve marks, each in its hour's colour (gpo a: color01 ... color12), its middle where the Lottie rests
+            compare(marksShown(f), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+            var want = { 1: [276.81, 45.47, "#1e8e3e"], 2: [344.1, 103.9, "#fdd663"], 3: [365.61, 192, "#d93025"],
+                         4: [339.34, 277.43, "#8ab4f8"], 5: [277.03, 342, "#9334e6"], 6: [191.63, 359.09, "#ffffff"],
+                         7: [107.15, 338.96, "#81c995"], 8: [39.93, 280.07, "#f9ab00"], 9: [20.39, 192, "#f28b82"],
+                         10: [43.64, 105.36, "#1a73e8"], 11: [105.6, 41.75, "#c58af9"], 12: [192.04, 19.17, "#c4c4c4"] }
+            var marks = findAll(f, "eosShapesMark")
+            for (var i = 0; i < marks.length; i++) {
+                var w = want[marks[i].n]
+                compare(String(marks[i].color), w[2], "colour of " + marks[i].n)
+                near(marks[i].mapToItem(top, marks[i].cx, marks[i].cy), w[0], w[1], 0.6, "mark " + marks[i].n)
+            }
+            // the kinds: dots at 2, 8, 12, capsules at 1 and 7, rounded squares at 3 and 9 (9 turned 45 degrees), the
+            // triangles, pentagons as paths; at 6 a plain ring (stock's mark there is its maker's)
+            compare(marks.map(function (m) { return m.kind }).join(),
+                    "capsule,dot,square,path,path,ring,capsule,dot,square,path,path,dot")
+            // the hands: Analog's 30 px hour bar in the hour colour (#EA4335), a 7 px white minute hand with round ends
+            // from 4 px behind the middle to 174 px, a 2 px second hand to 176 px and an 8 px dot in the second colour
+            var h = findAll(f, "eosShapesHourHand")[0]
+            compare([h.rotation, h.length, h.w, h.outline], [304.5, 100, 30, 0])
+            compare(String(h.color), "#ea4335")
+            var m = findAll(f, "eosShapesMinuteHand")[0]
+            verify(Math.abs(m.rotation - 57.6) < 1e-9, m.rotation)
+            var mb = m.children[0]
+            compare([mb.width, mb.radius, mb.y, mb.height], [7, 3.5, -177.5, 185])
+            compare(String(mb.color), "#ffffff")
+            var s = findAll(f, "eosShapesSecondHand")[0]
+            verify(s.visible)
+            compare(s.rotation, 216)
+            compare([s.children[0].width, s.children[0].y, s.children[0].height], [2, -177, 179])
+            compare([s.children[1].width, s.children[1].radius], [8, 4])
+            compare(String(s.children[0].color), "#fad2cf")
+            compare(String(s.children[1].color), "#fad2cf")
+            shoot("shapes-1009.png")
+            // Cardinal: 12, 3, 6 and 9 alone
+            f.eosStyle = { layout: "cardinal" }
+            compare(marksShown(f), [3, 6, 9, 12])
+            // another colourway: Ocean's hour #A2C2F7, second #2E5FB0, the shape at 5 #00BCD6
+            f.eosStyle = { color: "ocean" }
+            compare(marksShown(f).length, 12)
+            compare(String(findAll(f, "eosShapesHourHand")[0].color), "#a2c2f7")
+            compare(String(findAll(f, "eosShapesSecondHand")[0].children[0].color), "#2e5fb0")
+            compare(String(findAll(f, "eosShapesMark").filter(function (x) { return x.n === 5 })[0].color), "#00bcd6")
+            compare(String(f.accent), "#a2c2f7")
+            shoot("shapes-ocean-1009.png")
+            // always-on: the AP draws it (no hub items); the marks stay (dimmed by the kit), the hour bar its 3 px
+            // outline (gma.j as Analog's), the minute dimmed, no second hand
+            at(10, 9, true)
+            f = load("038-shapes")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            compare(marksShown(f).length, 12)
+            compare(String(findAll(f, "eosShapesMark")[1].color), String(Kit.ambientColor("#fdd663")))
+            h = findAll(f, "eosShapesHourHand")[0]
+            compare([h.w, h.outline], [30, 3])
+            compare(String(h.color), String(Kit.ambientColor("#ea4335")))
+            compare(String(findAll(f, "eosShapesMinuteHand")[0].children[0].color), String(Kit.ambientColor("#ffffff")))
+            verify(!findAll(f, "eosShapesSecondHand")[0].visible)
+            shoot("shapes-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/038-shapes.qml"), "Shapes")
+        }
+
+        // ---- A-10 (R11): Digital Bold ----
+        function boldDigits(f) {
+            return findAll(f, "eosBoldDigit")
+        }
+        // where stock draws digit i of "hhmm" (BoldDigitalTimeElement.a: centred on its advance, the pair's advances / 4
+        // less 0.06 em from the middle; baselines 0.06625 and 0.68375 em below it), its ink's middle x and its baseline
+        function stockPlace(text, i, cx, cy, s) {
+            var g = Kit.GS_DIGITS.boldDigital.d
+            var d = text[i], p = text[i % 2 === 0 ? i + 1 : i - 1]
+            var off = (g[d][0] + g[p][0]) * s / 4 - 0.06 * s
+            var adv = cx + (i % 2 === 0 ? -off : off)
+            return { x: adv + ((g[d][1] + g[d][2]) / 2 - g[d][0] / 2) * s, y: cy + (i < 2 ? 0.06625 : 0.68375) * s }
+        }
+        function test_a10_digital_bold() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            var f = load("039-digital-bold")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            // its own six colourways (bolddigital_colorway, glc a-f), Pomelo; Layout Just Time (default), Radial
+            compare(f.eosOptions[0].labels, ["Pomelo", "Melon", "Lime", "Spearmint", "Aqua", "Bubble Gum"])
+            compare(f.opt("color"), "bold-pomelo")
+            compare(f.eosOptions[1].labels, ["Just Time", "Radial"])
+            compare(f.opt("layout"), "justtime")
+            compare(String(f.accent), "#ffcbc9")
+            // the theme's seed (gca.ad, BoldDigitalWatchFaceService.x()): the first tone, Bubble Gum's second
+            compare(f.seedColor, "#ffcbc9")
+            compare([Kit.boldDigitalSeed("bold-bubble-gum"), Kit.boldDigitalSeed("bold-aqua")], ["#ffd3ab", "#99f3ff"])
+            // Just Time: no slot
+            compare(activeSlots(f), [])
+            // "hhmm": 10:09 is 1, 0 over 0, 9; the four tones (setColorway: j(), g(), e(), k() = b, c, e, d of glc a)
+            var ds = boldDigits(f)
+            compare(ds.map(function (d) { return d.text }).join(""), "1009")
+            compare(ds.map(function (d) { return String(d.fill) }), ["#ffcbc9", "#f99586", "#fdb78f", "#ffcaed"])
+            // the black outline (glh JUST_TIME: 8 units) round each digit, drawn before it, over the earlier ones
+            compare(ds.map(function (d) { return [String(d.outline), d.outlineWidth] }),
+                    [["#000000", 16], ["#000000", 16], ["#000000", 16], ["#000000", 16]])
+            // each digit where stock's font puts it (172 px, centred on (192, 192)): its ink's middle and its baseline
+            for (var i = 0; i < 4; i++) {
+                var p = stockPlace("1009", i, 192, 192, 172)
+                verify(Math.abs(ds[i].x - p.x) < 1e-6 && Math.abs(ds[i].y - p.y) < 1e-6, i + ": " + ds[i].x + "," + ds[i].y)
+                // the drawn ink's middle is there (Outfit Black, widened to stock's ink width but a 1)
+                var b = ds[i].inkBox()
+                near(Qt.point(b.x + b.width / 2, 0), p.x, 0, 0.75, "ink of " + i)
+                var g = Kit.GS_DIGITS.boldDigital.d[ds[i].text]
+                if (ds[i].text !== "1")
+                    verify(Math.abs(b.width - (g[2] - g[1]) * 172) < 1.5, "width of " + i + ": " + b.width)
+            }
+            // the preview's places (preview_bolddigital.png at 384 px): the 0 of the hours 177.6-293.6 x 78.4 down, the 9
+            // 188-292 x; stock's 9 hangs 9 px below the baseline (its font's tail), ours stands on it (309.6)
+            var b1 = ds[1].inkBox(), b3 = ds[3].inkBox()
+            verify(Math.abs(b1.x - 177.6) < 4 && Math.abs(b1.x + b1.width - 293.6) < 4 && Math.abs(b1.y - 78.4) < 4, JSON.stringify(b1))
+            verify(Math.abs(b3.x - 188) < 4 && Math.abs(b3.x + b3.width - 292) < 4 && Math.abs(b3.y + b3.height - 309.6) < 2, JSON.stringify(b3))
+            shoot("digitalbold-1009.png")
+            // 12 h keeps the leading zero ("hh"), 24 h is "HHmm"
+            at(9, 5, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "0905")
+            at(18, 33, false, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "1833")
+            at(0, 7, false)
+            compare(boldDigits(f).map(function (d) { return d.text }).join(""), "1207")
+            at(10, 9, false)
+            // Radial: 128 px on the circle (glj.b: centre 126, 192; r 116) filled with the first tone at 20 %, the outline
+            // in that colour (12 px); three bulbs (Top 110,20 Center 132.5,74.5 Bottom 110,129 units)
+            f.eosStyle = { layout: "radial", color: "bold-aqua" }
+            compare(activeSlots(f), ["bottom", "center", "top"])
+            var want = { top: [220, 40, "weather"], center: [265, 149, "datemonth"], bottom: [220, 258, "heartrate"] }
+            for (var id in want) {
+                var s = slotOf(f, id)
+                compare([s.x, s.y, s.width, s.shape, s.defaultSource], [want[id][0], want[id][1], 86, "bulb", want[id][2]])
+                verify(FE.slotTypes(s.shape, s.supportedTypes) !== null, id)
+            }
+            var circle = findAll(f, "eosBoldCircle")[0]
+            verify(circle.visible)
+            compare([circle.x, circle.y, circle.width], [10, 76, 232])
+            compare(String(circle.color), Kit.dim("#99f3ff", 0.2))
+            ds = boldDigits(f)
+            compare(ds.map(function (d) { return String(d.fill) }), ["#99f3ff", "#a2c2f7", "#aeb4ff", "#9dffe8"])
+            compare([String(ds[0].outline), ds[0].outlineWidth], [Kit.dim("#99f3ff", 0.2), 12])
+            for (i = 0; i < 4; i++) {
+                p = stockPlace("1009", i, 126, 192, 128)
+                verify(Math.abs(ds[i].x - p.x) < 1e-6 && Math.abs(ds[i].y - p.y) < 1e-6, "radial " + i)
+            }
+            shoot("digitalbold-radial-1009.png")
+            // always-on (gla 7): the digits are their outlines in the tones (2 units of Just Time, 1.5 of Radial) over a
+            // black fill, no circle, dimmed by the kit's always-on look; the AP draws it (the digits are shapes, no hub
+            // items)
+            at(10, 9, true)
+            f = load("039-digital-bold")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            ds = boldDigits(f)
+            compare(ds.map(function (d) { return [String(d.fill), String(d.outline), d.outlineWidth] }),
+                    [["#000000", Kit.ambientColor("#ffcbc9"), 4], ["#000000", Kit.ambientColor("#f99586"), 4],
+                     ["#000000", Kit.ambientColor("#fdb78f"), 4], ["#000000", Kit.ambientColor("#ffcaed"), 4]])
+            verify(!findAll(f, "eosBoldCircle")[0].visible)
+            shoot("digitalbold-1009-ambient.png")
+            f.eosStyle = { layout: "radial" }
+            compare(boldDigits(f)[0].outlineWidth, 3)
+            verify(!findAll(f, "eosBoldCircle")[0].visible)
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/039-digital-bold.qml"), "Digital Bold")
+        }
+
+        // ---- A-10 (R11): Rotation ----
+        // a hand's text: its ends along the hand (px from the middle) and its reading direction (+1 outwards)
+        function textSpan(f, name) {
+            var t = findAll(f, name)[0]
+            var a = t.mapToItem(t.parent, 0, t.height / 2), b = t.mapToItem(t.parent, t.width, t.height / 2)
+            return { from: -a.y, to: -b.y, across: a.x }
+        }
+        function test_a10_rotation() {
+            failOnWarning(/./)
+            at(10, 9, false)
+            top.wallClock = { time: new Date(2026, 10, 26, 10, 9, 36) }
+            var f = load("040-rotation")
+            compare(f.eosHubDrawn, false)
+            compare(f.eosOptions.map(function (o) { return o.id }), ["color", "layout"])
+            // rotation_colorway: its own six, then the 35 (41), Skyrise (index 1); Layout Max, Indices (default), Minimal
+            compare(f.eosOptions[0].values.length, 41)
+            compare(f.eosOptions[0].labels.slice(0, 7), ["Burnt Sage", "Skyrise", "Umber", "Rain Forest", "Neon Sage", "Ember",
+                                                         "Graphite"])
+            compare(f.opt("color"), "skyrise")
+            compare(f.eosOptions[1].labels, ["Max", "Indices", "Minimal"])
+            compare(f.opt("layout"), "indices")
+            compare(activeSlots(f), [])
+            // the theme's seed (gca.ad, RotationWatchFaceService.v(): color-b): Skyrise's d, the text colour of the 35
+            compare(f.seedColor, "#90b6ff")
+            compare(Kit.rotationColors("cloud").seed, "#ffffff")
+            // Skyrise: the hour #D4DDFF with black text, the minute #323AFF with white text, the second #FD7272
+            var h = findAll(f, "eosRotationHourHand")[0], m = findAll(f, "eosRotationMinuteHand")[0]
+            var s = findAll(f, "eosRotationSecondHand")[0]
+            compare([h.rotation, String(h.children[0].color)], [304.5, "#d4ddff"])
+            verify(Math.abs(m.rotation - 57.6) < 1e-9, m.rotation)
+            compare(String(m.children[0].color), "#323aff")
+            compare([s.rotation, String(s.color)], [216, "#fd7272"])
+            // the hands' sizes: the hour 38 px from 20 px behind to 130, the minute 22 px from 12 behind to 174
+            compare([h.children[0].width, h.children[0].y, h.children[0].height, h.children[0].radius], [38, -130, 150, 19])
+            compare([m.children[0].width, m.children[0].y, m.children[0].height, m.children[0].radius], [22, -174, 186, 11])
+            // the texts: "MAY 24" on the hour (reading inwards at 10 o'clock, its outer end at 120 px), "THURSDAY" on the
+            // minute (reading outwards at :09, its outer end at 155.6 px), centred across the hands
+            var ht = findAll(f, "eosRotationHourText")[0], mt = findAll(f, "eosRotationMinuteText")[0]
+            compare([ht.text, String(ht.color)], [Kit.rotationDateText(new Date(2026, 10, 26), Qt.locale()), "#000000"])
+            // stock's best "MMMd" pattern: the month first in en_US, the day first in en_GB
+            compare(Kit.rotationDateText(new Date(2026, 10, 26), Qt.locale("en_US")), "NOV 26")
+            compare(Kit.rotationDateText(new Date(2026, 10, 26), Qt.locale("en_GB")), "26 NOV")
+            compare([mt.text, String(mt.color)], ["THURSDAY", "#ffffff"])
+            compare([ht.font.pixelSize, mt.font.pixelSize, ht.font.weight], [16, 16, Font.Black])
+            var hs = textSpan(f, "eosRotationHourText"), ms = textSpan(f, "eosRotationMinuteText")
+            verify(Math.abs(hs.from - 120) < 0.01 && hs.to < hs.from && Math.abs(hs.across) < 0.01, JSON.stringify(hs))
+            verify(Math.abs(ms.to - 155.6) < 0.01 && ms.to > ms.from && Math.abs(ms.across) < 0.01, JSON.stringify(ms))
+            compare([Kit.rotationOutward("minute", 10, 9), Kit.rotationOutward("hour", 10, 9), Kit.rotationOutward("minute", 4, 40),
+                     Kit.rotationOutward("hour", 4, 40), Kit.rotationOutward("minute", 4, 35), Kit.rotationOutward("hour", 7, 0)],
+                    [true, false, false, true, false, false])
+            // the twelve indices at 30 % of #90B6FF, r 140.5-191.5, 7 px; the disc at the second hand (36 s: 7) in #323AFF
+            // with a black 7
+            var ticks = findAll(f, "eosRotationTick")
+            compare(ticks.filter(function (t) { return t.visible }).length, 12)
+            compare(String(ticks[0].children[0].color), Kit.dim("#90b6ff", 0.3))
+            compare([ticks[0].children[0].width, ticks[0].children[0].y, ticks[0].children[0].height], [7, -191.5, 51])
+            var disc = findAll(f, "eosRotationDisc")[0]
+            verify(disc.visible)
+            compare([disc.rotation, disc.numeral, String(disc.color)], [210, "7", "#323aff"])
+            compare(Kit.rotationDiscHour(0), 0)
+            compare(Kit.rotationDiscHour(58), 0)
+            compare(Kit.rotationDiscHour(2), 0)
+            compare(Kit.rotationDiscHour(3), 1)
+            shoot("rotation-1009.png")
+            // Max: four bulbs (Left 36,74 Top 74,36 Right 112,74 Bottom 74,112 units, 44 across)
+            f.eosStyle = { layout: "max" }
+            compare(activeSlots(f), ["bottom", "left", "right", "top"])
+            var want = { left: [72, 148, "heartrate"], top: [148, 72, "weather"], right: [224, 148, "steps"], bottom: [148, 224, "health"] }
+            for (var id in want) {
+                var sl = slotOf(f, id)
+                compare([sl.x, sl.y, sl.width, sl.shape, sl.defaultSource], [want[id][0], want[id][1], 88, "bulb", want[id][2]])
+                verify(FE.slotTypes(sl.shape, sl.supportedTypes) !== null, id)
+            }
+            compare(findAll(f, "eosRotationTick").filter(function (t) { return t.visible }).length, 12)
+            shoot("rotation-max-1009.png")
+            // Minimal: no indices, the disc still goes round
+            f.eosStyle = { layout: "minimal" }
+            compare(findAll(f, "eosRotationTick").filter(function (t) { return t.visible }).length, 0)
+            verify(findAll(f, "eosRotationDisc")[0].visible)
+            // one of the 35 (Cloud): the hour the colour at 30 % (white text), the minute its light tone (black text), the
+            // second its dark tone, the indices and the disc the colour
+            f.eosStyle = { color: "cloud" }
+            compare(String(findAll(f, "eosRotationHourHand")[0].children[0].color), Kit.dim("#e4e4e4", 0.3))
+            compare(String(findAll(f, "eosRotationHourText")[0].color), "#ffffff")
+            compare(String(findAll(f, "eosRotationMinuteHand")[0].children[0].color), "#c5c5c5")
+            compare(String(findAll(f, "eosRotationMinuteText")[0].color), "#000000")
+            compare(String(findAll(f, "eosRotationSecondHand")[0].color), "#b0b0b0")
+            compare(String(findAll(f, "eosRotationDisc")[0].color), "#e4e4e4")
+            shoot("rotation-cloud-1009.png")
+            // 4:40: the minute's text reads inwards, the hour's outwards
+            at(4, 40, false)
+            f.eosStyle = {}
+            ms = textSpan(f, "eosRotationMinuteText")
+            hs = textSpan(f, "eosRotationHourText")
+            verify(Math.abs(ms.from - 155.6) < 0.01 && ms.to < ms.from, JSON.stringify(ms))
+            verify(Math.abs(hs.to - 120) < 0.01 && hs.to > hs.from, JSON.stringify(hs))
+            // always-on: the AP draws it; the hands black with a 2 px outline (the hour 40 px wide to 132 px in #D4DDFF, the
+            // minute 24 px wide to 176 px in the hour's colour: its own #323AFF is dark), the texts in the outlines'
+            // colours, the indices stay, no disc, no second hand; dimmed by the kit
+            at(10, 9, true)
+            f = load("040-rotation")
+            tryCompare(f, "blend", 1, 5000)
+            compare(findAll(f, "eosHubHour").length, 0)
+            h = findAll(f, "eosRotationHourHand")[0].children[0]
+            compare([String(h.color), h.border.width, h.width, h.y], ["#000000", 2, 40, -132])
+            compare(String(h.border.color), String(Kit.ambientColor("#d4ddff")))
+            m = findAll(f, "eosRotationMinuteHand")[0].children[0]
+            compare([String(m.color), m.border.width, m.width, m.y], ["#000000", 2, 24, -176])
+            compare(String(m.border.color), String(Kit.ambientColor("#d4ddff")))
+            compare(String(findAll(f, "eosRotationHourText")[0].color), String(Kit.ambientColor("#d4ddff")))
+            compare(String(findAll(f, "eosRotationMinuteText")[0].color), String(Kit.ambientColor("#d4ddff")))
+            compare(findAll(f, "eosRotationTick").filter(function (t) { return t.visible }).length, 12)
+            verify(!findAll(f, "eosRotationDisc")[0].visible)
+            verify(!findAll(f, "eosRotationSecondHand")[0].visible)
+            shoot("rotation-1009-ambient.png")
+            ld.source = ""
+            at(10, 9, false)
+            compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/040-rotation.qml"), "Rotation")
         }
     }
 }

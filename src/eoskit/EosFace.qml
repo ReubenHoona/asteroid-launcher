@@ -44,8 +44,9 @@ Item {
     property bool ambientOwnStyle: true
     // the sensor hub draws the always-on time of this face
     property bool eosHubDrawn: true
-    // the face's colour for the system theme (face-interaction-31)
-    readonly property string seedColor: String(accent)
+    // the face's colour for the system theme (face-interaction-31): the accent, unless the face names the colour of its
+    // colourway stock seeds the theme with (gca.ad: the face service's first colour name, x() for some colourways)
+    property string seedColor: String(accent)
 
     // the time of a picture (a Date), or null: the wall clock
     property var eosPreviewTime: null

@@ -176,6 +176,15 @@ function accentEntry(id) {
     for (var k = 0; k < ADVENTURE_OWN.length; k++)
         if (ADVENTURE_OWN[k][0] === id)
             return ADVENTURE_OWN[k]
+    for (var s = 0; s < SHAPES_OWN.length; s++)
+        if (SHAPES_OWN[s][0] === id)
+            return SHAPES_OWN[s]
+    for (var b = 0; b < BOLD_DIGITAL_COLORWAYS.length; b++)
+        if (BOLD_DIGITAL_COLORWAYS[b][0] === id)
+            return BOLD_DIGITAL_COLORWAYS[b]
+    for (var r = 0; r < ROTATION_OWN.length; r++)
+        if (ROTATION_OWN[r][0] === id)
+            return [ROTATION_OWN[r][0], ROTATION_OWN[r][1], ROTATION_OWN[r][6]]
     return null
 }
 function accentName(id) {
@@ -188,7 +197,8 @@ function accentColor(id, fallbackId) {
         return a[2]
     return fallbackId !== undefined && fallbackId !== id ? accentColor(fallbackId) : "#ffffff"
 }
-// a role ("b", "c", "d", "e") of a colourway, as gdo.java answers it (see COLOR_ROLES)
+// a role ("b", "c", "d", "e") of a colourway, as gdo.java answers it (see COLOR_ROLES); "l" is gdo.d(): the light ramp,
+// else the text colour (the second tone of a two-tone colourway), the colour of glx 15's seconds dot (gly 4, glz 7)
 function colorRole(id, role, fallbackId) {
     var a = accentEntry(id)
     if (!a)
@@ -201,6 +211,8 @@ function colorRole(id, role, fallbackId) {
         return r ? r[1] : a[3]
     case "e":
         return r ? r[2] : a[2]
+    case "l":
+        return r ? r[2] : a[3]
     }
     return a[2]
 }
@@ -759,6 +771,13 @@ var GS_DIGITS = {
         "3": [0.6575, 0.0243, 0.6185], "4": [0.6907, 0.0160, 0.6787], "5": [0.6562, 0.0393, 0.6210],
         "6": [0.6815, 0.0375, 0.6539], "7": [0.5763, 0.0126, 0.5636], "8": [0.6935, 0.0379, 0.6557],
         "9": [0.6815, 0.0276, 0.6441] } },
+    // Digital Bold's digits (BoldDigitalTimeElement: google_sans_flex.ttf of RWF's assets, its default instance, no
+    // letter spacing; Paint.Align.CENTER)
+    boldDigital: { ls: 0, d: {
+        "0": [0.7230, 0.0210, 0.7020], "1": [0.5300, -0.0130, 0.4580], "2": [0.5840, -0.0155, 0.5995],
+        "3": [0.6015, -0.0200, 0.5920], "4": [0.6265, -0.0123, 0.6530], "5": [0.5885, -0.0210, 0.5930],
+        "6": [0.6275, 0.0125, 0.6205], "7": [0.5390, -0.0190, 0.5600], "8": [0.6240, 0.0110, 0.6080],
+        "9": [0.6275, 0.0125, 0.6205] } },
     // always-on (gni 8: wght 200, the same width and roundness and spacing)
     pilotBoldAmbient: { ls: 3 / 49, d: {
         "0": [0.7355, 0.0460, 0.6894], "1": [0.2125, 0.0862, 0.1262], "2": [0.6530, 0.0522, 0.5953],
@@ -966,6 +985,274 @@ var ABSTRACT = {
     numerals: { size: 23, color: "#bdc1c6",
                 at: [[279.5, 40], [343.5, 104.5], [367.5, 191], [343.5, 281], [279.5, 341.5], [192.5, 369.5],
                      [105.5, 341.5], [41, 281], [17, 190.5], [48, 105], [106, 40], [193, 16.5]] }
+}
+
+/* Dial (A-10; watch_face_maniinvolo.xml, ManiInVoloWatchFaceService; RWF gmq 4: the hands gma d, m, g and c (glx 12, 8,
+ * 15, 11), the slots gmf 7-10, the styles gmf 6 (glq a, m, n, o); preview_maniinvolo.png): "hands in flight". Pilot's
+ * hollow hour hand (glx 8: glx 16, 17) in the colour, Abstract's white minute capsule floating near the rim (glx 11) and
+ * its seconds dot going round the rim (glx 15) in the colour's light tone (gly 4, glz 7: gdo.d(), role "l"); four bulbs at
+ * Classic's places; the minutes' numbers round the rim. Color: the 35, default Pear (index 18); Styles None, Numerals I
+ * (default; 00, 05 ... 55: tickstyle_wrap_i), Numerals II (00, 10 ... 50: tickstyle_wrap_ii), Numerals III (1 ... 12:
+ * tickstyle_numerals_iv, Abstract's), drawn untinted; Seconds on. */
+var DIAL_STYLES = ["none", "numerals1", "numerals2", "numerals3"]
+var DIAL_STYLE_NAMES = ["None", "Numerals I", "Numerals II", "Numerals III"]
+var DIAL = {
+    // the slots (Left 29.84,73.85 Top 74.5,30.18 Right 119.16,73.85 Bottom 74.5,119.5 units, 43 across): Weather, Health,
+    // Date and month, Steps
+    left: bulbAt(59.68, 147.7), top: bulbAt(149, 60.36), right: bulbAt(238.32, 147.7), bottom: bulbAt(149, 239),
+    // tickstyle_wrap_i and _ii (measured): the minutes' numbers in #BDC1C6, 17 px digits with 3.5 px stems (Roboto Medium
+    // 23 px, as tickstyle_numerals_iv's), each one's ink middle on r 179 at its minute, turned along the rim (dialTurn)
+    wrap: { size: 23, radius: 179, color: "#bdc1c6", step1: 5, step2: 10 }
+}
+// the turn of a rim numeral at `deg` (clockwise from 12) as tickstyle_wrap_i draws them: from 10 to 2 o'clock (and at 3
+// and 9) its top out, from 4 to 8 o'clock its top to the middle
+function dialTurn(deg) {
+    var a = ((deg % 360) + 360) % 360
+    if (a <= 90)
+        return a
+    if (a < 270)
+        return a - 180
+    return a - 360
+}
+
+/* Shapes (A-10; watch_face_shapes.xml, ShapesWatchFaceService; RWF gpk 5: the hands gma j, a and e (glx 5, 4, 13), the
+ * marks gph 7 (the Lottie "googleshapes", coloured per hour by gpj 7, the layouts by gca.bb), the slot gpt 0, the colours
+ * gpo/gpp; preview_shapes.png): twelve coloured shapes at the hours, Analog's hour bar, a white minute hand, a thin second
+ * hand, one bulb low in the middle. Color: its own seven colourways (Default, then Pomelo, Limoncello, Jade, Ocean, Almond,
+ * Flamingo), default Default; Layout Hours (default; every shape), Cardinal (12, 3, 6 and 9: gca.bb(2) hides the
+ * others); no Styles, no Seconds option. */
+var SHAPES_LAYOUTS = ["hours", "cardinal"]
+var SHAPES_LAYOUT_NAMES = ["Hours", "Cardinal"]
+// the colourways (gpo a-g, ShapesColorwayConfig): [id, name, hour (= the primary), minute, second, [01 ... 12]]
+var SHAPES_COLORWAYS = [
+    ["shapes-default", "Default", "#ea4335", "#ffffff", "#fad2cf",
+     ["#1e8e3e", "#fdd663", "#d93025", "#8ab4f8", "#9334e6", "#ffffff", "#81c995", "#f9ab00", "#f28b82", "#1a73e8",
+      "#c58af9", "#c4c4c4"]],
+    ["pomelo", "Pomelo", "#ffa49f", "#ffffff", "#d6524e",
+     ["#ffd3d1", "#ffd4b6", "#ffa79a", "#ffcaed", "#ffa9a7", "#ffa49f", "#fff1f1", "#fdb78f", "#ffcbc9", "#ffa79a",
+      "#ff7b78", "#ffa49f"]],
+    ["limoncello", "Limoncello", "#fcffb6", "#ffffff", "#d7db55",
+     ["#f2f593", "#cbbb75", "#fffa7a", "#f2f593", "#dcf085", "#fcffb6", "#fdffc5", "#dfd3a0", "#fffcb7", "#c8cc42",
+      "#f1ffb4", "#fcffb6"]],
+    ["jade", "Jade", "#beecdb", "#ffffff", "#859a8f",
+     ["#accfc2", "#abffdf", "#e5fffa", "#b0f1d9", "#b0f1d9", "#beecdb", "#759a8c", "#abffdf", "#cce4df", "#859a8f",
+      "#cce4df", "#beecdb"]],
+    ["ocean", "Ocean", "#a2c2f7", "#ffffff", "#2e5fb0",
+     ["#8ef1ff", "#6ea2fa", "#aedfff", "#b6daf1", "#00bcd6", "#a2c2f7", "#c4f8ff", "#0f53c6", "#dff2ff", "#8cc5ea",
+      "#b0e4ec", "#a2c2f7"]],
+    ["almond", "Almond", "#fcf7eb", "#ffffff", "#cac5bc",
+     ["#c4b575", "#dbbe9b", "#ffe9b9", "#ffbe5e", "#ffe5b2", "#fcf7eb", "#dfd3a0", "#d8a161", "#fcf7eb", "#ffe2a8",
+      "#ffd786", "#fcf7eb"]],
+    ["flamingo", "Flamingo", "#fabbff", "#ffffff", "#dd56e9",
+     ["#d593fe", "#e2d4ff", "#b952ea", "#a0a7ff", "#d0baff", "#fabbff", "#e5b9ff", "#947acc", "#e5b9ff", "#7a52ea",
+      "#d6c3ff", "#fabbff"]]
+]
+var SHAPES_COLORS = SHAPES_COLORWAYS.map(function (c) { return c[0] })
+// the one colourway not in the 35 (its name and primary for the picker and the kit's accent); its other roles as
+// ShapesWatchFaceService.u() makes the colourway a gdo: c the minute colour, d the second's, e the hour's
+var SHAPES_OWN = [["shapes-default", "Default", "#ea4335"]]
+COLOR_ROLES["shapes-default"] = ["#ffffff", "#fad2cf", "#ea4335"]
+function shapesColorway(id) {
+    for (var i = 0; i < SHAPES_COLORWAYS.length; i++)
+        if (SHAPES_COLORWAYS[i][0] === id)
+            return SHAPES_COLORWAYS[i]
+    return SHAPES_COLORWAYS[0]
+}
+// the colour of a part ("hour", "minute", "second", or 1 ... 12: the shape at that hour) of a colourway
+function shapesColor(id, part) {
+    var c = shapesColorway(id)
+    if (part === "hour")
+        return c[2]
+    if (part === "minute")
+        return c[3]
+    if (part === "second")
+        return c[4]
+    return c[5][part - 1]
+}
+/* The marks: lottiedata_googleshapes.json at rest (every shape's own animation and the minute's pop over; frame 2000),
+ * each layer's transforms applied and drawn on the 384 px face (576 px of the composition = 384 px), measured, not
+ * copied. Kinds: a dot (a circle), a capsule (a line with round ends), a square (rounded corners: the Lottie's Round
+ * Corners of 2 units), a path (the shape's own outline, an SVG path in px). At 6 stock draws a mark of its maker (a ring
+ * with a gap and a bar); ours is the ring alone, a plain shape. */
+var SHAPES = {
+    marks: [
+        { n: 1, kind: "capsule", from: [280.98, 38.44], to: [272.64, 52.50], width: 11.72 },
+        { n: 2, kind: "dot", c: [344.10, 103.90], r: 7.92 },
+        { n: 3, kind: "square", c: [365.61, 192], side: 19.69, radius: 4.38, turn: 0 },
+        { n: 4, kind: "path", c: [339.34, 277.43],
+          d: "M 330.88 285.55 C 328.40 285.55 326.85 282.87 328.09 280.73 L 336.54 266.03 C 337.78 263.88 340.88 263.88 342.12 266.03 L 350.59 280.71 C 351.83 282.86 350.28 285.54 347.81 285.54 Z" },
+        { n: 5, kind: "path", c: [277.03, 342.00],
+          d: "M 276.09 352.98 L 267.99 348.31 C 266.65 347.55 265.97 346.00 266.29 344.51 L 268.24 335.36 C 268.55 333.85 269.80 332.73 271.33 332.57 L 280.64 331.59 C 282.17 331.43 283.63 332.27 284.25 333.67 L 288.06 342.22 C 288.68 343.62 288.33 345.26 287.19 346.29 L 280.23 352.55 C 279.09 353.57 277.43 353.75 276.09 352.98 Z" },
+        { n: 6, kind: "ring", c: [191.63, 359.09], r: 8.69, width: 4.29 },
+        { n: 7, kind: "capsule", from: [102.98, 345.99], to: [111.32, 331.93], width: 11.72 },
+        { n: 8, kind: "dot", c: [39.93, 280.07], r: 7.64 },
+        { n: 9, kind: "square", c: [20.39, 192], side: 19.43, radius: 4.32, turn: 45 },
+        { n: 10, kind: "path", c: [43.64, 105.36],
+          d: "M 55.13 102.53 C 57.30 103.78 57.30 106.90 55.14 108.15 L 40.33 116.73 C 38.17 117.99 35.46 116.42 35.46 113.92 L 35.46 96.81 C 35.46 94.31 38.16 92.75 40.33 94.00 Z" },
+        { n: 11, kind: "path", c: [105.60, 41.75],
+          d: "M 95.75 36.31 L 103.48 30.69 C 104.74 29.76 106.46 29.76 107.73 30.69 L 115.45 36.31 C 116.73 37.22 117.26 38.85 116.77 40.35 L 113.82 49.44 C 113.33 50.94 111.94 51.95 110.38 51.95 L 100.82 51.95 C 99.26 51.95 97.87 50.94 97.38 49.44 L 94.43 40.35 C 93.95 38.87 94.47 37.23 95.75 36.31 Z" },
+        { n: 12, kind: "dot", c: [192.04, 19.17], r: 10.69 }
+    ],
+    // the slot (Center 73.82,119.85-116.82,162.85 units): Health
+    bulb: box(147.64, 239.7, 86, 86),
+    // the hands: the hour Analog's bar (glx 5, Kit.ANALOG.hands); the minute glx 4 (gly 7: 3.5 units wide with round ends,
+    // from 2 units behind the middle to 87 units); the seconds glx 13 (gly 3: a 1-unit line with round ends from 0.5 unit
+    // behind to 88 units; gly 8: a dot of 2 units' radius at the middle)
+    minute: { from: -4, to: 174, width: 7 },
+    second: { from: -1, to: 176, width: 2, dot: 8 }
+}
+// the hours a layout shows (gca.bb: Cardinal hides 1, 2, 4, 5, 7, 8, 10, 11)
+function shapesHours(layout) {
+    return layout === "cardinal" ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+
+/* Digital Bold (A-10; watch_face_bolddigital.xml, BoldDigitalWatchFaceService, BoldDigitalTimeElement; RWF gkz 7-9 (the
+ * time element, its states gla 3, 5, 7 and the slots gky 5, 13, 14), glj (the bounds; the layouts gla 4, 6), glh (each
+ * layout's sizes), glc (the colourways), gky 7-12; preview_bolddigital.png): the time as four very heavy digits, the hours
+ * over the minutes, each in its own tone, overlapping, each drawn with an outline that cuts into the ones drawn before.
+ * Color: its own six colourways (bolddigital_colorway, glc a-f: Pomelo, Melon, Lime, Spearmint, Aqua, Bubble Gum),
+ * default Pomelo; Layout Just Time (default), Radial (smaller digits on a tinted circle at the left, three bulbs at the
+ * right: Weather, Date and month, Heart rate at Radial's places). */
+var BOLD_DIGITAL_LAYOUTS = ["justtime", "radial"]
+var BOLD_DIGITAL_LAYOUT_NAMES = ["Just Time", "Radial"]
+// glc a-f: [id, name, b, c, d, e] (gdm: the primary b, the text c, the dark d, the light e)
+var BOLD_DIGITAL_COLORWAYS = [
+    ["bold-pomelo", "Pomelo", "#ffcbc9", "#f99586", "#ffcaed", "#fdb78f"],
+    ["bold-melon", "Melon", "#ffeece", "#ffb94f", "#ffd786", "#fdb78f"],
+    ["bold-lime", "Lime", "#f1ffb7", "#b0b692", "#d8ec81", "#d0d9aa"],
+    ["bold-spearmint", "Spearmint", "#b5d093", "#d3ff9b", "#699d87", "#adf7b9"],
+    ["bold-aqua", "Aqua", "#99f3ff", "#a2c2f7", "#9dffe8", "#aeb4ff"],
+    ["bold-bubble-gum", "Bubble Gum", "#c2f8ff", "#ffd3ab", "#ffb999", "#ffe7ab"]
+]
+BOLD_DIGITAL_COLORWAYS.forEach(function (a) { COLOR_ROLES[a[0]] = [a[3], a[4], a[5]] })
+var BOLD_DIGITAL_COLORS = BOLD_DIGITAL_COLORWAYS.map(function (a) { return a[0] })
+// the colour the theme is seeded with (gca.ad with BoldDigitalWatchFaceService.x(): color-a, the first tone; Bubble
+// Gum's color-b, gdo.e: its second)
+function boldDigitalSeed(id) {
+    return id === "bold-bubble-gum" ? colorRole(id, "c", "bold-pomelo") : colorRole(id, "b", "bold-pomelo")
+}
+// the four digits' tones (BoldDigitalTimeElement.setColorway: j(), g(), e(), k() = b, c, e, d)
+function boldDigitalTones(id) {
+    return [colorRole(id, "b", "bold-pomelo"), colorRole(id, "c", "bold-pomelo"), colorRole(id, "e", "bold-pomelo"),
+            colorRole(id, "d", "bold-pomelo")]
+}
+var BOLD_DIGITAL = {
+    // glh JUST_TIME: 86 units, no circle, strokes 2 (always-on) and 8 units; the bounds glj.a 18.5,18.5-173.5,173.5 units
+    justtime: { cx: 192, cy: 192, size: 172, circle: 0, stroke: 16, ambientStroke: 4 },
+    // glh RADIAL: 64 units, the circle (the bounds' width / 2), strokes 1.5 and 6 units; the bounds glj.b 5,38-121,154
+    radial: { cx: 126, cy: 192, size: 128, circle: 116, stroke: 12, ambientStroke: 3 },
+    // the baselines of the two rows below the middle (em), the space between a pair (em), the circle's tint of the first
+    // tone (getBackgroundVisibleColor)
+    rows: [0.06625, 0.68375], gap: -0.12, circleDim: 0.2,
+    // the slots (Radial: Top 110,20 Center 132.5,74.5 Bottom 110,129 units, 43 across)
+    top: bulbAt(220, 40), center: bulbAt(265, 149), bottom: bulbAt(220, 258),
+    // ours: Outfit Black (the heavy geometric digits the image has: stock's font is Google's), at stock's size: its digits
+    // are as tall (0.736 em; stock 0.739)
+    family: "Outfit"
+}
+// the four digits: "hhmm" in 12 h (with the leading zero), "HHmm" in 24 h (BoldDigitalTimeElement i, j)
+function boldDigitalText(h24, m, use12) {
+    var h = use12 ? (h24 % 12 === 0 ? 12 : h24 % 12) : h24
+    return pad2(h) + pad2(m)
+}
+// where stock draws digit i (0 ... 3) of `text` for a layout's geometry: its ink's middle (x) and its baseline (y)
+function boldDigitalPlace(text, i, geo) {
+    var g = GS_DIGITS.boldDigital.d
+    var s = geo.size
+    var d = String(text)[i], p = String(text)[i % 2 === 0 ? i + 1 : i - 1]
+    var off = (g[d][0] + g[p][0]) * s / 4 + BOLD_DIGITAL.gap * s / 2
+    var adv = geo.cx + (i % 2 === 0 ? -off : off)
+    return { x: adv + ((g[d][1] + g[d][2]) / 2 - g[d][0] / 2) * s, y: geo.cy + BOLD_DIGITAL.rows[i < 2 ? 0 : 1] * s,
+             w: (g[d][2] - g[d][1]) * s }
+}
+
+/* Rotation (A-10; watch_face_rotation.xml, RotationWatchFaceService; RWF goa 15-18 (the elements, the slots, the styles,
+ * the colourways), gpf (the hands: 2 the hour, 3 the minute, 4 the seconds; 18 and 1 the texts on them; 0 the indices
+ * bitmap, 7 the indices Lottie; 5, 10, 15 the layouts), gpc, gon 18-20, gpe, gpg, gox (their states), gpb/goz/gpa (the
+ * colourways), HandTextAnimationElement (the texts), gca.bf; preview_rotation.png): wide hands with the date on the hour
+ * hand and the weekday on the minute hand, a thin second hand, twelve faint indices and, where the second hand is, a disc
+ * with the hour's numeral. Color: its own six colourways (Burnt Sage, Skyrise, Umber, Rain Forest, Neon Sage, Ember) then
+ * the 35 (41, default Skyrise); Layout Max (four bulbs), Indices (default), Minimal (no indices). */
+var ROTATION_LAYOUTS = ["max", "indices", "minimal"]
+var ROTATION_LAYOUT_NAMES = ["Max", "Indices", "Minimal"]
+// gpb a-f (goz c, d, e, f, g): [id, name, c, d, e, f, g]
+var ROTATION_OWN = [
+    ["burnt-sage", "Burnt Sage", "#6a7a74", "#ff8888", "#c8ffde", "#e2ff74", "#6a7a74"],
+    ["skyrise", "Skyrise", "#d4ddff", "#90b6ff", "#323aff", "#fd7272", "#323aff"],
+    ["umber", "Umber", "#5a554a", "#fff2d9", "#d0be9c", "#eeff86", "#d0be9c"],
+    ["rain-forest", "Rain Forest", "#c0e0e2", "#67d6e5", "#77ffb6", "#ff6752", "#c0e0e2"],
+    ["neon-sage", "Neon Sage", "#fff6a1", "#52ffcb", "#8ae9ec", "#ff5ad1", "#52ffcb"],
+    ["ember", "Ember", "#ffbaaf", "#eb6552", "#fffa86", "#ff4651", "#eb6552"]
+]
+var ROTATION_COLORS = ROTATION_OWN.map(function (a) { return a[0] }).concat(accentIds())
+// gca.be: a dark colour (its channels sum to less than 1.5)
+function isDark(color) {
+    var m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/.exec(String(color))
+    return m ? (parseInt(m[1], 16) + parseInt(m[2], 16) + parseInt(m[3], 16)) / 255 < 1.5 : false
+}
+/* The colours of a Rotation colourway (gpa: an own colourway's goz c, d, e, f, g, or a colour of the 35 with its dark and
+ * light tones): the hour hand f() (own c; the 35: the colour at 30 %), the minute hand h() (own e; the 35: the light tone),
+ * the second hand k() (own f; the 35: the dark tone), the indices g() at 30 % (own d; the 35: the colour; gca.bf), the disc
+ * d() (own e; the 35: the colour). The texts (gpg 4, 10): black on a light hand, white on a dark one; always-on (gox 2,
+ * gpg 8) a hand is black with a 2 px outline, its text in the outline's colour: the hand's own colour, or the other
+ * hand's when its own is dark. */
+function rotationColors(id) {
+    var own = null
+    for (var i = 0; i < ROTATION_OWN.length; i++)
+        if (ROTATION_OWN[i][0] === id)
+            own = ROTATION_OWN[i]
+    var c = own ? { hour: own[2], minute: own[4], second: own[5], ticks: own[3], disc: own[4] }
+                : { hour: dim(accentColor(id, "skyrise"), 0.3), minute: colorRole(id, "e", "skyrise"),
+                    second: colorRole(id, "d", "skyrise"), ticks: accentColor(id, "skyrise"), disc: accentColor(id, "skyrise") }
+    c.hourText = isDark(c.hour) ? "#ffffff" : "#000000"
+    c.minuteText = isDark(c.minute) ? "#ffffff" : "#000000"
+    c.hourOutline = isDark(c.hour) ? c.minute : c.hour
+    c.minuteOutline = isDark(c.minute) ? c.hour : c.minute
+    c.ticksShown = dim(c.ticks, ROTATION.ticks.alpha)
+    // the theme's seed (gca.ad with RotationWatchFaceService.v(): color-b, gdo.e: own d; the 35: the text colour c)
+    c.seed = own ? own[3] : colorRole(id, "c", "skyrise")
+    return c
+}
+ROTATION_OWN.forEach(function (a) { COLOR_ROLES[a[0]] = [a[2], a[5], a[4]] })
+var ROTATION = {
+    // the slots (Max: Left 36,74 Top 74,36 Right 112,74 Bottom 74,112 units, 44 across): Heart rate, Weather, Steps, Health
+    left: box(72, 148, 88, 88), top: box(148, 72, 88, 88), right: box(224, 148, 88, 88), bottom: box(148, 224, 88, 88),
+    // the hour (gpf 14: 19 units wide, from 10 units behind the middle, 75 long, round ends); always-on black (gpf 16) in a
+    // 1-unit outline 20 units wide and 76 long (gpf 17)
+    hour: { from: -20, to: 130, width: 38, outlineTo: 132, outlineWidth: 40, stroke: 2 },
+    // the minute (gpc 18: 11 units wide, from 6 behind, 93 long); always-on black in an outline 12 wide and 94 long
+    minute: { from: -12, to: 174, width: 22, outlineTo: 176, outlineWidth: 24, stroke: 2 },
+    // the seconds (gon: a 2-unit line with round ends from 4 units behind to 83, a tail 8 units wide from 22 behind, a disc
+    // of 8 units' radius at the middle; gpc 1: a black circle of 3 units' radius with a 1-unit outline)
+    second: { from: -8, to: 166, width: 4, tail: 44, tailWidth: 16, disc: 16, hole: 7 },
+    // the texts (HandTextAnimationElement: 16 units of a wide, very bold face drawn into a bitmap twice the hand's size,
+    // so 8 units on the hand; centred across it; the end towards the tip where the preview has it): "MMMd" on the hour,
+    // "EEEE" on the minute, upper case. Each reads outwards in its window (the minute from :05 to :35, the hour from 1 to
+    // 7 o'clock: rotation 270) and inwards otherwise, so it is never upside down
+    // (Roboto Black 1.2 times wider with 1 px between the letters: THURSDAY 103 px long as the preview's)
+    text: { size: 16, stretch: 1.2, spacing: 1, hourEnd: 120, minuteEnd: 155.6, hourWindow: [1, 7], minuteWindow: [5, 35] },
+    // the indices (indices.png and the Lottie's rectangles: 12, r 140.5-191.5, 7 px, round ends) at 30 %
+    ticks: { from: 140.5, to: 191.5, width: 7, alpha: 0.3 },
+    // the disc of the Lottie at the hour the second hand points at (preview: 60.8 px on r 158.8, a black italic numeral
+    // 38 px tall: Roboto Black Italic 54 px)
+    disc: { r: 30.4, at: 158.8, numeral: 54 }
+}
+// the hour hand's text (stock's best "MMMd" pattern, upper case): the month's short name and the day, in the order of the
+// locale's short date
+function rotationDateText(date, locale) {
+    var f = String(locale.dateFormat(1))
+    var mon = locale.monthName(date.getMonth(), 1)
+    var dayFirst = f.indexOf("d") >= 0 && f.indexOf("d") < f.indexOf("M")
+    return (dayFirst ? date.getDate() + " " + mon : mon + " " + date.getDate()).toUpperCase()
+}
+// the hours whose index the second hand is at (the disc's), 0 ... 11 (0 is 12)
+function rotationDiscHour(second) { return Math.round(second / 5) % 12 }
+// whether a hand's text reads outwards (towards the tip) at a time: the minute's from :05 to :35, the hour's from 1 to 7
+function rotationOutward(hand, h24, m) {
+    if (hand === "minute")
+        return m >= ROTATION.text.minuteWindow[0] && m < ROTATION.text.minuteWindow[1]
+    var h = h24 % 12
+    return h >= ROTATION.text.hourWindow[0] && h < ROTATION.text.hourWindow[1]
 }
 
 // the face a Loader fails on (watchface-catalogue-27, SysUI Simple: iqp.java:75-97,131-155)
