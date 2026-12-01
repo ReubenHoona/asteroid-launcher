@@ -3211,5 +3211,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>第 %1 页，共 %2 页</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>当前显示的是第 %1 项到第 %2 项，共 %3 项。</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>当前显示的是第 %1 项，共 %2 项。</translation>
+    </message>
 </context>
 </TS>

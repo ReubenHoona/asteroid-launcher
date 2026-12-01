@@ -3203,5 +3203,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>第 %1 頁，共 %2 頁</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>顯示項目 %1 到 %2，總共 %3 項。</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>顯示項目 %1，總共 %2 項。</translation>
+    </message>
 </context>
 </TS>

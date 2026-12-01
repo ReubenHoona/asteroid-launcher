@@ -3244,5 +3244,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>صفحة %1 من %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>عرض العناصر من %1 إلى %2 من إجمالي %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>عرض العنصر %1 من إجمالي %2.</translation>
+    </message>
 </context>
 </TS>

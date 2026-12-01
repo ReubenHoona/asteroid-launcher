@@ -2785,5 +2785,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>Stranica %1 od %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Prikazuju se stavke od %1 do %2 od ukupno %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Prikazuje se stavka %1 od ukupno %2.</translation>
+    </message>
 </context>
 </TS>

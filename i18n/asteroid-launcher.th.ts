@@ -3191,5 +3191,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>หน้า %1 จาก %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>แสดงรายการที่ %1 ถึง %2 จาก %3</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>แสดงรายการที่ %1 จาก %2</translation>
+    </message>
 </context>
 </TS>

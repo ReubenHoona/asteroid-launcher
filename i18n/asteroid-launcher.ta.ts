@@ -2777,5 +2777,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%2 இல் பக்கம் %1</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3 இல் %1 முதல் %2 வரையிலான உருப்படிகளைக் காட்டுகிறது.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2 இல் %1 உருப்படியைக் காட்டுகிறது.</translation>
+    </message>
 </context>
 </TS>

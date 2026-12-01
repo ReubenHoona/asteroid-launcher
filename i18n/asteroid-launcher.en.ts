@@ -3312,5 +3312,15 @@ for %1 seconds to</translation>
         <source>Page %1 of %2</source>
         <translation>Page %1 of %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Showing items %1 to %2 of %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Showing item %1 of %2.</source>
+        <translation>Showing item %1 of %2.</translation>
+    </message>
 </context>
 </TS>

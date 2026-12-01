@@ -3198,5 +3198,13 @@ pozostało %n kroków do zrobienia</numerusform>
         <source>Page %1 of %2</source>
         <translation>Strona %1 z %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Wyświetlam elementy od %1 do %2 z %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Wyświetlam element %1 z %2.</translation>
+    </message>
 </context>
 </TS>

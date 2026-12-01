@@ -2787,5 +2787,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>Σελίδα %1 από %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Εμφάνιση στοιχείων %1 έως %2 από %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Εμφάνιση στοιχείου %1 από %2.</translation>
+    </message>
 </context>
 </TS>

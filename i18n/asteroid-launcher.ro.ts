@@ -3209,5 +3209,13 @@ de %1 sec. pentru a</translation>
         <source>Page %1 of %2</source>
         <translation>Pagina %1 din %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Se afișează articolele %1 – %2 din %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Se afișează articolul %1 din %2.</translation>
+    </message>
 </context>
 </TS>

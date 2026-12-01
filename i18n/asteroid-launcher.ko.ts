@@ -3202,5 +3202,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>총 %2페이지 중 %1페이지</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>총 %3개 항목 중에서 %1번째에서 %2번째 항목을 표시 중입니다.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>총 %2개 항목 중에서 %1번째 항목을 표시 중입니다.</translation>
+    </message>
 </context>
 </TS>

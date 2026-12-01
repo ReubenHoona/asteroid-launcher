@@ -3196,5 +3196,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>Страница %1 из %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Показаны элементы с %1 по %2, всего элементов: %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Показан элемент %1, всего элементов: %2.</translation>
+    </message>
 </context>
 </TS>

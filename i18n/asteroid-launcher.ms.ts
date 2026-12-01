@@ -2651,5 +2651,13 @@ selama %1 saat untuk</translation>
         <source>Page %1 of %2</source>
         <translation>Halaman %1 daripada %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Memaparkan item %1 hingga %2 daripada %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Memaparkan item %1 daripada %2.</translation>
+    </message>
 </context>
 </TS>

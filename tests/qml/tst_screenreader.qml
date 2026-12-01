@@ -119,6 +119,8 @@ Item {
         }
         property int scrollPos: -1
         function position() { return scrollPos }
+        property var range: ({})
+        function scrollRange() { return range }
     }
     // the input filter
     QtObject {
@@ -1016,10 +1018,21 @@ Item {
             compare(sr.currentControl, "scroll")
             compare(spoken()[spoken().length - 1], qsTrId("id-sr-control-scroll"))
             localMock.pages = [{ name: "Item 5", role: "button", clickable: true, scrolled: true, scrollPercent: 50, x: 60, y: 70, width: 264, height: 60, enabled: true }]
+            localMock.range = { from: 4, to: 8, count: 30, pager: false }
             Backend.calls = []
             sr.swipe(1, "down", "")
             compare(spoken()[0], "Item 5, " + qsTrId("id-sr-role-button"))
             verify(earcons().indexOf("eos_sr_scroll_2") >= 0, JSON.stringify(earcons()))
+            // R12: then TalkBack's scroll position (ACTION_SCROLL_SHORTCUT), in place of the hint
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-scroll-from-to").arg(5).arg(9).arg(30))
+            localMock.pages = [{ name: "Face 2", role: "", scrolled: true, scrollPercent: 50, x: 0, y: 0, width: 384, height: 384, enabled: true }]
+            localMock.range = { from: 1, to: 1, count: 3, pager: true, pageIndex: 1, pageCount: 3 }
+            Backend.calls = []
+            sr.swipe(1, "down", "")
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-page-index").arg(2).arg(3), "a pager: its page")
+            localMock.range = {}
             Backend.calls = []
             sr.swipe(1, "up", "")
             compare(JSON.stringify(earcons()), JSON.stringify(["eos_sr_complete"]), "nothing further")
@@ -1051,6 +1064,15 @@ Item {
             compare(earcons().length, 0)
             inputMock.passingThrough = false
             compare(JSON.stringify(earcons()), JSON.stringify(["eos_sr_scroll_3"]))
+            wait(700)
+            compare(spoken().length, 0, "not a pager: no position said (stock: only with verbose scroll announcements)")
+            // R12: two fingers moved a pager: its page 0.5 s later (ACTION_MANUAL_SCROLL of a role 16 view)
+            localMock.range = { from: 2, to: 2, count: 4, pager: true, pageIndex: 2, pageCount: 4 }
+            inputMock.passingThrough = true
+            inputMock.passingThrough = false
+            tryVerify(function () { return spoken().length === 1 }, 3000)
+            compare(spoken()[0], qsTrId("id-sr-page-index").arg(3).arg(4))
+            localMock.range = {}
             Backend.calls = []
             localMock.list = []
             localMock.scrollPos = -1

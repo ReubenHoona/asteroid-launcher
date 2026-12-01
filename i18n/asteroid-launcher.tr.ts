@@ -3203,5 +3203,13 @@ ekrana dokunarak</translation>
         <source>Page %1 of %2</source>
         <translation>Toplam %2 sayfadan %1.</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3 öğeden %1-%2 arasındakiler gösteriliyor.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2 öğeden %1 tanesi gösteriliyor.</translation>
+    </message>
 </context>
 </TS>

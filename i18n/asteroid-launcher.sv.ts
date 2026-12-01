@@ -3195,5 +3195,13 @@ i %1 sekunder för att</translation>
         <source>Page %1 of %2</source>
         <translation>Sida %1 av %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Visar objekt %1 till %2 av %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Visar objekt %1 av %2.</translation>
+    </message>
 </context>
 </TS>

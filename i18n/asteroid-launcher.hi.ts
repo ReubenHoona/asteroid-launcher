@@ -3212,5 +3212,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>पेज %2 में से %1</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3 में से %1 से %2 आइटम दिखा रहा है.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2 में से %1 आइटम दिखा रहा है.</translation>
+    </message>
 </context>
 </TS>

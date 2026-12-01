@@ -2775,5 +2775,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%2 səhifədən %1 səhifə</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3 elementdən %1 ədəddən %2 ədədə qədər göstərilir.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2 elementdən %1 ədədi göstərilir.</translation>
+    </message>
 </context>
 </TS>

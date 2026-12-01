@@ -3191,5 +3191,13 @@ trong %1 giây để</translation>
         <source>Page %1 of %2</source>
         <translation>Trang %1 trên %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Hiển thị mục từ %1 tới %2/%3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Hiển thị mục %1/%2.</translation>
+    </message>
 </context>
 </TS>

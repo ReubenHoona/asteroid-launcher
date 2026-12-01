@@ -3199,5 +3199,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%2 ページ中 %1 ページ目です</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3件中%1件目から%2件目までを表示しています。</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2件中%1件目を表示しています。</translation>
+    </message>
 </context>
 </TS>

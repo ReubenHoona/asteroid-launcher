@@ -3209,5 +3209,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%1 puslapis iš %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Rodomi elementai: nuo %1 iki %2 iš %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Rodomas elementas: %1 iš %2.</translation>
+    </message>
 </context>
 </TS>

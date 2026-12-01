@@ -2624,5 +2624,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>გვერდი %1 / %2-დან</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>ნაჩვენებია %1-დან %2-მდე / სულ %3-დან.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>ნაჩვენებია %1 ერთული %2-დან.</translation>
+    </message>
 </context>
 </TS>

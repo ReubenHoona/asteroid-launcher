@@ -3217,5 +3217,13 @@ po dobu %1 sekund</translation>
         <source>Page %1 of %2</source>
         <translation>Stránka %1 z %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Zobrazují se položky %1 až %2 z %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Zobrazuje se položka %1 z %2.</translation>
+    </message>
 </context>
 </TS>

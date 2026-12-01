@@ -3220,5 +3220,13 @@ per %1 secondi per</translation>
         <source>Page %1 of %2</source>
         <translation>Pagina %1 di %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Elementi da %1 a %2 su %3 visualizzati.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%1 elemento su %2 visualizzato.</translation>
+    </message>
 </context>
 </TS>

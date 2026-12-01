@@ -2783,5 +2783,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%2 पैकी %1 पेज</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3 पैकी %1 ते %2 आयटम दर्शवित आहोत.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2 पैकी %1 आयटम दर्शवित आहोत.</translation>
+    </message>
 </context>
 </TS>

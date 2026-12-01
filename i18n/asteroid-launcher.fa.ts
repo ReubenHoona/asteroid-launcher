@@ -2776,5 +2776,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>صفحه %1 از %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>نمایش موارد %1 تا %2 از %3</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>در حال نمایش مورد %1 از %2</translation>
+    </message>
 </context>
 </TS>

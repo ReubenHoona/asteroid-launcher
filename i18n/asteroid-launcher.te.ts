@@ -2625,5 +2625,13 @@ for %1 seconds to</source>
         <source>Page %1 of %2</source>
         <translation>%2లో %1వ పేజీ</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>%3లో %1 నుండి %2 అంశాలను చూపుతోంది.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>%2లో %1వ అంశాన్ని చూపుతోంది..</translation>
+    </message>
 </context>
 </TS>

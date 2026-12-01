@@ -3201,5 +3201,13 @@ i %1 sekunder for å</translation>
         <source>Page %1 of %2</source>
         <translation>Side %1 av %2</translation>
     </message>
+    <message id="id-sr-scroll-from-to">
+        <source>Showing items %1 to %2 of %3.</source>
+        <translation>Viser element %1 til %2 av %3.</translation>
+    </message>
+    <message id="id-sr-scroll-from">
+        <source>Showing item %1 of %2.</source>
+        <translation>Viser element %1 av %2.</translation>
+    </message>
 </context>
 </TS>

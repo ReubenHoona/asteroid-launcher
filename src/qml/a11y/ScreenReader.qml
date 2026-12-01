@@ -360,7 +360,12 @@ Item {
         //% "Out of vertical pager"
         outOfVerticalPager: qsTrId("id-sr-out-of-vertical-pager"),
         //% "Page %1 of %2"
-        pageOf: qsTrId("id-sr-page-index")
+        pageOf: qsTrId("id-sr-page-index"),
+        // R12: TalkBack's scroll position (template_scroll_from_to_count, template_scroll_from_count)
+        //% "Showing items %1 to %2 of %3."
+        scrollFromTo: qsTrId("id-sr-scroll-from-to"),
+        //% "Showing item %1 of %2."
+        scrollFrom: qsTrId("id-sr-scroll-from")
     })
 
     function toggle() {
@@ -530,6 +535,31 @@ Item {
     // the arguments' D-Bus types per method of org.asteroidos.a11y.Agent
     readonly property var busTypes: ({ "At": "dd", "Scroll": "i", "Adjust": "i", "NextRole": "si", "DoAction": "i",
                                        "Edit": "s", "Page": "i" })
+
+    /* R12: TalkBack's scroll position (ScrollPositionInterpreter, EventTypeViewScrolled's text): "Showing items 5 to 9
+     * of 30." (template_scroll_from_to_count; one item: template_scroll_from_count), a pager "Page 2 of 3"
+     * (getPagerIndexCount). Said after the reader's Scroll (ACTION_SCROLL_SHORTCUT) and, for a pager, after two fingers
+     * moved it (ACTION_MANUAL_SCROLL); not otherwise (pref_verbose_scroll_announcement is off). r: an agent's
+     * scrollRange; pagerOnly: only a pager's */
+    function scrollText(r, pagerOnly) {
+        if (!r || r.count === undefined || r.count <= 0)
+            return ""
+        if (r.pager === true)
+            return r.pageIndex >= 0 && r.pageCount > 0 ? words.pageOf.arg(r.pageIndex + 1).arg(r.pageCount) : ""
+        if (pagerOnly)
+            return ""
+        return r.from === r.to ? words.scrollFrom.arg(r.from + 1).arg(r.count)
+                               : words.scrollFromTo.arg(r.from + 1).arg(r.to + 1).arg(r.count)
+    }
+    // the range of the view of "launcher" or "app", to done(range)
+    function rangeOf(who, done) {
+        if (who === "launcher" && local && typeof local.scrollRange === "function")
+            done(local.scrollRange())
+        else if (who === "app" && appInFront())
+            appCall("ScrollRange", [], function (r) { done(sr.parse(r)) })
+        else
+            done(null)
+    }
     function busCall(method, args, done) {
         if (!running || frontPid <= 0) {
             done(null)
@@ -761,7 +791,7 @@ Item {
         if (owner !== "app" && local && typeof local.page === "function") {
             var n = local.page(dir)
             if (isNode(n) && n.edge !== true) {
-                focusFrom("launcher", n)
+                pageFocus("launcher", n)
                 return
             }
             if (owner === "launcher" || !appInFront()) {
@@ -776,9 +806,16 @@ Item {
         appCall("Page", [dir], function (r) {
             var a = parse(r)
             if (isNode(a) && a.edge !== true)
-                focusFrom("app", a)
+                pageFocus("app", a)
             else
                 earcon(A11y.EARCON_COMPLETE)
+        })
+    }
+    // the node the page brought, then (when it is said) the view's scroll position
+    function pageFocus(who, n) {
+        rangeOf(who, function (r) {
+            var t = sr.scrollText(r, false)
+            sr.focusFrom(who, n, t !== "" ? function () { sr.say(t) } : undefined)
         })
     }
 
@@ -796,11 +833,33 @@ Item {
             var p = local.position()
             if (p >= 0 || !appInFront()) {
                 tone(p)
+                if (p >= 0)
+                    pagerCheck.start("launcher")
                 return
             }
         }
         if (appInFront())
-            appCall("Position", [], tone)
+            appCall("Position", [], function (p) {
+                tone(p)
+                if (Number(p) >= 0)
+                    pagerCheck.start("app")
+            })
+    }
+    // a pager two fingers moved: its page once it settled (TalkBack: 500 ms after the scroll event)
+    Timer {
+        id: pagerCheck
+        interval: 500
+        property string who: ""
+        function start(w) { who = w; restart() }
+        onTriggered: {
+            if (!sr.running)
+                return
+            sr.rangeOf(who, function (r) {
+                var t = sr.scrollText(r, true)
+                if (t !== "")
+                    sr.say(t)
+            })
+        }
     }
 
     // a slider steps (its own increase / decrease action) and says its value
