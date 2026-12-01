@@ -327,6 +327,13 @@ Item {
             speechDone()
             var tap = qsTrId("id-sr-double-tap")
             compare(spoken()[1], qsTrId("id-sr-hint-wear-adjust") + ", " + qsTrId("id-sr-hint-custom").arg(tap).arg(qsTrId("id-ctl-picker-hint-select")))
+            // the crown turns it: its new value is said (once, though its name and description both changed)
+            Backend.calls = []
+            livePicker.selectedOption = 8
+            tryVerify(function () { return spoken().length > 0 })
+            wait(50)
+            compare(JSON.stringify(spoken()), JSON.stringify(["08"]))
+            livePicker.selectedOption = 7
             livePicker.focused = false
             sr.clearFocus()
             Backend.calls = []

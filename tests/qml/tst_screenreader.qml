@@ -90,8 +90,13 @@ Item {
             adjusts += dir
             var n = node(index, false)
             n.description = (5 + adjusts) + " of 10"
+            // R12: the real agent's value change comes while its adjust runs
+            focusTextChanged()
             return n
         }
+        // R12: the focused node's text changed
+        signal focusTextChanged()
+        function current() { return index >= 0 && index < list.length ? node(index, false) : ({}) }
         function nextRole(role, dir) {
             for (var i = index + dir; i >= 0 && i < list.length; i += dir) {
                 if (list[i].role === role) {
@@ -1164,6 +1169,54 @@ Item {
             m.add(notif({ summary: "Ann", body: "In DND", hints: { "x-asteroid-importance": 4 } }))
             compare(spoken().length, 0, "Do Not Disturb")
             modesMock.doNotDisturb = false
+        }
+
+        // a picker or slider in focus changed by other means (the crown, two fingers, its own segments): its value is
+        // said (TalkBack speaks the content change of the focused node); not for other nodes, not twice for the
+        // reader's own adjust
+        function test_09_value_changes() {
+            localMock.list = [
+                { name: "Hour", description: "07", role: "picker", clickable: true, inputFocused: true, x: 60, y: 70, width: 100, height: 120, enabled: true },
+                { name: "Brightness", role: "slider", adjustable: true, description: "5 of 10", x: 60, y: 200, width: 264, height: 60, enabled: true },
+                { name: "Clock", role: "", x: 60, y: 300, width: 100, height: 40, enabled: true }
+            ]
+            on()
+            sr.next()
+            Backend.calls = []
+            var l = localMock.list
+            l[0].description = "08"
+            localMock.list = l
+            localMock.focusTextChanged()
+            tryVerify(function () { return spoken().length === 1 })
+            compare(JSON.stringify(spoken()), JSON.stringify(["08"]))
+            localMock.focusTextChanged()
+            wait(50)
+            compare(spoken().length, 1, "the same text: not again")
+            sr.next()
+            Backend.calls = []
+            localMock.adjusts = 0
+            sr.swipe(1, "down", "")
+            wait(50)
+            compare(JSON.stringify(spoken()), JSON.stringify(["6 of 10"]), "the reader's own step: said once")
+            sr.next()
+            Backend.calls = []
+            localMock.focusTextChanged()
+            wait(50)
+            compare(spoken().length, 0, "not a picker or a slider")
+            // an application's picker: its agent's Changed, then Current
+            localMock.list = []
+            localMock.index = -1
+            lifecycleMock.topmostWindow = appWindow
+            localMock.windowShown = true
+            Backend.replies = ({ "org.asteroidos.a11y.Agent.Next": JSON.stringify({ name: "Minute", description: "30", role: "picker", clickable: true, inputFocused: true, x: 10, y: 20, width: 100, height: 120, enabled: true, edge: false }) })
+            sr.next()
+            compare(sr.owner, "app")
+            Backend.calls = []
+            Backend.replies = ({ "org.asteroidos.a11y.Agent.Current": JSON.stringify({ name: "Minute", description: "31", role: "picker", clickable: true, inputFocused: true, x: 10, y: 20, width: 100, height: 120, enabled: true, edge: false }) })
+            Backend.emitSignal("org.asteroidos.a11y.agent.p4242", "org.asteroidos.a11y.Agent", "Changed", [])
+            tryVerify(function () { return agentCalls("Current").length === 1 })
+            compare(JSON.stringify(spoken()), JSON.stringify(["31"]))
+            lifecycleMock.topmostWindow = null
         }
 
         // the media control gesture (two fingers double tap and hold): a ringing call answered, one in progress ended,

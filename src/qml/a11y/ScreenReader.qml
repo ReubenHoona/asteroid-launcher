@@ -546,6 +546,9 @@ Item {
         service: sr.frontPid > 0 ? "org.asteroidos.a11y.agent.p" + Math.round(sr.frontPid) : ""
         path: "/org/asteroidos/a11y/agent"
         iface: "org.asteroidos.a11y.Agent"
+        // R12: the application's focused node changed (Changed, the agent's focusTextChanged)
+        signalsEnabled: sr.running && sr.frontPid > 0
+        function rcChanged() { sr.focusedTextChanged("app") }
     }
     property QtObject assistantSpeaker: QtObject {
         property QtObject bus: DBusInterface {
@@ -803,18 +806,62 @@ Item {
     // a slider steps (its own increase / decrease action) and says its value
     function adjust(dir) {
         var said = function (n) {
+            sr._adjusting = false
             if (!isNode(n)) {
                 earcon(A11y.EARCON_COMPLETE)
                 return
             }
             focused = n
-            say(n.description !== undefined && n.description !== "" ? n.description
-                : (n.percent !== undefined && n.percent >= 0 ? words.percent.arg(n.percent) : describe(n)))
+            say(valueText(n))
         }
+        // its value change is this step's (said here, not again by focusedTextChanged)
+        _adjusting = true
         if (owner === "launcher" && local)
             said(local.adjust(dir))
         else if (owner === "app")
             appCall("Adjust", [dir], function (r) { said(parse(r)) })
+        else
+            _adjusting = false
+    }
+    function valueText(n) {
+        return n.description !== undefined && n.description !== "" ? n.description
+            : (n.percent !== undefined && n.percent >= 0 ? words.percent.arg(n.percent) : describe(n))
+    }
+
+    /* R12: the focused node's text changed by other means than the reader (a picker turned by the crown or two
+     * fingers, a slider stepped by its segments): its value is said again (TalkBack speaks the content change of the
+     * node in focus); only for value controls (a picker, a slider), not for the reader's own adjust, not the same text
+     * twice. who: the agent that said so ("launcher", "app") */
+    property bool _adjusting: false
+    function focusedTextChanged(who) {
+        if (!running || _adjusting || owner !== who || !focused)
+            return
+        var role = focused.role || ""
+        if (role !== "picker" && role !== "slider")
+            return
+        // once its name and description both moved on (their bindings change one after the other)
+        Qt.callLater(_readChanged, who)
+    }
+    function _readChanged(who) {
+        if (!running || owner !== who || !focused)
+            return
+        var said = function (n) {
+            if (!sr.isNode(n) || sr.owner !== who)
+                return
+            sr.focused = n
+            var t = sr.valueText(n)
+            if (t !== sr.lastSpoken)
+                sr.say(t)
+        }
+        if (who === "launcher" && local && typeof local.current === "function")
+            said(local.current())
+        else if (who === "app")
+            appCall("Current", [], function (r) { said(sr.parse(r)) })
+    }
+    Connections {
+        target: sr.local
+        ignoreUnknownSignals: true
+        function onFocusTextChanged() { sr.focusedTextChanged("launcher") }
     }
 
     // Speech rate: Text-to-speech output's next or previous rate (C-07), said at the new rate
