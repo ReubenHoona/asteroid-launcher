@@ -7,9 +7,10 @@
  * The World clock's time zones (A-13, src/worldzones.h):
  *  - codes made from invented city names (one, two, three words, accents, hyphens);
  *  - regions of invented ids in real areas (America split by the country, Antarctica and Arctic left out, UTC);
- *  - offsets with summer time on the generic zones of the tz database (no place names): the change at
- *    the end of March and of October, fixed-offset Etc zones, invalid ids;
- *  - the image's own zone.tab (the library root's /usr/share/zoneinfo): every region has zones, every
+ *  - offsets with summer time on zones of the chooser's list found by their offsets (no place names): the
+ *    European change at the end of March and of October, the North American one in March and November,
+ *    fixed-offset Etc zones, invalid ids;
+ *  - the tz database's zone.tab (/usr/share/zoneinfo: the library root's, else the host's): every region has zones, every
  *    zone is valid and has a code, each region's list is sorted by its offset then by city, UTC is the
  *    universal region, a missing tab file gives UTC only; the file is read once.
  * Qt Core only (cmake -DLAUNCHER_TESTS=ON), run under qemu-aarch64 with the image libraries.
@@ -69,19 +70,42 @@ static void regions()
     CHECK_EQ(WorldZones::regionKeys().size(), 10);
 }
 
+/* A zone of a region's list (the chooser's: zone.tab) that is at `january` minutes from UTC in January and at
+ * `july` in July, "" if there is none: the summer time zones are found by their offsets, so that no place is
+ * named here. Not the generic zones CET or EST5EDT: they are links of the tz database's backward file, which a
+ * tz database may be packaged without (a host tzdata without tzdata-legacy: the library root of the test run has
+ * no zoneinfo of its own, so the host's is read), and stock's chooser never lists them (nor does zone.tab). */
+static QString zoneKeeping(const WorldZones &z, const QString &region, int january, int july)
+{
+    const double jan = utcMs(2026, 1, 15, 12, 0), jul = utcMs(2026, 7, 15, 12, 0);
+    for (const QVariant &v : z.zones(region, jan)) {
+        const QString id = v.toMap().value(QStringLiteral("id")).toString();
+        if (z.offsetMinutes(id, jan) == january && z.offsetMinutes(id, jul) == july)
+            return id;
+    }
+    return QString();
+}
+
 static void offsets()
 {
     WorldZones z;
-    // the generic zones of the tz database: CET (the European rule), EST5EDT (the North American rule)
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 1, 15, 12, 0)), 60);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 7, 15, 12, 0)), 120);
-    // the change: the last Sunday of March at 01:00 UTC, and back on the last Sunday of October
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 3, 29, 0, 59)), 60);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 3, 29, 1, 0)), 120);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 10, 25, 0, 59)), 120);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("CET"), utcMs(2026, 10, 25, 1, 0)), 60);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("EST5EDT"), utcMs(2026, 1, 15, 12, 0)), -300);
-    CHECK_EQ(z.offsetMinutes(QStringLiteral("EST5EDT"), utcMs(2026, 7, 15, 12, 0)), -240);
+    // a zone of the European rule (UTC+1, UTC+2 in summer) and one of the North American rule (UTC-5, UTC-4):
+    // the offset follows the moment (summer time included)
+    const QString eu = zoneKeeping(z, QStringLiteral("europe"), 60, 120);
+    const QString na = zoneKeeping(z, QStringLiteral("northamerica"), -300, -240);
+    CHECK(!eu.isEmpty());
+    CHECK(!na.isEmpty());
+    // the European change: the last Sunday of March at 01:00 UTC, and back on the last Sunday of October
+    CHECK_EQ(z.offsetMinutes(eu, utcMs(2026, 3, 29, 0, 59)), 60);
+    CHECK_EQ(z.offsetMinutes(eu, utcMs(2026, 3, 29, 1, 0)), 120);
+    CHECK_EQ(z.offsetMinutes(eu, utcMs(2026, 10, 25, 0, 59)), 120);
+    CHECK_EQ(z.offsetMinutes(eu, utcMs(2026, 10, 25, 1, 0)), 60);
+    // the North American change: the second Sunday of March at 02:00 standard time (07:00 UTC), and back on the
+    // first Sunday of November at 02:00 summer time (06:00 UTC)
+    CHECK_EQ(z.offsetMinutes(na, utcMs(2026, 3, 8, 6, 59)), -300);
+    CHECK_EQ(z.offsetMinutes(na, utcMs(2026, 3, 8, 7, 0)), -240);
+    CHECK_EQ(z.offsetMinutes(na, utcMs(2026, 11, 1, 5, 59)), -240);
+    CHECK_EQ(z.offsetMinutes(na, utcMs(2026, 11, 1, 6, 0)), -300);
     // fixed offsets (the Etc sign is the POSIX one: Etc/GMT-3 is UTC+3)
     CHECK_EQ(z.offsetMinutes(QStringLiteral("Etc/GMT-3"), utcMs(2026, 7, 15, 12, 0)), 180);
     CHECK_EQ(z.offsetMinutes(QStringLiteral("Etc/GMT+10"), utcMs(2026, 1, 15, 12, 0)), -600);
@@ -90,7 +114,8 @@ static void offsets()
     CHECK_EQ(z.offsetMinutes(QStringLiteral("Nowhere/Nothing"), utcMs(2026, 1, 1, 0, 0)), WorldZones::NoZone);
     CHECK_EQ(z.offsetMinutes(QString(), utcMs(2026, 1, 1, 0, 0)), WorldZones::NoZone);
     CHECK_EQ(z.offsetMinutes(QStringLiteral("+0530"), utcMs(2026, 1, 1, 0, 0)), WorldZones::NoZone);
-    CHECK(z.isZone(QStringLiteral("CET")));
+    CHECK(z.isZone(eu));
+    CHECK(z.isZone(QStringLiteral("Etc/UTC")));
     CHECK(!z.isZone(QStringLiteral("Nowhere/Nothing")));
 }
 
