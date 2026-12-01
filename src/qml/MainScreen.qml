@@ -75,8 +75,15 @@ Item {
     // the handler can live in the Loader's own scope.
     signal watchfaceReloadRequested()
 
-    // the wallpaper under the face (the face picker draws it under the faces' snapshots)
+    // the wallpaper under the face (the face picker draws it under the upstream faces' pictures)
     readonly property Item wallpaperItem: wallpaper
+    /* R12: the face on the screen draws its own background (an eos kit face, EosFace.eosOwnBackground: stock Wear OS
+     * has no wallpaper, every face draws its own, black but Photo's picture). The wallpaper and its darkener are then
+     * not drawn at all: the window's black (lipstick's clear colour) is the face's black, and no full-screen layer is
+     * painted over the wallpaper for it. The upstream faces (000-017) are drawn for the wallpaper and keep it. */
+    readonly property bool faceOwnsBackground: centreItem !== null && centreItem.activeFace !== null
+                                               && centreItem.activeFace !== undefined
+                                               && centreItem.activeFace.eosOwnBackground === true
 
     AppLauncherBackground { id: alb }
 
@@ -577,7 +584,8 @@ Item {
             id: wallpaper
             width: Dims.w(110)
             height:  Dims.h(110)
-            visible: wallpaperDarkener.opacity != 1.0
+            // not drawn behind a face with its own background (R12; the picker grabs it hidden)
+            visible: wallpaperDarkener.opacity != 1.0 && !desktop.faceOwnsBackground
             enabled: visible
             z: -100
             anchors.verticalCenter: parent.verticalCenter
@@ -610,7 +618,8 @@ Item {
             z: -99
             color: "#000000"
             opacity: Math.max(scrollDarken, ambientDarken)
-            visible: opacity != 0.0
+            // it darkens the wallpaper: nothing to darken behind a face with its own background (R12)
+            visible: opacity != 0.0 && !desktop.faceOwnsBackground
         }
 
         // the black dim over the face

@@ -480,6 +480,18 @@ function upstreamFace(file) {
     var m = /^([0-9]+)-/.exec(f.slice(SYSTEM_FACES.length))
     return m !== null && parseInt(m[1], 10) < FIRST_EOS_FACE
 }
+// R12: an eos face of the system folder (018 on: the eos kit, EosFace.eosOwnBackground) draws its own background as
+// stock's faces do (Wear OS has no wallpaper; RWF fills black under each face), so its picture lies on the ring's
+// black; the upstream faces (000-017) and the faces outside the system folder are drawn over the wallpaper.
+// `folder`: the system folder (default SYSTEM_FACES; the picker passes its facesFolder)
+function ownBackground(file, folder) {
+    var f = String(file)
+    var d = folder === undefined || folder === "" ? SYSTEM_FACES : String(folder)
+    if (f.indexOf(d) !== 0)
+        return false
+    var m = /^([0-9]+)-/.exec(f.slice(d.length))
+    return m !== null && parseInt(m[1], 10) >= FIRST_EOS_FACE
+}
 
 // ---- names (face-interaction-14, watchface-catalogue-11) --------------------
 

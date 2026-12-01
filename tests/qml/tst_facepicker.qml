@@ -46,6 +46,11 @@
 // (58 px at (192, 239) after 90 px, 97 px at (192, 225) and alpha 0.6 after 150 px); a fling up (500 dp/s)
 // removes it at once and the next slides in; a slow release springs back; the face on the watch does not move;
 // a hold let go where it was puts the face on.
+// R12 (item 1): stock Wear OS has no wallpaper; every face draws its own background (RWF fills black under each face).
+// The eos faces (FP.ownBackground: the system folder's 018-040, the faces of the eos kit) are drawn on black: their
+// picture lies on the black inside the ring, never on the wallpaper; the upstream faces (000-017, made for the
+// wallpaper) keep it. The wallpaper's snapshot is still taken at the open when the home screen does not draw the
+// wallpaper (it does not behind an eos face), for the upstream favourites.
 //
 // Shots go to /tmp/wo11-shots. Run by newlook-wt/l6h/run.sh fp (qmltestrunner under qemu-aarch64 on the image
 // rootfs; the picker staged as module LauncherQml at its resource paths, the repo's 384 px and 182 px pictures
@@ -271,6 +276,7 @@ Item {
             wait(Motion.duration(700))
         }
         function cleanup() {
+            wallpaper.visible = true
             if (picker) {
                 picker.closeNow()
                 picker.destroy()
@@ -310,7 +316,7 @@ Item {
         // r1 has its picture in the cache (/tmp/wo11-prev/r1-1009.png from the runner: 384 px, transparent, the
         // white block); r2, the face on the watch, has none, only an old live snapshot (r2.png), which must not
         // show: it is the shipped 10:09 picture. The software renderer's own grabs are opaque (black where the item
-        // is empty), the watch's GL grabs are not: the layering of the wallpaper is checked on r1.
+        // is empty), the watch's GL grabs are not: the layering is checked on r1 (R12: on black, an eos face).
         function test_n61_35_previews() {
             setup([["r1", "018-modular"], ["r2", "021-classic"], ["r3", "022-large"]], "r2")
             near(picker.previewCy, 171, 0.001, "the previews' centre: y 171 at 384 px (S15)")
@@ -344,12 +350,11 @@ Item {
             verify(String(shipped.source).indexOf("previews384/021-classic.png") >= 0, "the 384 px picture: " + shipped.source)
             compare(shipped.sourceSize.width, 384, "read at 384 px")
             compare(shipped.asynchronous, false, "the face on the watch loads at once (the open's first frame)")
-            // the wallpaper under it, when its snapshot (the one grab of the open) is there
+            // the wallpaper's snapshot (the one grab of the open) is there, but not under an eos face's picture (R12:
+            // the face is drawn on its own black; test_r12_own_background has an upstream face on it)
             tryVerify(function () { return picker.backgroundUrl !== "" }, 5000, "the wallpaper snapshot")
-            if (shipped.status === Image.Ready)
-                tryVerify(function () { return bg.visible }, 5000, "the wallpaper under the picture")
-            near(bg.width, 238 * 1.1, 0.6, "the wallpaper at the preview's scale (110 % of the face)")
-            near(bg.x, (238 - 238 * 1.1) / 2, 0.6, "centred as on the screen")
+            wait(100)
+            compare(bg.visible, false, "R12: no wallpaper under an eos face's picture")
 
             var img = grabImage(picker)
             img.save("/tmp/wo11-shots/n61-35-rest.png")
@@ -386,7 +391,7 @@ Item {
             compare(String(find(c3, "eosFaceRender").source), "", "no picture of r3's own")
             compare(find(c3, "eosFaceShipped").opacity, 1, "the shipped picture of r3")
 
-            // r1: its own picture (the file of the cache), on the wallpaper, once
+            // r1: its own picture (the file of the cache), on black (R12), once
             picker.positionAt("r1")
             wait(Motion.duration(400))
             c = cellOf("r1")
@@ -394,16 +399,16 @@ Item {
             verify(rendered.ready, "r1's own picture")
             verify(String(rendered.source).indexOf("/tmp/wo11-prev/r1-1009.png") >= 0, "the cache's r1-1009: " + rendered.source)
             compare(find(c, "eosFaceShipped").opacity, 0, "no shipped picture under it")
-            verify(find(c, "eosFaceBackground").visible, "the wallpaper under it")
+            compare(find(c, "eosFaceBackground").visible, false, "R12: no wallpaper under it")
             verify(find(c, "eosFaceMask").visible, "the corners masked round")
             img = grabImage(picker)
             img.save("/tmp/wo11-shots/n61-35-render.png")
             // the picture's block (x 172-212, y 100-140 of 384) at the preview's scale (238 / 384, from x 73, y 52)
             var k = 238 / 384
             colourNear(img, Math.round(73 + 192 * k), Math.round(52 + 120 * k), "#ffffff", 8, "r1's picture")
-            colourNear(img, 130, 230, "#2050a0", 8, "the wallpaper under r1's picture")
-            colourNear(img, Math.round(73 + 30 * k), Math.round(52 + 190 * k), "#e04020", 12,
-                       "the wallpaper's mark where the screen has it")
+            colourNear(img, 130, 230, "#000000", 6, "R12: black under r1's picture, not the wallpaper")
+            colourNear(img, Math.round(73 + 30 * k), Math.round(52 + 190 * k), "#000000", 6,
+                       "R12: nothing of the wallpaper's mark")
             // a new picture of a favourite (previewVersion): read again
             var before = String(rendered.source)
             picker.previewVersion++
@@ -683,6 +688,84 @@ Item {
                        "the ring")
             anim.resume()
             tryCompare(anim, "running", false, 5000)
+        }
+
+        // the points of a disc of a picture (every 4 px) that show the test wallpaper's blue #2050a0
+        function blues(img, cx, cy, r) {
+            var n = 0
+            for (var y = Math.round(cy - r); y <= cy + r; y += 4)
+                for (var x = Math.round(cx - r); x <= cx + r; x += 4) {
+                    if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > r * r)
+                        continue
+                    if (Math.abs(img.red(x, y) - 0x20) <= 10 && Math.abs(img.green(x, y) - 0x50) <= 10
+                            && Math.abs(img.blue(x, y) - 0xa0) <= 10)
+                        n++
+                }
+            return n
+        }
+        // R12: an eos face on its own black and an upstream face on the wallpaper in one carousel. The face on the
+        // watch is an eos face, so the home screen does not draw the wallpaper (MainScreen): its snapshot is taken
+        // hidden, for the upstream favourite. An eos face added from the list flies in on black and lands on black.
+        function test_r12_own_background() {
+            compare(FP.ownBackground(top.face("027-concentric")), true, "Concentric, an eos kit face")
+            compare(FP.ownBackground(top.face("018-modular")), true, "Modular, the first eos face")
+            compare(FP.ownBackground(top.face("040-rotation")), true, "Rotation")
+            compare(FP.ownBackground(top.face("017-contemporary-digital-rings")), false, "the last upstream face")
+            compare(FP.ownBackground(top.face("009-analog-scientific-v2")), false, "an upstream face")
+            compare(FP.ownBackground("file:///tmp/faces/050-mine.qml"), false, "a face outside the system folder")
+            compare(FP.ownBackground(""), false, "no face")
+            compare(FP.ownBackground("file:///x/watchfaces/027-concentric.qml", "file:///x/watchfaces/"), true,
+                    "an eos face of another system folder (a staged tree)")
+            compare(FP.ownBackground(top.face("027-concentric"), "file:///x/watchfaces/"), false, "not of that folder")
+            var folder = Qt.resolvedUrl("previews384/").toString()
+            if (!fileExists(folder + "009-analog-scientific-v2.png"))
+                skip("the repo's previews are not staged as previews384/ next to the test")
+            setup([["u1", "027-concentric"], ["u2", "009-analog-scientific-v2"]], "u1")
+            compare(picker.facesFolder, FP.SYSTEM_FACES, "the picker's system folder")
+            picker.pictureFolder = folder
+            wallpaper.visible = false
+            openPicker()
+            tryVerify(function () { return picker.backgroundUrl !== "" }, 5000, "the hidden wallpaper is snapshotted")
+            var c1 = cellOf("u1")
+            tryVerify(function () { return find(c1, "eosFaceShipped").ready }, 5000, "Concentric's picture")
+            compare(find(c1, "eosFaceBackground").visible, false, "Concentric on black")
+            wait(150)
+            var img = grabImage(picker)
+            img.save("/tmp/wo11-shots/r12-own-027.png")
+            var cy = Math.round(picker.previewCy)
+            compare(blues(img, 192, cy, 115), 0, "nothing of the wallpaper in Concentric's preview")
+            picker.positionAt("u2")
+            wait(Motion.duration(400))
+            var c2 = cellOf("u2")
+            tryVerify(function () { return find(c2, "eosFaceShipped").ready }, 5000, "009's picture")
+            var bg2 = find(c2, "eosFaceBackground")
+            tryVerify(function () { return bg2.visible }, 5000, "009 on the wallpaper")
+            near(bg2.width, 238 * 1.1, 0.6, "the wallpaper at the preview's scale (110 % of the face)")
+            near(bg2.x, (238 - 238 * 1.1) / 2, 0.6, "centred as on the screen")
+            wait(150)
+            img = grabImage(picker)
+            img.save("/tmp/wo11-shots/r12-own-009.png")
+            var k = 238 / 182
+            colourNear(img, Math.round(73 + 138 * k), Math.round(cy - 119 + 138 * k), "#2050a0", 10,
+                       "the wallpaper through 009's dial")
+            verify(blues(img, 192, cy, 115) > 100, "the wallpaper under 009")
+            // an eos face added from the list (Large): its picture on black in flight and landed
+            var flyer = find(picker, "eosFaceFlyer"), anim = find(picker, "eosFaceFlyAnim")
+            picker.addFace(top.face("022-large"), 192, 200, 160)
+            anim.pause()
+            tryVerify(function () { return find(flyer, "eosFlyerShipped").ready }, 5000, "the flyer's picture")
+            compare(flyer.backed, false, "an eos face's flyer is not cut over the wallpaper")
+            compare(find(flyer, "eosFlyerShipped").opacity, 1, "its picture as it is, on the ring's black")
+            img = grabImage(picker)
+            img.save("/tmp/wo11-shots/r12-own-flyer.png")
+            compare(blues(img, flyer.x + flyer.width / 2, flyer.y + flyer.width / 2, flyer.side / 2 - 3), 0,
+                    "nothing of the wallpaper in the flyer")
+            anim.resume()
+            tryCompare(anim, "running", false, 5000)
+            var c3 = cellOf("added2")
+            verify(c3 !== null, "the added face's item")
+            tryVerify(function () { return find(c3, "eosFaceShipped").ready }, 5000, "Large's picture")
+            compare(find(c3, "eosFaceBackground").visible, false, "landed on black")
         }
 
         // every face of the repo (src/watchfaces) has its picture in every size, size x size px: 112-182

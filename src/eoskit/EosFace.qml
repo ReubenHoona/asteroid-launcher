@@ -28,6 +28,12 @@ import "facekit.js" as Kit
  *    in one frame when the display goes always-on and back at once at the wake
  *    (the Wear OS 6 emulator, motion M13: no frame in between; A-02). Nothing
  *    here animates or has a timer.
+ *  - Its own background (R12): stock Wear OS has no wallpaper, every face draws
+ *    its own (RWF fills black under each face; Photo its picture).
+ *    `eosOwnBackground` tells the home screen not to draw the wallpaper (and
+ *    its always-on darkener) behind the face, and the picker draws the face's
+ *    picture on black: the screen's own black is the face's black, the face
+ *    paints no full-screen black layer of its own.
  *  - The sensor hub (M1): a digital face names its time Text items eosHubHour
  *    and eosHubMinute (EosNumber does) so the hub draws the always-on time;
  *    `eosHubDrawn` says so. An analog or word face sets it false: the AP draws
@@ -42,6 +48,8 @@ Item {
     property var eosStyle: ({})
     // the face draws its own always-on look
     property bool ambientOwnStyle: true
+    // the face draws its own background: no wallpaper behind it (R12)
+    property bool eosOwnBackground: true
     // the sensor hub draws the always-on time of this face
     property bool eosHubDrawn: true
     // the face's colour for the system theme (face-interaction-31): the accent, unless the face names the colour of its

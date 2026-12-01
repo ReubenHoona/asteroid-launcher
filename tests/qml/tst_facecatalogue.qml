@@ -37,6 +37,9 @@
  *  - A-10 (R11): the Rotation face (its 41 colours and their hand, text and index colours, the hands, the date and the
  *    weekday on them and which way they read, the indices per layout, the disc at the second hand, Max's bulbs,
  *    always-on), screenshots.
+ *  - R12: every face of the eos kit (018-040) draws its own background as stock's (no wallpaper behind it: the home
+ *    screen hides it, EosFace.eosOwnBackground) without a full-screen black layer of its own (the screen's black is
+ *    its black); the picker's FP.ownBackground names the same faces.
  * qmltestrunner under qemu-aarch64 with the image rootfs (offscreen, software Qt Quick), run in place
  * (the faces of ../../src).
  */
@@ -1636,6 +1639,40 @@ Item {
             ld.source = ""
             at(10, 9, false)
             compare(FP.displayName("file:///usr/share/asteroid-launcher/watchfaces/040-rotation.qml"), "Rotation")
+        }
+
+        // ---- R12: the stock faces on their own background ----
+        // a visible, opaque, black rectangle as large as the face (a black layer painted over the wallpaper)
+        function fullBlack(item, w, h) {
+            var found = []
+            function walk(i) {
+                if (!i || !i.visible)
+                    return
+                if (i.color !== undefined && i.border !== undefined && i.radius !== undefined && i.width >= w - 1
+                        && i.height >= h - 1 && i.opacity > 0.99 && i.color.a > 0.99 && i.color.r < 0.02
+                        && i.color.g < 0.02 && i.color.b < 0.02)
+                    found.push(i)
+                for (var k = 0; k < i.children.length; k++)
+                    walk(i.children[k])
+            }
+            walk(item)
+            return found
+        }
+        function test_r12_own_background() {
+            var kit = ["018-modular", "019-list", "020-stacked", "021-classic", "022-large", "023-bold-numerals",
+                       "024-step-ring", "025-words", "026-photo", "027-concentric", "028-big-time", "029-analog-arcs",
+                       "030-adventure", "031-analog", "032-radial", "033-pilot-bold", "034-pilot", "035-pacific",
+                       "036-abstract", "037-dial", "038-shapes", "039-digital-bold", "040-rotation"]
+            for (var i = 0; i < kit.length; i++) {
+                var f = load(kit[i])
+                compare(f.eosOwnBackground, true, kit[i] + " draws its own background (no wallpaper behind it)")
+                compare(fullBlack(f, f.width, f.height).length, 0, kit[i] + ": no full-screen black layer of its own")
+                compare(FP.ownBackground("file:///usr/share/asteroid-launcher/watchfaces/" + kit[i] + ".qml"), true,
+                        kit[i] + " in the picker")
+            }
+            ld.source = ""
+            compare(FP.ownBackground("file:///usr/share/asteroid-launcher/watchfaces/017-contemporary-digital-rings.qml"),
+                    false, "the upstream faces keep the wallpaper")
         }
     }
 }

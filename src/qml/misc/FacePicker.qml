@@ -55,6 +55,8 @@ Item {
     // first frame, where the centre preview covers the screen)
     property string previewFolder: "file:///usr/share/asteroid-launcher/watchfaces-preview/182/"
     property string pictureFolder: "file:///usr/share/asteroid-launcher/watchfaces-preview/384/"
+    // the system folder of the faces (FP.ownBackground: its eos faces are drawn on their own black, R12)
+    property string facesFolder: "file:///usr/share/asteroid-launcher/watchfaces/"
     // the cached pictures (facePreviews, launcher C++, written by FacePreviewRenderer), or none
     readonly property var cache: typeof facePreviews !== "undefined" ? facePreviews : null
 
@@ -92,9 +94,9 @@ Item {
     // over 50 ms
     property real namesOpacity: 1
 
-    // the wallpaper the faces are drawn over (MainScreen's), its snapshot taken at the open (the only grab: the
-    // picker does not wait for it), and where it lies against the face (fractions of the face's size:
-    // MainScreen's is 110 %, centred)
+    // the wallpaper the upstream faces are drawn over (MainScreen's), its snapshot taken at the open (the only grab:
+    // the picker does not wait for it; taken also when the home screen does not draw the wallpaper, as behind an eos
+    // face, R12), and where it lies against the face (fractions of the face's size: MainScreen's is 110 %, centred)
     property Item background: null
     property string backgroundUrl: ""
     property var backgroundResult: null
@@ -222,11 +224,12 @@ Item {
         interval: Motion.duration(FP.OPEN_HOLD_MS)
         onTriggered: picker.startSprings()
     }
-    // the wallpaper under the pictures (an eos face is drawn over it): snapshotted now, shown when it comes
+    // the wallpaper under the pictures of the upstream faces: snapshotted now, shown when it comes. Grabbed hidden as
+    // well: the home screen does not draw it behind an eos face (R12), the upstream favourites still lie on it
     function grabBackground() {
         backgroundUrl = ""
         backgroundResult = null
-        if (!liveFace || liveFace.width <= 0 || !background || !background.visible || !background.grabToImage)
+        if (!liveFace || liveFace.width <= 0 || !background || !background.grabToImage)
             return
         var tl = background.mapToItem(liveFace, 0, 0)
         var br = background.mapToItem(liveFace, background.width, background.height)
@@ -648,9 +651,11 @@ Item {
                  * emulator draws every item, the face on the watch too, as the face at 10:09 on Thursday 24 May
                  * (S15, S15-b; N61-35): an eos face's picture drawn for the favourite (its style, its
                  * complications) by FacePreviewRenderer into the cache, or, until it is there and for the
-                 * upstream faces, the shipped picture at 384 px. Either is the face drawn on nothing; an eos face
-                 * is drawn over the wallpaper, so the wallpaper of the open goes under it, where it lies on the
-                 * screen (a face that is a cut-out over the wallpaper, 016, would be black on black otherwise). */
+                 * upstream faces, the shipped picture at 384 px. Either is the face drawn on nothing. An eos face
+                 * draws its own background as stock's faces (black; R12: FP.ownBackground), so its picture lies on
+                 * the ring's black; an upstream face is drawn over the wallpaper, so the wallpaper of the open goes
+                 * under it, where it lies on the screen (016, a cut-out over the wallpaper, would be black on black
+                 * otherwise). */
                 Item {
                     id: preview
                     objectName: "eosFacePreview"
@@ -685,12 +690,13 @@ Item {
                         width: picker.itemSize
                         height: width
                         clip: true
-                        // the wallpaper under the picture
+                        // the wallpaper under the picture of an upstream face (an eos face is on black, R12)
                         Image {
                             id: faceBg
                             objectName: "eosFaceBackground"
                             readonly property bool wanted: (rendered.ready || shipped.ready) && !cell.flying
                                                            && picker.backgroundUrl !== ""
+                                                           && !FP.ownBackground(cell.file, picker.facesFolder)
                             x: picker.backgroundRect.x * picker.itemSize
                             y: picker.backgroundRect.y * picker.itemSize
                             width: picker.backgroundRect.width * picker.itemSize
@@ -1139,8 +1145,8 @@ Item {
     /* The preview in flight is drawn as the carousel item it lands in (a new favourite, with no picture of its
      * own yet): black inside the 4 px #202124 ring, the shipped 384 px picture on the wallpaper of the open, so
      * it lands without a change. It is round, as stock's flyer: the wallpaper and the picture are cut round by flyerCut (no
-     * black corners over the delete button and the arrows). Without the wallpaper the picture is drawn as
-     * the item draws it, on black. */
+     * black corners over the delete button and the arrows). Without the wallpaper, and for an eos face (its own black,
+     * R12), the picture is drawn as the item draws it, on black. */
     Item {
         id: flyer
         objectName: "eosFaceFlyer"
@@ -1149,8 +1155,10 @@ Item {
         property string file: ""
         readonly property url picture: file === "" ? "" : picker.pictureFolder + FP.stemOf(file) + ".png"
         readonly property real side: width - 2 * picker.ringWidth
-        // the shipped picture is there and so is the wallpaper's snapshot (the item's eosFaceBackground)
+        // the shipped picture is there and so is the wallpaper's snapshot (the item's eosFaceBackground), for an
+        // upstream face
         readonly property bool backed: flyerShipped.ready && picker.backgroundUrl !== ""
+                                       && !FP.ownBackground(file, picker.facesFolder)
         Rectangle {
             objectName: "eosFlyerRing"
             anchors.fill: parent
