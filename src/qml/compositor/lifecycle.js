@@ -235,6 +235,17 @@ function closesWhenHidden(key) {
     return CLOSE_WHEN_HIDDEN.indexOf(appKey(key)) >= 0
 }
 
+/* C-23 (R12): the apps asked back to their start when Back at their root takes them away (the back swipe,
+ * AppLifecycle.backAtRoot). Stock finishes an activity that a deep link started on Back from its start
+ * destination (DeepLinkRouter). Settings opens the page of a request (/org/asteroidos/settings/ui/open) as its
+ * first page and leaves the back swipe there to the system; the launcher's "main" request after that back puts
+ * Settings, kept alive as every app, back on its main list for its next start. */
+var RESET_ON_BACK = ["asteroid-settings"]
+
+function resetsOnBack(key) {
+    return RESET_ON_BACK.indexOf(appKey(key)) >= 0
+}
+
 /* ---- naming apps ------------------------------------------------------ */
 
 /* "/usr/bin/asteroid-settings --x", "asteroid-settings.desktop",

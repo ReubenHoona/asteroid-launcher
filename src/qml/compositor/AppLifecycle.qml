@@ -277,6 +277,19 @@ Compositor {
         hideWindow(app)
     }
 
+    /* Back at the root of the application in front: the back swipe took it away (WindowTransitions; the
+     * application did not keep the system gestures). It goes to the background as with the crown (leaveApp).
+     * C-23 (R12): an application that stock finishes there is asked back to its start (Life.resetsOnBack):
+     * Settings, whose page opened by a request is its first page, is asked for its main list
+     * (MainScreen.resetSettings). */
+    function backAtRoot(w) {
+        var app = w ? w : topmostWindow
+        var key = keyOf(app)
+        leaveApp(app)
+        if (Life.resetsOnBack(key) && Desktop.desktop && typeof Desktop.desktop.resetSettings === "function")
+            Desktop.desktop.resetSettings()
+    }
+
     // Bring a hidden application back to the front (thawed first)
     function bringBack(w) {
         if (!w || !w.window)

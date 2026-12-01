@@ -169,6 +169,16 @@ Item {
                     "app window exit end: app asteroid-settings, drawn in 15 of 16 frames, 251 ms")
             compare(Life.exitEndLine("", 0, 0, 0), "app window exit end: app ?, drawn in 0 of 0 frames, 0 ms")
         }
+
+        // C-23 (R12): the apps asked back to their start after Back at their root (AppLifecycle.backAtRoot): Settings,
+        // whose page opened by a request stock finishes on Back (its next start shows the main list)
+        function test_07_reset_on_back() {
+            verify(Life.resetsOnBack("asteroid-settings"))
+            verify(Life.resetsOnBack("/usr/bin/asteroid-settings"), "by its program")
+            verify(Life.resetsOnBack("asteroid-settings.desktop"), "by its desktop file")
+            verify(!Life.resetsOnBack("asteroid-weather"))
+            verify(!Life.resetsOnBack(""))
+        }
     }
     Component { id: boxComp; Item { width: 10; height: 10 } }
     Component { id: spyComp; SignalSpy { } }

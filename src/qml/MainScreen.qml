@@ -274,6 +274,15 @@ Item {
         launchByName("asteroid-settings", null)
     }
 
+    /* C-23 (R12): Settings left by the back swipe (AppLifecycle.backAtRoot). Stock finishes Settings when Back
+     * leaves the page a deep link opened, so its next start shows the main list; here Settings is kept (hidden,
+     * as every app) and asked for its main list: "main@<ms>" (asteroid-settings main.qml openPage), the
+     * launcher's own request, so the watcher above does not start Settings for it. At its main list the request
+     * changes nothing. */
+    function resetSettings() {
+        writeSettingsRequest("main")
+    }
+
     /* "Find my phone" of the app list: the launcher's own page (the entry
      * asteroid-find-my-phone.desktop has no program). The page registers
      * itself as Desktop.findMyPhone (apps-misc-04); until it does, quick

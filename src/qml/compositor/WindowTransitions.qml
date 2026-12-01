@@ -347,8 +347,12 @@ Item {
     }
 
     function _committed() {
-        // to the background, not closed (AppLifecycle.leaveApp)
-        comp.leaveApp(comp.topmostWindow)
+        // to the background, not closed: Back at the app's root (AppLifecycle.backAtRoot: leaveApp, and Settings
+        // asked back to its main list, C-23)
+        if (typeof comp.backAtRoot === "function")
+            comp.backAtRoot(comp.topmostWindow)
+        else
+            comp.leaveApp(comp.topmostWindow)
         _finishBack()
         // the face stays at the commit's end a moment, then steps to rest (not
         // with Reduce animations: the swipe ends at once; not with the display off)

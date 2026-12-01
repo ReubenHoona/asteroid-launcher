@@ -80,6 +80,10 @@ Item {
         property int left: 0
         signal displayOff()
         function leaveApp(w) { left++; appActive = false; topmostWindow = null }
+        // AppLifecycle.backAtRoot (C-23, R12): Back at an app's root, the app to the background (leaveApp)
+        property int backs: 0
+        property var backOf: null
+        function backAtRoot(w) { backs++; backOf = w; leaveApp(w) }
         function recents() { return [] }
     }
     Item { id: appLayer; property bool ready: true }
@@ -567,6 +571,34 @@ Item {
             compare(lipstickComp.traced, ["launch motion start centre", "open window zooming", "launch motion end with the window"])
             lipstickComp.appStartTraced = false
             lipstickComp.traced = []
+        }
+
+        // C-23 (R12): the back swipe that takes the app away is Back at its root (AppLifecycle.backAtRoot: the app
+        // to the background as before, and Settings asked back to its main list, as stock finishes a deep link's
+        // start destination); a swipe let go before the rule and the crown's close (Home) are not
+        function test_11_back_at_the_root() {
+            comp.backs = 0
+            comp.backOf = null
+            comp.left = 0
+            flingApp(240)
+            compare(comp.backs, 1, "the commit is Back at the root")
+            verify(comp.backOf === winA, "of the window in front")
+            compare(comp.left, 1, "the app left once")
+            wt.settleAll()
+            comp.appActive = true
+            comp.topmostWindow = winA
+            wt.beginBack()
+            wt.feedBack(30, false)
+            wait(100)
+            wt.endBack(false)
+            tryCompare(wt, "layerMode", "", 2000)
+            compare(comp.backs, 1, "a cancelled swipe")
+            comp.appActive = true
+            comp.topmostWindow = winA
+            wt.closeTopmost()
+            tryCompare(wt, "closing", false, 3000)
+            compare(comp.left, 2, "the crown's close leaves the app")
+            compare(comp.backs, 1, "the crown is Home, not Back")
         }
     }
 }
