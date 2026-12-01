@@ -3106,5 +3106,101 @@ for %1 seconds to</source>
             <numerusform>항목 %n개</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>단락</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>스크롤</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>두 손가락으로 스와이프하거나 용두 또는 베젤을 돌려 변경</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%2하려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%2하려면 %1하고 유지하세요</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 사용 가능, %2 동작을 사용하여 봅니다</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>작업</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>아래쪽 오른쪽 순으로 스와이프</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>전화를 받으려면 %1하세요</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>두 손가락으로 두 번 탭한 후 길게 누르기</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>커서를 처음으로 이동</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>커서를 끝으로 이동</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>%1행</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>%1열</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>그리드에 있음</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>그리드에서 벗어남</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>행 %n개</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>열 %n개</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>수평 페이저 내부</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>수직 페이저 내부</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>수평 페이저 외부</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>수직 페이저 외부</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>총 %2페이지 중 %1페이지</translation>
+    </message>
 </context>
 </TS>

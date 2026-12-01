@@ -3098,5 +3098,105 @@ pozostało %n kroków do zrobienia</numerusform>
             <numerusform>%n elementów</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>Akapity</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>Przewijanie</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>Aby zmienić, przesuń 2 palcami lub obróć pokrętło albo ramkę</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%1, aby %2</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%1 i przytrzymaj, aby %2</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>Dostępne jest działanie %1; użyj gestu %2, aby wyświetlić</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>Działania</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>Przesuń w dół, a potem w prawo</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>%1, aby odebrać połączenie</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>Dwukrotne dotknięcie i przytrzymanie 2 palcami</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>Przenieś kursor na początek</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>Przenieś kursor na koniec</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>Wiersz %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>Kolumna %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>W siatce</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>Poza siatką</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n wiersz</numerusform>
+            <numerusform>%n wiersze</numerusform>
+            <numerusform>%n wierszy</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n kolumna</numerusform>
+            <numerusform>%n kolumny</numerusform>
+            <numerusform>%n kolumn</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>W miejscu podziału na strony w poziomie</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>W miejscu podziału na strony w pionie</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>Poza miejscem podziału na strony w poziomie</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>Poza miejscem podziału na strony w pionie</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>Strona %1 z %2</translation>
+    </message>
 </context>
 </TS>

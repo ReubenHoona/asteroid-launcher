@@ -51,12 +51,19 @@ import "a11y.js" as A11y
  *  - notifications: a new one is read as it arrives ("Message, Ann, See you at 6"), but in Do Not
  *    Disturb, Bedtime or Theater mode, while a finger is on the screen, or with the screen off (unless
  *    Speak notifications when screen is off is on); TalkBack's EventFilter and TalkBackService rules;
+ *    R12: new speech does not cut it (TalkBack's queue mode 2: what is said meanwhile waits behind it, only
+ *    the newest of that kept), a call's ends with the media control's hint ("Double-tap and hold with 2
+ *    fingers to answer"), and that gesture answers a ringing call, ends one in progress, else plays or
+ *    pauses the media (android's headset hook);
  *  - reading controls (SelectorController, the watch's defaults): Characters, Words, Headings, Speech
- *    rate (Text-to-speech output's rates) and Volume; Lines and Controls can be added
- *    (/org/asteroidos/a11y/screen-reader-controls); on a slider up and down step it (Adjust slider);
- *  - the menu (TalkBack menu, context_menu.xml with the watch's defaults): Read from top and Screen
- *    reader settings;
+ *    rate (Text-to-speech output's rates), Scroll (R12: a page on or back) and Volume; Lines, Paragraphs
+ *    and Controls can be added (/org/asteroidos/a11y/screen-reader-controls); on a slider up and down step
+ *    it (Adjust slider);
+ *  - the menu (TalkBack menu, context_menu.xml with the watch's defaults): R12 Actions (the focused node's
+ *    custom actions and, in an edit box being typed in, Move cursor to beginning / end), Read from top and
+ *    Screen reader settings;
  *  - lift to type: a finger exploring a keyboard's keys types the one it lifts from (the agent's key: WearKeyboard);
+ *  - R12: the scroll tone when two fingers scrolled a view (at its new place, as they lift);
  *  - the focus outline: the agent that has the node draws it (the application its own; the
  *    launcher's here), TalkBack's #bf39b500, 4 dp.
  * While it runs, Always-on screen is off and comes back as it was (TalkBack is on: stock turns it
@@ -93,6 +100,11 @@ Item {
     property QtObject modesSource: typeof modes !== "undefined" ? modes : null
     // the home screen (MainScreen: openSettings(page)), for the menu's Screen reader settings
     property QtObject settingsOpener: null
+    // R12: the call view (OverlayArbiter's callView: callStateValue 0 none, 1 ringing, 2 in progress; answer(),
+    // endCall()), for the media control gesture; a test puts its own
+    property QtObject callView: null
+    // R12: the media's play / pause when no call is on (an Amber.Mpris controller, made the first time); a test puts its own
+    property QtObject mediaPlayer: null
 
     ConfigurationValue {
         id: onSetting
@@ -270,12 +282,16 @@ Item {
             words: qsTrId("id-sr-control-words"),
             //% "Lines"
             lines: qsTrId("id-sr-control-lines"),
+            //% "Paragraphs"
+            paragraphs: qsTrId("id-sr-control-paragraphs"),
             //% "Headings"
             headings: qsTrId("id-sr-control-headings"),
             //% "Controls"
             controls: qsTrId("id-sr-control-controls"),
             //% "Speech rate"
             speechRate: qsTrId("id-sr-control-speech-rate"),
+            //% "Scroll"
+            scroll: qsTrId("id-sr-control-scroll"),
             //% "Volume"
             volume: qsTrId("id-sr-control-volume")
         },
@@ -294,7 +310,57 @@ Item {
         //% "Read from top"
         readFromTop: qsTrId("id-sr-menu-read-from-top"),
         //% "Screen reader settings"
-        settings: qsTrId("id-sr-menu-settings")
+        settings: qsTrId("id-sr-menu-settings"),
+        // R12: TalkBack's custom hints (template_hint_wear_input_focused_adjustable, template_custom_hint_for_actions,
+        // template_custom_hint_for_long_clickable_actions, template_hint_menu_type_high_verbosity with
+        // title_custom_action and title_pref_shortcut_down_and_right, template_hint_for_call with
+        // title_pref_shortcut_2finger_2tap_hold)
+        //% "Use 2-finger swipe, or turn crown or bezel to change"
+        hintWearAdjust: qsTrId("id-sr-hint-wear-adjust"),
+        //% "%1 to %2"
+        hintCustom: qsTrId("id-sr-hint-custom"),
+        //% "%1 and hold to %2"
+        hintCustomLong: qsTrId("id-sr-hint-custom-long"),
+        //% "%1 available, use %2 to view"
+        hintActions: qsTrId("id-sr-hint-actions"),
+        //% "Actions"
+        actionsTitle: qsTrId("id-sr-menu-actions"),
+        //% "Swipe down then right"
+        menuGesture: qsTrId("id-sr-gesture-down-right"),
+        //% "%1 to answer"
+        hintCall: qsTrId("id-sr-hint-call"),
+        //% "Double-tap and hold with 2 fingers"
+        mediaGesture: qsTrId("id-sr-gesture-media"),
+        // R12: the TalkBack menu's editing actions on Wear (title_edittext_breakout_move_to_beginning, _end)
+        //% "Move cursor to beginning"
+        moveToStart: qsTrId("id-sr-edit-move-to-start"),
+        //% "Move cursor to end"
+        moveToEnd: qsTrId("id-sr-edit-move-to-end"),
+        // R12: grids and pagers (row_index_template, column_index_template, in_grid, out_of_grid,
+        // template_list_row_count, template_list_column_count, in_horizontal_pager, in_vertical_pager,
+        // out_of_horizontal_pager, out_of_vertical_pager, template_viewpager_index_count)
+        //% "Row %1"
+        rowIndex: qsTrId("id-sr-row-index"),
+        //% "Column %1"
+        columnIndex: qsTrId("id-sr-column-index"),
+        //% "In grid"
+        inGrid: qsTrId("id-sr-in-grid"),
+        //% "Out of grid"
+        outOfGrid: qsTrId("id-sr-out-of-grid"),
+        //% "%n rows"
+        rows: function (count) { return qsTrId("id-sr-grid-rows", count) },
+        //% "%n columns"
+        columns: function (count) { return qsTrId("id-sr-grid-columns", count) },
+        //% "In horizontal pager"
+        inHorizontalPager: qsTrId("id-sr-in-horizontal-pager"),
+        //% "In vertical pager"
+        inVerticalPager: qsTrId("id-sr-in-vertical-pager"),
+        //% "Out of horizontal pager"
+        outOfHorizontalPager: qsTrId("id-sr-out-of-horizontal-pager"),
+        //% "Out of vertical pager"
+        outOfVerticalPager: qsTrId("id-sr-out-of-vertical-pager"),
+        //% "Page %1 of %2"
+        pageOf: qsTrId("id-sr-page-index")
     })
 
     function toggle() {
@@ -309,18 +375,69 @@ Item {
     // its audio began (SpeechStarted of session 0 after our Speak: a SpeechEnded before that is another's)
     property var _after: null
     property bool _heard: false
+    /* R12: TalkBack's speech queue (SpeechControllerImpl): a speech is interruptible (new speech flushes it, as before:
+     * Speak cuts the one before) or, every notification (queue mode 2, isUninterruptibleByNewSpeech), uninterruptible:
+     * it is not cut, and new speech waits behind it. New interruptible speech drops the interruptible speech waiting
+     * (only the newest is kept) and cuts the one playing when that one is interruptible; uninterruptible speech queues
+     * after what waits. holding: the speech playing is uninterruptible */
+    property bool holding: false
+    property bool _playing: false
+    property var _queue: []
 
-    // text said; after(): run when it is done (SpeechEnded "done"), never when another speech replaces it
-    function speak(text, after) {
+    // text said; after(): run when it is done (SpeechEnded "done"), never when another speech replaces it.
+    // held: new speech does not cut it (a notification)
+    function speak(text, after, held) {
         if (!running || text === "")
             return
-        lastSpoken = text
-        _after = after || null
-        _heard = false
-        if (speaker !== null)
-            speaker.say(text)
+        var e = { text: text, after: after || null, held: held === true }
+        if (!e.held) {
+            _queue = _queue.filter(function (q) { return q.held })
+            if (_playing && !holding)
+                _playing = false
+        }
+        if (!_playing && _queue.length === 0) {
+            _start(e)
+            return
+        }
+        _queue = _queue.concat([e])
+        if (!_playing)
+            _next()
+        else if (!holdGuard.running)
+            holdGuard.restart()
     }
     function say(text) { speak(text, null) }
+    function _start(e) {
+        lastSpoken = e.text
+        _after = e.after
+        _heard = false
+        holding = e.held
+        _playing = true
+        // a speech that something waits behind: the guard
+        if (e.held || _queue.length > 0)
+            holdGuard.restart()
+        else
+            holdGuard.stop()
+        if (speaker !== null)
+            speaker.say(e.text)
+    }
+    function _next() {
+        if (_queue.length === 0)
+            return
+        var e = _queue[0]
+        _queue = _queue.slice(1)
+        _start(e)
+    }
+    // the speech daemon never said it was done (no SpeechStarted, a lost signal): what waits is not kept forever
+    Timer {
+        id: holdGuard
+        interval: Math.max(4000, sr.lastSpoken.length * 150)
+        onTriggered: {
+            sr._playing = false
+            sr.holding = false
+            sr._after = null
+            sr._next()
+        }
+    }
 
     function speechStarted(session) {
         if (session === 0)
@@ -333,10 +450,15 @@ Item {
         // a newer speech took its place: what follows is that one's, once it is done
         if (how === "replaced")
             return
+        _playing = false
+        holding = false
+        holdGuard.stop()
         var next = _after
         _after = null
         if (how === "done" && typeof next === "function")
             next()
+        if (!_playing)
+            _next()
     }
 
     function describe(n) { return A11y.describe(n, words, rolesOn) }
@@ -406,7 +528,8 @@ Item {
     }
 
     // the arguments' D-Bus types per method of org.asteroidos.a11y.Agent
-    readonly property var busTypes: ({ "At": "dd", "Scroll": "i", "Adjust": "i", "NextRole": "si" })
+    readonly property var busTypes: ({ "At": "dd", "Scroll": "i", "Adjust": "i", "NextRole": "si", "DoAction": "i",
+                                       "Edit": "s", "Page": "i" })
     function busCall(method, args, done) {
         if (!running || frontPid <= 0) {
             done(null)
@@ -566,7 +689,11 @@ Item {
         case "characters":
         case "words":
         case "lines":
+        case "paragraphs":
             granularityStep(currentControl, dir)
+            break
+        case "scroll":
+            pageStep(dir)
             break
         case "headings":
             roleStep("heading", dir)
@@ -622,6 +749,55 @@ Item {
                 say(none)
             }
         })
+    }
+
+    /* R12: Scroll (TalkBack SCROLLING_SEQUENTIAL, the next / previous page): the view around the focus a page on or
+     * back, the focus on the first node it brought (said with the scroll tone); at the end the complete earcon. The
+     * launcher's view while it has the focus or one, else the application's */
+    function pageStep(dir) {
+        if (owner !== "app" && local && typeof local.page === "function") {
+            var n = local.page(dir)
+            if (isNode(n) && n.edge !== true) {
+                focusFrom("launcher", n)
+                return
+            }
+            if (owner === "launcher" || !appInFront()) {
+                earcon(A11y.EARCON_COMPLETE)
+                return
+            }
+        }
+        if (!appInFront()) {
+            earcon(A11y.EARCON_COMPLETE)
+            return
+        }
+        appCall("Page", [dir], function (r) {
+            var a = parse(r)
+            if (isNode(a) && a.edge !== true)
+                focusFrom("app", a)
+            else
+                earcon(A11y.EARCON_COMPLETE)
+        })
+    }
+
+    // R12: two fingers scrolled a view (the input passed them through) and lifted: the scroll tone at its new place
+    // (TalkBack plays scroll_tone at the view's place for its TYPE_VIEW_SCROLLED)
+    function dragEnded() {
+        if (!running)
+            return
+        var tone = function (p) {
+            var v = Number(p)
+            if (v >= 0)
+                earcon(A11y.scrollEarcon(v))
+        }
+        if (owner !== "app" && local && typeof local.position === "function") {
+            var p = local.position()
+            if (p >= 0 || !appInFront()) {
+                tone(p)
+                return
+            }
+        }
+        if (appInFront())
+            appCall("Position", [], tone)
     }
 
     // a slider steps (its own increase / decrease action) and says its value
@@ -692,19 +868,31 @@ Item {
 
     /* ---- the menu (TalkBack menu: down then right) ------------------------------------------------------------ */
 
-    readonly property var menuItems: [
-        { id: "readFromTop", text: words.readFromTop },
-        { id: "settings", text: words.settings }
-    ]
+    // R12: the node the menu was opened on and its agent (its Actions), and the Actions list being shown
+    property var menuNode: null
+    property string menuOwner: ""
+    property bool actionsOpen: false
+    readonly property var menuItems: actionsOpen ? A11y.actionItems(menuNode, words)
+        : (A11y.hasActions(menuNode) ? [{ id: "actions", text: words.actionsTitle }] : []).concat([
+              { id: "readFromTop", text: words.readFromTop },
+              { id: "settings", text: words.settings }
+          ])
+    readonly property string menuHeading: actionsOpen ? words.actionsTitle : words.menuTitle
     function openMenu() {
         if (!running)
             return
         stopReading()
+        menuNode = focused
+        menuOwner = owner
+        actionsOpen = false
         clearFocus()
         menuOpen = true
+        showMenuPage()
+    }
+    // the title, then the focus on the first item (said with its hint)
+    function showMenuPage() {
         earcon(A11y.EARCON_WINDOW)
-        // the title, then the focus on the first item (said with its hint)
-        speak(words.menuTitle, function () {
+        speak(menuHeading, function () {
             if (!sr.menuOpen || !sr.local || typeof sr.local.focusOn !== "function")
                 return
             var n = sr.local.focusOn(menuRepeater.itemAt(0))
@@ -716,14 +904,52 @@ Item {
         if (!menuOpen)
             return
         menuOpen = false
+        actionsOpen = false
         clearFocus()
     }
-    function menuAction(id) {
+    function menuAction(id, entry) {
+        if (id === "actions") {
+            clearFocus()
+            actionsOpen = true
+            showMenuPage()
+            return
+        }
+        var node = menuNode
+        var who = menuOwner
         closeMenu()
         if (id === "readFromTop")
             readFromTop()
         else if (id === "settings" && settingsOpener && typeof settingsOpener.openSettings === "function")
             settingsOpener.openSettings("screen_reader_settings")
+        else if ((id === "action" || id === "edit") && entry)
+            runAction(node, who, id === "action" ? "DoAction" : "Edit", id === "action" ? entry.index : entry.what)
+    }
+    /* R12: a custom or editing action of the node the menu was opened on: the focus back on it (where it is), then the
+     * action by its agent (TalkBack's CustomActionMenu and EditingAndSelectingMenu; the menu closed first) */
+    function runAction(node, who, method, arg) {
+        if (!node || node.x === undefined)
+            return
+        var cx = node.x + node.width / 2, cy = node.y + node.height / 2
+        if (who === "launcher" && local) {
+            var n = local.at(cx, cy)
+            if (!isNode(n))
+                return
+            owner = "launcher"
+            focused = n
+            if (method === "DoAction" && typeof local.doAction === "function")
+                local.doAction(arg)
+            else if (method === "Edit" && typeof local.edit === "function")
+                local.edit(arg)
+        } else if (who === "app" && appInFront()) {
+            appCall("At", [cx, cy], function (r) {
+                var a = sr.parse(r)
+                if (!sr.isNode(a))
+                    return
+                sr.owner = "app"
+                sr.focused = a
+                sr.appCall(method, [arg], function () {})
+            })
+        }
     }
 
     /* ---- the gestures ------------------------------------------------------------------------------------------ */
@@ -747,9 +973,38 @@ Item {
         switch (A11y.tapAction(fingers, taps, held === true)) {
         case "activate": activate(); break
         case "longPress": longPress(); break
-        case "media": mediaRequested(); break
+        case "media": mediaControl(); break
         default: break
         }
+    }
+
+    /* R12: TalkBack's media control (performGlobalAction GLOBAL_ACTION_KEYCODE_HEADSETHOOK, as telecom handles the
+     * headset hook): a ringing call is answered, a call in progress ended, else the media plays or pauses */
+    function mediaControl() {
+        if (!running)
+            return
+        stopReading()
+        mediaRequested()
+        var v = callView
+        var state = v && v.callStateValue !== undefined ? v.callStateValue : 0
+        if (state === 1 && typeof v.answer === "function") {
+            v.answer()
+            return
+        }
+        if (state === 2 && typeof v.endCall === "function") {
+            v.endCall()
+            return
+        }
+        if (mediaPlayer === null) {
+            try {
+                mediaPlayer = Qt.createQmlObject("import Amber.Mpris; MprisController {}", sr, "ScreenReaderMedia")
+            } catch (e) {
+                console.log("ScreenReader: no media controller:", e)
+                return
+            }
+        }
+        if (mediaPlayer && typeof mediaPlayer.playPause === "function")
+            mediaPlayer.playPause()
     }
 
     // TalkBack's volume gestures: a step of the volume lipstick shows (VolumePopup)
@@ -774,11 +1029,12 @@ Item {
         }
         if (!A11y.announces(n, state))
             return
-        var t = A11y.notificationText(n, words)
+        var t = A11y.notificationText(n, words, hintsOn)
         if (t === "")
             return
         stopReading()
-        say(t)
+        // R12: as TalkBack's (queue mode 2): new speech waits until it is said
+        speak(t, null, true)
     }
     // the notification list, only while the reader runs: a notification added after it was filled is new
     Loader {
@@ -813,8 +1069,10 @@ Item {
         value: sr.sceneRoot ? sr.sceneRoot.rotation === 180 : false
         when: sr.input !== null
     }
-    // the crown moves the focus while it is on a node outside anything that scrolls
+    // the crown moves the focus while it is on a node outside anything that scrolls; R12: not while it is on a picker
+    // column being set (TalkBack: "turn crown or bezel to change": the crown turns it)
     readonly property bool crownToFocus: running && focused !== null && focused.scrollable !== true
+                                         && !(focused.role === "picker" && focused.inputFocused === true)
     Binding {
         target: sr.input
         property: "crownToFocus"
@@ -828,6 +1086,8 @@ Item {
         function onTap(fingers, taps, held, x, y) { sr.tapGesture(fingers, taps, held) }
         function onExplore(x, y) { sr.explore(x, y) }
         function onExploreEnd() { sr.exploreEnded() }
+        // R12: two fingers that scrolled lifted
+        function onPassingThroughChanged() { if (sr.input && sr.input.passingThrough === false) sr.dragEnded() }
         function onCrownStep(direction) { if (direction > 0) sr.next(); else sr.previous() }
     }
 
@@ -869,6 +1129,12 @@ Item {
             control = ""
             _after = null
             _heard = false
+            holdGuard.stop()
+            holding = false
+            _playing = false
+            _queue = []
+            menuNode = null
+            actionsOpen = false
             //% "Screen reader off"
             var off = qsTrId("id-sr-off")
             lastSpoken = off
@@ -909,7 +1175,7 @@ Item {
             wrapMode: Text.Wrap
             color: Theme.color.onBackground
             font.pixelSize: Theme.dp(15)
-            text: sr.words.menuTitle
+            text: sr.menuHeading
             Accessible.role: Accessible.Heading
             Accessible.name: text
         }
@@ -938,10 +1204,10 @@ Item {
                     }
                     Accessible.role: Accessible.Button
                     Accessible.name: modelData.text
-                    Accessible.onPressAction: sr.menuAction(modelData.id)
+                    Accessible.onPressAction: sr.menuAction(modelData.id, modelData)
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: sr.menuAction(modelData.id)
+                        onClicked: sr.menuAction(modelData.id, modelData)
                     }
                 }
             }

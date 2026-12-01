@@ -3191,5 +3191,126 @@ for %1 seconds to</translation>
         <source>Screen reader settings</source>
         <translation>Screen reader settings</translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Paragraphs</source>
+        <translation>Paragraphs</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Scroll</source>
+        <translation>Scroll</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>Use 2-finger swipe, or turn crown or bezel to change</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to %2</source>
+        <translation>%1 to %2</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 and hold to %2</source>
+        <translation>%1 and hold to %2</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 available, use %2 to view</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Actions</source>
+        <translation>Actions</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Swipe down then right</source>
+        <translation>Swipe down then right</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%1 to answer</source>
+        <translation>%1 to answer</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>Double-tap and hold with 2 fingers</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Move cursor to beginning</source>
+        <translation>Move cursor to beginning</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Move cursor to end</source>
+        <translation>Move cursor to end</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Row %1</source>
+        <translation>Row %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Column %1</source>
+        <translation>Column %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>In grid</source>
+        <translation>In grid</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Out of grid</source>
+        <translation>Out of grid</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n row</numerusform>
+            <numerusform>%n rows</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n column</numerusform>
+            <numerusform>%n columns</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>In horizontal pager</source>
+        <translation>In horizontal pager</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>In vertical pager</source>
+        <translation>In vertical pager</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Out of horizontal pager</source>
+        <translation>Out of horizontal pager</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Out of vertical pager</source>
+        <translation>Out of vertical pager</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <location filename="../src/qml/a11y/ScreenReader.qml"/>
+        <source>Page %1 of %2</source>
+        <translation>Page %1 of %2</translation>
+    </message>
 </context>
 </TS>

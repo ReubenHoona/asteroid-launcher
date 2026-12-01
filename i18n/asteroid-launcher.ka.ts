@@ -2526,5 +2526,103 @@ for %1 seconds to</source>
             <numerusform>%n ერთეული</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>აბზაცები</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>გადაადგილება</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>გადაფურცლეთ ორი თითით ან მოაბრუნეთ თავაკი ან სარტყელი შესაცვლელად</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>თუ გსურთ %2, შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>თუ გსურთ ხანგრძლივად %2, შეასრულეთ %1</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 ხელმისაწვდომია, სანახავად გამოიყენეთ %2</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>ქმედებები</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>ქვევით, შემდეგ მარჯვნივ გადაფურცვლა</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>%1 საპასუხოდ</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>2 თითით ხანგრძლივად ორმაგად შეხება</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>კურსორის თავში გადატანა</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>კურსორის ბოლოში გადატანა</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>რიგი %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>სვეტი %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>ბადეში</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>ბადის გარეთ</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n მწკრივი</numerusform>
+            <numerusform>%n მწკრივი</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n სვეტი</numerusform>
+            <numerusform>%n სვეტი</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>გვერდის ნავიგაციის ჰორიზონტალურ მოდულში</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>გვერდის ნავიგაციის ვერტიკალურ მოდულში</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>გვერდის ნავიგაციის ჰორიზონტალური მოდულის გარეთ</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>გვერდის ნავიგაციის ვერტიკალური მოდულის გარეთ</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>გვერდი %1 / %2-დან</translation>
+    </message>
 </context>
 </TS>

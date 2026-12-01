@@ -463,6 +463,8 @@ Item {
         // R9: a new notification is read with the screen on; the menu's Screen reader settings opens Settings
         displayOn: comp ? !comp.displayIsOff : true
         settingsOpener: homeLoader.item
+        // R12: the media control gesture answers or ends a call (IncomingCall, the arbiter's call view)
+        callView: arbiter.callView
     }
 
     KeyRouter { id: keyRouter }

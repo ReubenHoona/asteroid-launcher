@@ -343,51 +343,147 @@ var DEFAULT_SCREEN_OFF = false
 var DEFAULT_SOUNDS = true
 
 /* The usage hint of a node (compositor/hint: AccessibilityFocusHint, NodeRoleHint, ClickableHint,
- * LongClickableHint), "" for none or a node that cannot be used: an edit box "Double-tap to edit text"
- * (template_hint_edit_text), a drop-down list "Double-tap to change" (template_hint_spinner), a slider that
- * adjusts the global adjustable hint ""Swipe up" or "Swipe down" to adjust" (template_hint_adjustable_2gesture
- * with the gestures of the reading control's previous and next actions), else the click hint (a checkable node
- * "Double-tap to toggle", template_hint_checkable; a clickable one "Double-tap to activate",
- * template_hint_clickable) and the long click hint ("Double-tap and hold to long press",
- * template_hint_long_clickable), joined with ", " (CompositorUtils.joinCharSequences). */
+ * LongClickableHint), "" for none or a node that cannot be used, its parts joined with ", "
+ * (CompositorUtils.joinCharSequences):
+ *  - R12, on the watch a picker column that has the input focus (TalkBack's role 29, isFocused()): "Use 2-finger
+ *    swipe, or turn crown or bezel to change" (template_hint_wear_input_focused_adjustable);
+ *  - the role's hint: an edit box "Double-tap to edit text" (template_hint_edit_text), a drop-down list "Double-tap
+ *    to change" (template_hint_spinner), a slider that adjusts the global adjustable hint ""Swipe up" or "Swipe down"
+ *    to adjust" (template_hint_adjustable_2gesture with the gestures of the reading control's previous and next
+ *    actions), else the click hint (R12: the label of its click action, "Double-tap to Select the value",
+ *    template_custom_hint_for_actions; a checkable node "Double-tap to toggle", template_hint_checkable; a clickable
+ *    one "Double-tap to activate", template_hint_clickable) and the long click hint (R12: its label, "Double-tap and
+ *    hold to <label>", template_custom_hint_for_long_clickable_actions; else "Double-tap and hold to long press",
+ *    template_hint_long_clickable);
+ *  - R12, a node the TalkBack menu has Actions for (custom actions, the edit box's editing ones): "Actions available,
+ *    use Swipe down then right to view" (template_hint_menu_type_high_verbosity with title_custom_action and the
+ *    menu's gesture: no gesture is given to the actions themselves on the watch). */
 function hint(n, words) {
     if (!n || n.enabled === false || n.name === undefined)
         return ""
     var tap = words.doubleTap
     var role = n.role || ""
-    var longHint = n.longClickable === true ? words.hintLongPress.arg(tap) : ""
-    var main = ""
-    if (role === "editbox")
-        main = words.hintEdit.arg(tap)
-    else if (role === "dropdown")
-        main = words.hintChange.arg(tap)
-    else if (role === "slider" && n.adjustable === true)
-        return words.hintAdjust.arg(words.swipeUp).arg(words.swipeDown)
-    else if (n.checkable === true && n.clickable === true)
-        main = words.hintToggle.arg(tap)
-    else if (n.clickable === true)
-        main = words.hintActivate.arg(tap)
-    return [main, longHint].filter(function (s) { return s !== "" }).join(", ")
+    var parts = []
+    if (role === "picker" && n.inputFocused === true && words.hintWearAdjust)
+        parts.push(words.hintWearAdjust)
+    if (role === "editbox") {
+        parts.push(words.hintEdit.arg(tap))
+    } else if (role === "dropdown") {
+        parts.push(words.hintChange.arg(tap))
+    } else if (role === "slider" && n.adjustable === true) {
+        parts.push(words.hintAdjust.arg(words.swipeUp).arg(words.swipeDown))
+    } else {
+        var label = str(n.clickLabel)
+        if (n.clickable === true && label !== "" && words.hintCustom)
+            parts.push(words.hintCustom.arg(tap).arg(label))
+        else if (n.checkable === true && n.clickable === true)
+            parts.push(words.hintToggle.arg(tap))
+        else if (n.clickable === true)
+            parts.push(words.hintActivate.arg(tap))
+        var longLabel = str(n.longClickLabel)
+        if (n.longClickable === true && longLabel !== "" && words.hintCustomLong)
+            parts.push(words.hintCustomLong.arg(tap).arg(longLabel))
+        else if (n.longClickable === true)
+            parts.push(words.hintLongPress.arg(tap))
+    }
+    if (hasActions(n) && words.hintActions)
+        parts.push(words.hintActions.arg(words.actionsTitle).arg(words.menuGesture))
+    return parts.filter(function (s) { return s !== "" }).join(", ")
+}
+
+/* R12: the TalkBack menu has an Actions entry for the node (RuleAction: its custom actions, and on Wear the edit
+ * box's Move cursor to beginning / end when it has the input focus and a text) */
+function hasActions(n) {
+    return !!n && (listOf(n.actions).length > 0 || n.editing === true)
+}
+
+// a list as a JS array (the launcher's agent gives a QStringList, which reaches JS as a sequence, not an Array)
+function listOf(v) {
+    var out = []
+    if (v === undefined || v === null || typeof v === "string" || typeof v.length !== "number")
+        return out
+    for (var i = 0; i < v.length; i++)
+        out.push(v[i])
+    return out
+}
+
+/* R12: the entries of that Actions menu: the custom actions by their labels, then the editing ones
+ * ([{ id: "action", index, text } or { id: "edit", what: "start" / "end", text }]) */
+function actionItems(n, words) {
+    var out = []
+    if (!n)
+        return out
+    var a = listOf(n.actions)
+    for (var i = 0; i < a.length; i++)
+        out.push({ id: "action", index: i, text: str(a[i]) })
+    if (n.editing === true) {
+        out.push({ id: "edit", what: "start", text: words.moveToStart })
+        out.push({ id: "edit", what: "end", text: words.moveToEnd })
+    }
+    return out
+}
+
+/* The collection a node is in (the innermost: the agent gives one): a list, R12 a grid or a pager; null for none */
+function collectionOf(n) {
+    if (!n)
+        return null
+    if (n.list)
+        return { kind: "list", id: n.list }
+    if (n.grid)
+        return { kind: "grid", id: n.grid }
+    if (n.pager)
+        return { kind: "pager", id: n.pager }
+    return null
 }
 
 /* Container info (GlobalVariables getCollectionItemTransitionDescription, getCollectionTransitionDescription;
- * TalkBackFeedbackProvider puts them after the node's description): a node of another list item than the one
- * before says its place, "3 of 12" (list_index_template, only in a list of more than one); coming into a list
- * "In list, 12 items" (in_list, template_list_total_count), leaving one "Out of list" (out_of_list).
- * prev: the node focused before (null at the start). Returns the parts to say, [] for none. */
+ * TalkBackFeedbackProvider puts them after the node's description), the parts to say ([] for none); prev: the node
+ * focused before (null at the start):
+ *  - a list: a node of another list item than the one before says its place, "3 of 12" (list_index_template, only
+ *    in a list of more than one); coming into a list "In list, 12 items" (in_list, template_list_total_count),
+ *    leaving one "Out of list" (out_of_list);
+ *  - R12, a grid (role 5): a new row "Row 2" (row_index_template), a new column "Column 1" (column_index_template),
+ *    both coming in; coming in "In grid, 3 rows, 3 columns" (in_grid, getCollectionGridItemCount:
+ *    template_list_row_count, template_list_column_count), leaving "Out of grid" (out_of_grid);
+ *  - R12, a pager (role 16, one row or one column of pages): coming in "In horizontal pager, Page 2 of 3" (in_horizontal_pager or
+ *    in_vertical_pager, template_viewpager_index_count), a node on another page of it "Page 3 of 3" (the page
+ *    TalkBack's scroll position says, getPagerIndexCount), leaving "Out of horizontal pager" / "Out of vertical
+ *    pager". Coming from one collection into another says the new one only. */
 function position(prev, n, words) {
     var out = []
     if (!n)
         return out
-    var list = n.list || ""
-    var prevList = prev && prev.list ? prev.list : ""
-    if (list !== "" && n.listIndex >= 0 && n.listCount > 1
-            && (list !== prevList || !prev || prev.listIndex !== n.listIndex))
-        out.push(words.listIndex.arg(n.listIndex + 1).arg(n.listCount))
-    if (list !== "" && list !== prevList)
-        out.push(words.inList + ", " + words.items(n.listCount))
-    else if (list === "" && prevList !== "")
-        out.push(words.outOfList)
+    var c = collectionOf(n)
+    var pc = collectionOf(prev)
+    var entering = c !== null && (pc === null || pc.id !== c.id)
+    if (c !== null && c.kind === "list") {
+        if (n.listIndex >= 0 && n.listCount > 1 && (entering || prev.listIndex !== n.listIndex))
+            out.push(words.listIndex.arg(n.listIndex + 1).arg(n.listCount))
+    } else if (c !== null && c.kind === "grid") {
+        if (n.gridRow >= 0 && (entering || prev.gridRow !== n.gridRow))
+            out.push(words.rowIndex.arg(n.gridRow + 1))
+        if (n.gridColumn >= 0 && (entering || prev.gridColumn !== n.gridColumn))
+            out.push(words.columnIndex.arg(n.gridColumn + 1))
+    } else if (c !== null && c.kind === "pager") {
+        if (!entering && n.pageIndex >= 0 && n.pageCount > 0 && prev.pageIndex !== n.pageIndex)
+            out.push(words.pageOf.arg(n.pageIndex + 1).arg(n.pageCount))
+    }
+    if (entering) {
+        if (c.kind === "list")
+            out.push(words.inList + ", " + words.items(n.listCount))
+        else if (c.kind === "grid")
+            out.push([words.inGrid, words.rows(n.gridRows), words.columns(n.gridColumns)].join(", "))
+        else
+            out.push((n.pagerVertical === true ? words.inVerticalPager : words.inHorizontalPager)
+                     + (n.pageIndex >= 0 && n.pageCount > 0 ? ", " + words.pageOf.arg(n.pageIndex + 1).arg(n.pageCount) : ""))
+    } else if (c === null && pc !== null) {
+        if (pc.kind === "list")
+            out.push(words.outOfList)
+        else if (pc.kind === "grid")
+            out.push(words.outOfGrid)
+        else
+            out.push(prev.pagerVertical === true ? words.outOfVerticalPager : words.outOfHorizontalPager)
+    }
     return out
 }
 
@@ -448,8 +544,10 @@ function str(v) { return v === undefined || v === null ? "" : String(v) }
 
 /* What TalkBack says for a new notification: its category word, then the title (android.title), then the text
  * (android.text, else the ticker), joined with ", ". Lipstick: summary and body (the preview ones when the
- * notification has no others). words.categories: category -> word. */
-function notificationText(n, words) {
+ * notification has no others). words.categories: category -> word. R12: a call's ends with the media control's
+ * hint, "Double-tap and hold with 2 fingers to answer" (template_hint_for_call with the gesture's name), when
+ * usage hints are on (hints true; EventTypeNotificationStateChangedFeedbackRule). */
+function notificationText(n, words, hints) {
     if (!n)
         return ""
     var title = str(n.summary)
@@ -468,7 +566,11 @@ function notificationText(n, words) {
     if (text !== "" && text !== title)
         parts.push(text)
     // a category word alone says nothing about the notification
-    return title === "" && text === "" ? "" : parts.join(", ")
+    if (title === "" && text === "")
+        return ""
+    if (c === "call" && hints === true && words.hintCall)
+        parts.push(words.hintCall.arg(words.mediaGesture))
+    return parts.join(", ")
 }
 
 /* A new notification is read (EventFilter for TYPE_NOTIFICATION_STATE_CHANGED; android's
@@ -477,7 +579,11 @@ function notificationText(n, words) {
  * not in Do Not Disturb (zen mode; Bedtime turns it on), not in Bedtime or Theater (quiet: no banner, the screen
  * stays off), not while a finger is on the screen, the screen on (or the setting on), and with something to
  * say. A post the poster made quiet (x-nemo-feedback-suppressed without a preview: sent again after a
- * reconnection, unimportant on the phone, an update) is not news. */
+ * reconnection, unimportant on the phone, an update) is not news.
+ * R12: a phone notification asteroid-btsyncd posts with Android's importance (x-asteroid-importance 1 min .. 5
+ * max) follows stock's rule instead (NotificationManagerService sends the accessibility event for a new post above
+ * IMPORTANCE_MIN, whether it alerts or not): a quiet one (low importance, muted by the phone, on the charger) is
+ * read, a min one is not, nor one sent again after a reconnection (x-asteroid-resync). */
 function announces(n, state) {
     if (!n || !state)
         return false
@@ -488,8 +594,13 @@ function announces(n, state) {
     var h = n.hints || {}
     var suppressed = h["x-nemo-feedback-suppressed"] === true || h["x-nemo-feedback-suppressed"] === "true"
     var preview = str(h["x-nemo-preview-summary"]) !== "" || str(h["x-nemo-preview-body"]) !== ""
-    if (suppressed && !preview)
+    var importance = Number(h["x-asteroid-importance"])
+    if (importance > 0) {
+        if (importance <= 1 || h["x-asteroid-resync"] === true || h["x-asteroid-resync"] === "true")
+            return false
+    } else if (suppressed && !preview) {
         return false
+    }
     return str(n.summary) !== "" || str(n.body) !== "" || preview
 }
 
@@ -499,8 +610,10 @@ function announces(n, state) {
  * Characters, Words, Headings, Speech rate and the volume are on; Lines (pref_selector_granularity_lines false
  * on the watch), Paragraphs, Controls and Links are off; Adjust slider (ADJUSTABLE_WIDGET) is contextual:
  * on a slider the swipes up and down step it, whatever control is selected. */
-var CONTROLS = ["characters", "words", "lines", "headings", "controls", "speechRate", "volume"]
-var DEFAULT_CONTROLS = ["characters", "words", "headings", "speechRate", "volume"]
+var CONTROLS = ["characters", "words", "lines", "paragraphs", "headings", "controls", "speechRate", "scroll", "volume"]
+// R12: Paragraphs (off on the watch, pref_selector_granularity_paragraphs_default) and Scroll (SCROLLING_SEQUENTIAL:
+// pref_selector_scroll_seq_default true on the watch, between Speech rate and the volume in SELECTOR_SETTINGS)
+var DEFAULT_CONTROLS = ["characters", "words", "headings", "speechRate", "scroll", "volume"]
 
 function validControls(v) {
     var list = []
@@ -522,8 +635,9 @@ function stepControl(list, cur, dir) {
 }
 
 /* The units of a text for a granularity: characters (every one), words (runs of letters and digits), lines
- * (the node's texts: the agent joins the texts a node holds with ", "; a text of its own breaks at a new line).
- * [{ start, end }] in order. */
+ * (the node's texts: the agent joins the texts a node holds with ", "; a text of its own breaks at a new line),
+ * R12 paragraphs (android's ParagraphTextSegmentIterator: what new lines separate; a node's text without one is one
+ * paragraph). [{ start, end }] in order. */
 function units(text, granularity) {
     var out = []
     var t = str(text)
@@ -536,6 +650,15 @@ function units(text, granularity) {
         var m
         while ((m = re.exec(t)) !== null)
             out.push({ start: m.index, end: m.index + m[0].length })
+    } else if (granularity === "paragraphs") {
+        var p0 = 0
+        for (i = 0; i <= t.length; i++) {
+            if (i === t.length || t[i] === "\n") {
+                if (t.slice(p0, i).trim() !== "")
+                    out.push({ start: p0, end: i })
+                p0 = i + 1
+            }
+        }
     } else if (granularity === "lines") {
         var from = 0
         for (i = 0; i <= t.length; i++) {

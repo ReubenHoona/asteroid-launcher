@@ -2685,5 +2685,105 @@ for %1 seconds to</source>
             <numerusform>%n stavki</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>Odlomci</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>Pomicanje</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>Za promjenu prijeđite dvama prstima ili okrenite krunicu ili okvir</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%1 za radnju %2</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%1 i zadržite za radnju %2</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>Dostupno: %1. Za pregled upotrijebite pokret %2</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>Radnje</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>Prelazak prstom dolje pa desno</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>%1 da biste odgovorili</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>Dvostruki dodir i zadržavanje s dva prsta</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>Premjesti pokazivač na početak</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>Premjesti pokazivač na kraj</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>Redak %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>Stupac %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>Na rešetki</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>Izvan rešetke</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n redak</numerusform>
+            <numerusform>%n retka</numerusform>
+            <numerusform>%n redaka</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n stupac</numerusform>
+            <numerusform>%n stupca</numerusform>
+            <numerusform>%n stupaca</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>Na vodoravnom sučelju za pregled stranica</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>Na okomitom sučelju za pregled stranica</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>Izvan vodoravnog sučelja za pregled stranica</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>Izvan okomitog sučelja za pregled stranica</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>Stranica %1 od %2</translation>
+    </message>
 </context>
 </TS>

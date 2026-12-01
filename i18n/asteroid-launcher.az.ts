@@ -2677,5 +2677,103 @@ for %1 seconds to</source>
             <numerusform>%n element</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>Paraqraflar</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>Sürüşdürün</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>Dəyişmək üçün iki barmaqla sürüşdürün, yaxud tacı və ya halqanı çevirin</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%1 - %2</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%2 üçün %1 və saxlayın</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 əlçatandır, %2 jestindən istifadə edərək baxın</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>Əməliyyatlar</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>Barmağınızla aşağıya, sonra sağa sürüşdürün</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>Cavablandırmaq üçün %1</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>2 barmaqla iki dəfə toxunub saxlayın</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>Kursoru önə çəkin</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>Kursoru sona çəkin</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>Sıra %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>Sütun %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>Cədvəldə</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>Cədvəldən kənar</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n cərgə</numerusform>
+            <numerusform>%n cərgə</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n sütun</numerusform>
+            <numerusform>%n sütun</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>Horizontal peycerdəsiniz</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>Vertikal peycerdəsiniz</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>Horizontal peycerdə deyilsiniz</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>Vertikal peycerdə deyilsiniz</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>%2 səhifədən %1 səhifə</translation>
+    </message>
 </context>
 </TS>

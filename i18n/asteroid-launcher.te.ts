@@ -2527,5 +2527,103 @@ for %1 seconds to</source>
             <numerusform>%n అంశాలు</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>పేరాలు</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>స్క్రోల్ చేయండి</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>దాన్ని మార్చడానికి, రెండు వేళ్లతో స్వైప్ చేయండి, లేదా సైడ్ బటన్ లేదా బెజెల్ ఉపయోగించండి</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%1 నుండి %2 వరకు</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%2 కోసం %1, ఆపై అలాగే హోల్డ్ చేయండి</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 అందుబాటులో ఉంది, చూడడానికి %2ను ఉపయోగించండి</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>చర్యలు</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>కిందికి ఆపై కుడి వైపునకు స్వైప్ చేయండి</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>సమాధానం ఇవ్వడానికి %1 చేయండి</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>2 వేళ్లతో డబుల్ ట్యాప్ చేసి పట్టుకోండి</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>కర్సర్‌ను మొదటికి తరలించండి</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>కర్సర్‌ను చివరికి తరలించండి</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>%1వ అడ్డు వరుస</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>%1వ నిలువు వరుస</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>గ్రిడ్‌లో ఉన్నారు</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>గ్రిడ్‌లో లేరు</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n అడ్డు వరుస</numerusform>
+            <numerusform>%n అడ్డు వరుసలు</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n నిలువు వరుస</numerusform>
+            <numerusform>%n నిలువు వరుసలు</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>అడ్డు పేజర్‌లో</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>నిలువు పేజర్‌లో</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>అడ్డు పేజర్‌ వెలుపల</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>నిలువు పేజర్ వెలుపల</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>%2లో %1వ పేజీ</translation>
+    </message>
 </context>
 </TS>

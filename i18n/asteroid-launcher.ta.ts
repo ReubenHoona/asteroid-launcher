@@ -2679,5 +2679,103 @@ for %1 seconds to</source>
             <numerusform>%n உருப்படிகள்</numerusform>
         </translation>
     </message>
+    <message id="id-sr-control-paragraphs">
+        <source>Paragraphs</source>
+        <translation>பத்திகள்</translation>
+    </message>
+    <message id="id-sr-control-scroll">
+        <source>Scroll</source>
+        <translation>நகர்த்து</translation>
+    </message>
+    <message id="id-sr-hint-wear-adjust">
+        <source>Use 2-finger swipe, or turn crown or bezel to change</source>
+        <translation>மாற்ற, இரண்டு விரல்களால் ஸ்வைப் செய்யவும் அல்லது கிரவுன்/வெளிப்புறச் சுற்றுப் பகுதியைச் சுழற்றவும்</translation>
+    </message>
+    <message id="id-sr-hint-custom">
+        <source>%1 to %2</source>
+        <translation>%2 செய்ய %1</translation>
+    </message>
+    <message id="id-sr-hint-custom-long">
+        <source>%1 and hold to %2</source>
+        <translation>%2 செய்ய %1 பிடியுங்கள்</translation>
+    </message>
+    <message id="id-sr-hint-actions">
+        <source>%1 available, use %2 to view</source>
+        <translation>%1 கிடைக்கிறது, அதைப் பார்க்க %2 ஐப் பயன்படுத்துங்கள்</translation>
+    </message>
+    <message id="id-sr-menu-actions">
+        <source>Actions</source>
+        <translation>செயல்கள்</translation>
+    </message>
+    <message id="id-sr-gesture-down-right">
+        <source>Swipe down then right</source>
+        <translation>கீழே, பிறகு வலதுபுறமாக ஸ்வைப் செய்தல்</translation>
+    </message>
+    <message id="id-sr-hint-call">
+        <source>%1 to answer</source>
+        <translation>பதிலளிக்க %1</translation>
+    </message>
+    <message id="id-sr-gesture-media">
+        <source>Double-tap and hold with 2 fingers</source>
+        <translation>2 விரல்களால் இருமுறை தட்டிப் பிடித்தல்</translation>
+    </message>
+    <message id="id-sr-edit-move-to-start">
+        <source>Move cursor to beginning</source>
+        <translation>துவக்கத்திற்கு கர்சரை நகர்த்து</translation>
+    </message>
+    <message id="id-sr-edit-move-to-end">
+        <source>Move cursor to end</source>
+        <translation>முடிவிற்கு கர்சரை நகர்த்து</translation>
+    </message>
+    <message id="id-sr-row-index">
+        <source>Row %1</source>
+        <translation>வரிசை %1</translation>
+    </message>
+    <message id="id-sr-column-index">
+        <source>Column %1</source>
+        <translation>நெடுவரிசை %1</translation>
+    </message>
+    <message id="id-sr-in-grid">
+        <source>In grid</source>
+        <translation>கட்டத்தில் உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-out-of-grid">
+        <source>Out of grid</source>
+        <translation>கட்டத்தில் இருந்து வெளியேறிவிட்டீர்கள்</translation>
+    </message>
+    <message id="id-sr-grid-rows" numerus="yes">
+        <source>%n rows</source>
+        <translation>
+            <numerusform>%n வரிசை</numerusform>
+            <numerusform>%n வரிசைகள்</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-grid-columns" numerus="yes">
+        <source>%n columns</source>
+        <translation>
+            <numerusform>%n நெடுவரிசை</numerusform>
+            <numerusform>%n நெடுவரிசைகள்</numerusform>
+        </translation>
+    </message>
+    <message id="id-sr-in-horizontal-pager">
+        <source>In horizontal pager</source>
+        <translation>கிடைமட்டத் திசையமைப்பிலுள்ள பேஜரில் உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-in-vertical-pager">
+        <source>In vertical pager</source>
+        <translation>செங்குத்துத் திசையமைப்பிலுள்ள பேஜரில் உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-out-of-horizontal-pager">
+        <source>Out of horizontal pager</source>
+        <translation>கிடைமட்டத் திசையமைப்பிலுள்ள பேஜரிலிருந்து விலகி உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-out-of-vertical-pager">
+        <source>Out of vertical pager</source>
+        <translation>செங்குத்து திசையமைப்பிலுள்ள பேஜரிலிருந்து விலகி உள்ளீர்கள்</translation>
+    </message>
+    <message id="id-sr-page-index">
+        <source>Page %1 of %2</source>
+        <translation>%2 இல் பக்கம் %1</translation>
+    </message>
 </context>
 </TS>

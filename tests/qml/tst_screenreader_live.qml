@@ -8,9 +8,12 @@
 // application layer, an overlay drawn over it. What is said, the outline, activation by the item's own press
 // action or by a tap, explore by touch, and the application read over the bus once nothing of the launcher is
 // over its layer. MODE=st with OV= an overlay holding the r8-b controls plugin (harness/mkov8.sh: ov-r8).
+// R12: the real controls' hints and actions: a SwipeToReveal card's Clear run from the menu's Actions, a Picker
+// column being set (its hints, the crown left to it). OV= an overlay with the r12-a11y controls.
 import QtQuick
 import QtTest
 import LauncherTest
+import org.asteroid.controls
 
 Item {
     id: top
@@ -73,6 +76,32 @@ Item {
                 Accessible.name: "Sunday, 29 November"
                 Accessible.onPressAction: scene.presses++
                 MouseArea { anchors.fill: parent }
+            }
+        }
+        // R12: a card in the real SwipeToReveal and a real Picker, over the rest
+        Item {
+            id: swipeArea
+            anchors.fill: parent
+            visible: false
+            property int cleared: 0
+            property bool eosA11yOpaque: true
+            Rectangle { anchors.fill: parent; color: "black" }
+            SwipeToReveal {
+                x: 20; y: 120; width: 344; height: 100
+                hasSecondaryAction: false
+                onPrimaryAction: swipeArea.cleared++
+                Rectangle {
+                    width: 344; height: 100
+                    color: "#303030"
+                    Text { anchors.centerIn: parent; text: "Ann: See you at 6"; color: "white" }
+                    MouseArea { anchors.fill: parent }
+                }
+            }
+            Picker {
+                id: livePicker
+                x: 142; y: 240; width: 100; height: 120
+                count: 60
+                selectedOption: 7
             }
         }
         Loader {
@@ -145,6 +174,8 @@ Item {
             appLayer.visible = false
             headsUp.visible = false
             face.visible = false
+            swipeArea.visible = false
+            livePicker.focused = true
             sr.closeMenu()
             homeMock.opened = []
             lifecycleMock.topmostWindow = null
@@ -257,6 +288,52 @@ Item {
             sr.tapGesture(1, 2, false)
             compare(sr.menuOpen, false)
             compare(JSON.stringify(homeMock.opened), JSON.stringify(["screen_reader_settings"]))
+        }
+
+        // R12: the card offers its Clear: the hint says the Actions are there, the menu lists them, Clear runs
+        function test_9_actions_menu() {
+            swipeArea.visible = true
+            waitForRendering(scene)
+            sr.swipe(1, "right", "")
+            compare(spoken()[0], "Ann: See you at 6")
+            speechDone()
+            var tap = qsTrId("id-sr-double-tap")
+            var actions = qsTrId("id-sr-hint-actions").arg(qsTrId("id-sr-menu-actions")).arg(qsTrId("id-sr-gesture-down-right"))
+            verify(spoken()[1].indexOf(actions) > 0, spoken()[1])
+            sr.swipe(1, "down", "right")
+            compare(sr.menuOpen, true)
+            compare(sr.menuItems[0].id, "actions")
+            waitForRendering(scene)
+            speechDone()
+            compare(spoken()[spoken().length - 1], qsTrId("id-sr-menu-actions") + ", " + qsTrId("id-sr-role-button"))
+            sr.tapGesture(1, 2, false)
+            compare(sr.actionsOpen, true)
+            waitForRendering(scene)
+            speechDone()
+            compare(spoken()[spoken().length - 1], qsTrId("id-ctl-swipe-clear") + ", " + qsTrId("id-sr-role-button"))
+            sr.tapGesture(1, 2, false)
+            compare(sr.menuOpen, false)
+            compare(swipeArea.cleared, 1, "the card's own Clear, by the agent")
+        }
+
+        // R12: a picker column: its value, the Wear hint and its click label while it is being set; the crown turns it
+        function test_10_picker() {
+            swipeArea.visible = true
+            waitForRendering(scene)
+            sr.explore(192, 300)
+            compare(spoken()[0], "07")
+            compare(sr.focused.role, "picker")
+            compare(sr.crownToFocus, false, "the crown turns the picker being set")
+            speechDone()
+            var tap = qsTrId("id-sr-double-tap")
+            compare(spoken()[1], qsTrId("id-sr-hint-wear-adjust") + ", " + qsTrId("id-sr-hint-custom").arg(tap).arg(qsTrId("id-ctl-picker-hint-select")))
+            livePicker.focused = false
+            sr.clearFocus()
+            Backend.calls = []
+            sr.explore(192, 300)
+            compare(sr.crownToFocus, true)
+            speechDone()
+            compare(spoken()[1], qsTrId("id-sr-hint-custom").arg(tap).arg(qsTrId("id-ctl-picker-hint-adjust")))
         }
 
         function test_5_off() {
